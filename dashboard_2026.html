@@ -247,6 +247,17 @@ tbody tr:hover{background:#181b2e}
   cursor:pointer;transition:all .15s;white-space:nowrap}
 .filter-btn:hover{border-color:#a78bfa;color:#c4b5fd}
 .filter-btn.active{background:#4338ca;border-color:#6366f1;color:#fff}
+.pi-filter-stack{display:grid;gap:6px;margin:0 0 12px}
+.pi-filter-group{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;background:#111526;border:1px solid #252840;border-radius:8px}
+.pi-filter-label{flex:0 0 100px;color:#94a3b8;font-size:10px;font-weight:700;white-space:nowrap}
+.pi-filter-options{display:flex;flex:1 1 auto;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap}
+.pi-filter-more{flex:0 0 auto;background:transparent;border:0;color:#a5b4fc;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;padding:4px 3px}
+.pi-filter-more:hover{color:#fff}
+.pi-filter-extra{display:none;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.pi-filter-group.expanded{align-items:flex-start;flex-wrap:wrap}
+.pi-filter-group.expanded .pi-filter-options{flex-wrap:wrap;overflow:visible;white-space:normal}
+.pi-filter-group.expanded .pi-filter-extra{display:flex;flex:1 0 100%;padding-left:108px}
+@media(max-width:700px){.pi-filter-group{align-items:flex-start;flex-wrap:wrap;gap:4px}.pi-filter-label{flex-basis:100%;font-size:9px}.pi-filter-options{width:calc(100% - 76px);flex-basis:calc(100% - 76px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.pi-filter-more{margin-left:auto}.pi-filter-group.expanded .pi-filter-extra{padding-left:0;flex-basis:100%}.pi-filter-group.expanded .pi-filter-options{width:100%;flex-basis:100%;overflow:visible}}
 .sort-indicator{font-size:9px;margin-left:3px;color:#6366f1}
 thead th.sortable{cursor:pointer;user-select:none}
 thead th.sortable:hover{color:#a78bfa}
@@ -425,7 +436,7 @@ thead th.sortable:hover{color:#a78bfa}
     <div id="ov-kpis" class="kpi-grid"></div>
     <div class="section">
       <div class="st">Hiệu quả theo Market — ES vs IT</div>
-      <div class="infobox">💱 <strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> = giá bán niêm yết × số item bán; không trừ discount và không cộng shipping/tip. Discount được theo dõi riêng ở cấp store. <strong>Attr.*</strong> là số platform tự ghi nhận, có thể trùng attribution giữa Facebook và Google.</div>
+      <div class="infobox">💱 <strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> được tính bằng <code>total_price</code> của đơn chia đều cho từng đơn vị item chính có đơn giá quy đổi trên $10 USD. Phụ kiện vẫn có thể xuất hiện trong thống kê item, nhưng không nhận phần revenue phân bổ. <strong>Attr.*</strong> là số platform tự ghi nhận, có thể trùng attribution giữa Facebook và Google.</div>
       <div id="ov-market-tbl" class="twrap"></div>
     </div>
     <div class="section">
@@ -520,7 +531,7 @@ thead th.sortable:hover{color:#a78bfa}
     <div class="disclaimer">
       <div class="di">🛒</div>
       <p><strong>Dữ liệu thuần Shopify — Cấp độ Order &amp; Sản phẩm · Currency: USD ($)</strong>
-      Shopify Order Revenue là tổng từ Shopify ở cấp đơn. Shopify Product Gross Sales = giá bán niêm yết × số item bán, không trừ discount và không gồm shipping/tip. Discount được theo dõi riêng ở cấp store. Items Sold loại trừ dịch vụ và tip.</p>
+      Shopify Order Revenue là tổng từ Shopify ở cấp đơn. Shopify Product Gross Sales phân bổ <code>total_price</code> của mỗi đơn đều cho các item chính (đơn giá quy đổi trên $10 USD); phụ kiện vẫn được giữ trong các thống kê item rộng hơn. Items Sold loại trừ dịch vụ và tip.</p>
     </div>
     <div id="st-kpis" class="kpi-grid"></div>
     <div id="metric-filter-store" class="metric-filter-bar" data-metric-filter="store"></div>
@@ -549,6 +560,7 @@ thead th.sortable:hover{color:#a78bfa}
     </div>
     <div class="section">
       <div class="st">Top Sản phẩm bán chạy</div>
+      <div class="infobox">Chỉ hiển thị item chính có đơn giá quy đổi trên $10 USD; số item phụ kiện vẫn được giữ trong các KPI và biểu đồ tổng. Cần quét lại dữ liệu Shopify sau khi cập nhật script để tạo cột phân loại Main Units.</div>
       <div id="st-products" class="twrap"></div>
     </div>
   </div>
@@ -607,29 +619,30 @@ thead th.sortable:hover{color:#a78bfa}
     <div class="section">
       <div class="st">Bộ lọc Product Performance</div>
       <div class="infobox">Bộ lọc sản phẩm áp dụng cho KPI, biểu đồ, bảng Product Type và bảng sản phẩm. Bảng spend theo collection theo ngày đang chọn và market nhận diện được; không lọc theo Product Type vì sheet chưa lưu sản phẩm thành viên của từng collection. Search và ngày tạo chỉ lọc bảng sản phẩm.</div>
-      <div class="filter-bar" id="pi-market-pills"></div>
-      <div class="filter-bar" id="pi-type-pills"></div>
-      <div class="filter-bar" id="pi-occasion-pills"></div>
-      <div class="filter-bar" id="pi-interest-pills"></div>
-      <div class="filter-bar" id="pi-recipient-pills"></div>
+      <div class="pi-filter-stack">
+        <div id="pi-market-pills"></div>
+        <div id="pi-type-pills"></div>
+        <div id="pi-occasion-pills"></div>
+        <div id="pi-interest-pills"></div>
+        <div id="pi-recipient-pills"></div>
+      </div>
     </div>
     <div id="metric-filter-products" class="metric-filter-bar" data-metric-filter="products"></div>
     <div id="pi-kpis" class="kpi-grid"></div>
     <div class="section"><div class="st">Spend trỏ tới Shopify collection — chưa phân bổ vào Product Type hoặc sản phẩm</div><div class="infobox">Sheet <code>SPF_COLLECTIONS</code> hiện chỉ có thông tin collection (tên, handle, URL, sort order, ngày xuất bản), không có danh sách sản phẩm thuộc từng collection. Vì vậy dashboard giữ khoản spend này riêng, không gán ước lượng vào Product Type/sản phẩm và không đưa vào Product Gross ROAS.</div><div id="pi-collection-spend" class="twrap"></div></div>
-    <div class="section"><div class="st">Shopify sales chưa có spend map theo sản phẩm</div><div class="infobox">Đây là doanh thu sản phẩm không tìm thấy FB/Google spend được ghép trực tiếp với sản phẩm trong khoảng ngày đã chọn; có thể là đơn organic hoặc quảng cáo chưa map. Spend trỏ tới URL collection được theo dõi riêng ở trên, không chia cho sản phẩm. Không tính shipping.</div><div id="pi-unmatched" class="twrap"></div></div>
     <div class="section">
       <div class="st">Shopify Product Gross Sales · Paid Spend · Product Gross ROAS theo ngày</div>
-      <div class="infobox">Product Gross Sales = giá bán niêm yết × số item bán, không trừ discount; Paid Spend = chi tiêu FB + Google đã map sản phẩm; Product Gross ROAS = Shopify Product Gross Sales ÷ paid spend. Không gồm shipping hoặc tip.</div>
+      <div class="infobox">Product Revenue được phân bổ từ Shopify <code>total_price</code>: tổng tiền đơn chia đều cho số lượng item chính trong đơn (đơn giá item quy đổi trên $10 USD). Item phụ kiện không nhận revenue phân bổ. Paid Spend = chi tiêu FB + Google đã map sản phẩm; Product Gross ROAS = Product Revenue phân bổ ÷ paid spend.</div>
       <div class="cbox"><div class="chart-container-lg"><canvas id="ch-pi-daily"></canvas></div></div>
     </div>
     <div class="section">
-      <div class="st">Product Types — Product Gross ROAS vs BE ROAS (provisional)</div>
-      <div class="infobox">Product Gross ROAS = Shopify Product Gross Sales ÷ mapped FB/Google spend. Gross sales theo sản phẩm không gồm shipping, tip hoặc discount. BE ROAS hiện là ngưỡng tạm thời; cấu hình <code>BE_ROAS</code> đang chờ cập nhật, nên chưa dùng để kết luận đạt/chưa đạt.</div>
+      <div class="st">Product Types — Allocated Shopify ROAS vs BE ROAS (provisional)</div>
+      <div class="infobox">Product Gross ROAS = Shopify order total_price được phân bổ cho item chính ÷ mapped FB/Google spend. Các item phụ kiện vẫn được giữ trong thống kê số lượng ở những phần khác. BE ROAS hiện là ngưỡng tạm thời; cấu hình <code>BE_ROAS</code> đang chờ cập nhật, nên chưa dùng để kết luận đạt/chưa đạt.</div>
       <div id="pi-types-tbl" class="twrap"></div>
     </div>
     <div class="section">
       <div class="st">Products — Shopify items sold, ad spend mapped where available</div>
-      <div class="infobox">Danh sách gốc gồm sản phẩm có ít nhất 1 Shopify item sold trong khoảng ngày đang chọn, sau đó áp dụng các bộ lọc hiện có. Sản phẩm có spend nhưng 0 item sold không xuất hiện; sản phẩm đã bán nhưng chưa map được spend vẫn có thể xuất hiện với spend bằng 0. Spend collection không được phân bổ vào bảng sản phẩm.</div>
+      <div class="infobox">Bảng chỉ gồm sản phẩm có ít nhất 1 item chính (đơn giá quy đổi trên $10 USD) trong khoảng ngày đang chọn; phụ kiện không xuất hiện tại đây. Revenue là tổng Shopify <code>total_price</code> chia đều cho từng item chính trong mỗi đơn. Cần quét lại Shopify sau khi cập nhật script để dữ liệu lịch sử có cột Main Units. Spend collection không được phân bổ vào bảng sản phẩm.</div>
       <div class="filter-bar">
         <input type="text" id="pi-search" placeholder="🔍 Tìm tên sản phẩm..." oninput="filterProducts()">
         <span style="font-size:11px;color:#475569;font-weight:600">Created:</span>
@@ -642,6 +655,7 @@ thead th.sortable:hover{color:#a78bfa}
       <div id="pi-top-tbl" class="twrap"></div>
       <div id="pi-pager" class="filter-bar" style="justify-content:flex-end;margin-top:-6px"></div>
     </div>
+    <div class="section"><div class="st">Shopify sales chưa có spend map theo sản phẩm</div><div class="infobox">Đây là doanh thu sản phẩm chính không tìm thấy FB/Google spend được ghép trực tiếp với sản phẩm trong khoảng ngày đã chọn; có thể là đơn organic hoặc quảng cáo chưa map. Revenue được chia từ Shopify <code>total_price</code> theo số lượng item chính trong đơn. Spend trỏ tới URL collection được theo dõi riêng ở trên, không chia cho sản phẩm.</div><div id="pi-unmatched" class="twrap"></div></div>
   </div>
 
   </div><!-- /#main -->
@@ -1018,6 +1032,7 @@ var PI_OCCASIONS_FILTER = [];
 var PI_INTERESTS_FILTER = [];
 var PI_RECIPIENTS_FILTER = [];
 var PI_CURRENT_FILTER = null;
+var PI_FILTERS_EXPANDED = {};
 var PI_DATA = [];
 var PI_PAGE = 1;
 var PI_PAGE_SIZE = 20;
@@ -1520,7 +1535,7 @@ function renderOverview(d) {
   document.getElementById('ov-kpis').innerHTML = noDataBanner + [
     kpi('Ads Spend', cur(overviewAdsSpend) + wowDelta(overviewAdsSpend,'spend'), 'Facebook + Google'),
     kpi('Shopify Revenue', cur(overviewRevenue) + wowDelta(overviewRevenue,'revenue'), 'Shopify total cấp đơn', 'green'),
-    kpi('Product Gross Sales', cur(productGrossSales), 'Giá niêm yết × items sold; chưa trừ discount', 'green'),
+    kpi('Product Gross Sales', cur(productGrossSales), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
     kpi('Shipping Collected', cur(shippingCollected), 'Phí ship thu từ khách', 'blue'),
     kpi('Order Discounts', '-' + cur(orderDiscounts), 'Discount cấp đơn/store', 'warn'),
     kpi('Tips', cur(orderTips), 'Tip ghi nhận riêng từ Shopify', 'blue'),
@@ -2135,7 +2150,7 @@ function renderStore(d) {
 
   var storeRevenueTotal = prods.reduce(function(s, p) { return s + (Number(p.revenue) || 0); }, 0);
   var storeItemsTotal = prods.reduce(function(s, p) { return s + (Number(p.unitsSold) || 0); }, 0);
-  var stHeads = ['#', 'ID', 'Preview', 'Product Created At', 'Product', 'Type', 'Market', 'Items Sold', '% Items', 'Shopify Product Gross Sales ($)', '% Sales'];
+  var stHeads = ['#', 'ID', 'Preview', 'Product Created At', 'Product', 'Type', 'Market', 'Main Items Sold', '% Items', 'Allocated Shopify Revenue ($)', '% Sales'];
   var headerHtml = '<thead><tr>' + stHeads.map(function(h, i) {
     if (i < 7 || i === 8 || i === 10) return '<th>' + h + '</th>';
     var ind = (ST_PROD_SORT.col === i) ? (ST_PROD_SORT.dir === 1 ? ' ▲' : ' ▼') : '';
@@ -2241,13 +2256,18 @@ function renderStoreFromRows(d) {
     byType[type].unitsSold += r.unitsSold || 0;
     byType[type].orderLines += r.orderLines || 0;
 
+  });
+
+  // Product table only: show main-item units. Store totals and charts above
+  // keep accessories in their item counts.
+  rows.filter(function(r) { return Number(r.mainUnits || 0) > 0; }).forEach(function(r) {
     var key = r.productId || r.title;
-    if (key) {
-      if (!byProd[key]) byProd[key] = Object.assign({}, r, { revenue: 0, unitsSold: 0, orderLines: 0 });
-      byProd[key].revenue += r.revenue || 0;
-      byProd[key].unitsSold += r.unitsSold || 0;
-      byProd[key].orderLines += r.orderLines || 0;
-    }
+    if (!key) return;
+    if (!byProd[key]) byProd[key] = Object.assign({}, r, { revenue: 0, unitsSold: 0, orderLines: 0, mainUnits: 0 });
+    byProd[key].revenue += Number(r.revenue || 0);
+    byProd[key].unitsSold += Number(r.mainUnits || 0);
+    byProd[key].orderLines += Number(r.orderLines || 0);
+    byProd[key].mainUnits += Number(r.mainUnits || 0);
   });
 
   var dailyList = Object.keys(daily).sort().map(function(dt) {
@@ -2264,7 +2284,7 @@ function renderStoreFromRows(d) {
   var orderLevelTip = ST_MARKET !== 'all' ? (countryTotals.tip || 0) : (orderTotals.tip || 0);
 
   document.getElementById('st-kpis').innerHTML = [
-    kpi('Product Gross Sales', cur(totals.revenue), 'Filtered listed item price × items sold; discounts excluded', 'green'),
+    kpi('Product Gross Sales', cur(totals.revenue), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
     kpi('Order Discounts', '-' + cur(orderLevelDiscount), 'Cấp đơn/store · không phân bổ vào sản phẩm', 'warn'),
     kpi('Tips', cur(orderLevelTip), 'Cấp đơn/store · không tính là doanh thu sản phẩm', 'blue'),
     kpi('True Orders', nf(totals.orderLines), 'Order lines theo filter', 'blue'),
@@ -2363,7 +2383,7 @@ function renderStoreFromRows(d) {
       + '</tr>';
   }).join('') + '</tbody>';
   document.getElementById('st-products').innerHTML =
-    '<table><thead><tr><th>#</th><th>ID</th><th>Preview</th><th>Product Created At</th><th>Product</th><th>Type</th><th>Market</th><th>True Orders</th><th>Shopify Product Gross Sales ($)</th><th>% Sales</th><th>Paid Spend ($)</th><th>% Spend</th><th>Product Gross ROAS</th></tr></thead>' + bodyHtml + '</table>';
+    '<table><thead><tr><th>#</th><th>ID</th><th>Preview</th><th>Product Created At</th><th>Product</th><th>Type</th><th>Market</th><th>True Orders</th><th>Allocated Shopify Revenue ($)</th><th>% Sales</th><th>Paid Spend ($)</th><th>% Spend</th><th>Product Gross ROAS</th></tr></thead>' + bodyHtml + '</table>';
 }
 
 function sortStProd(colIdx) {
@@ -3183,18 +3203,77 @@ function rowMatchesFilters(row, opts) {
   return true;
 }
 
+function rankProductFilterOptions(options, rows, filter, dimension) {
+  var scores = {}, base = {
+    market: dimension === 'market' ? 'all' : filter.market,
+    types: dimension === 'types' ? [] : filter.types,
+    occasions: dimension === 'occasions' ? [] : filter.occasions,
+    interests: dimension === 'interests' ? [] : filter.interests,
+    recipients: dimension === 'recipients' ? [] : filter.recipients
+  };
+  rows.forEach(function(r) {
+    if (isServiceType(r.type) || !rowMatchesFilters(r, base)) return;
+    var values = dimension === 'market' ? (r.markets || [])
+      : dimension === 'types' ? [r.type || 'Unknown']
+      : (r[dimension] || []);
+    values.forEach(function(value) {
+      if (options.indexOf(value) === -1) return;
+      if (!scores[value]) scores[value] = { revenue: 0, units: 0 };
+      scores[value].revenue += Number(r.revenue || 0);
+      scores[value].units += Number(r.unitsSold || 0);
+    });
+  });
+  return options.slice().sort(function(a, b) {
+    var sa = scores[a] || { revenue: 0, units: 0 }, sb = scores[b] || { revenue: 0, units: 0 };
+    return (sb.revenue - sa.revenue) || (sb.units - sa.units) || String(a).localeCompare(String(b));
+  });
+}
+
 function renderFilterPills(containerId, label, options, selected, handlerName, allLabel) {
   var el = document.getElementById(containerId);
   if (!el) return;
   options = (options || []).filter(Boolean);
-  var html = '<span style="font-size:11px;color:#475569;font-weight:600;margin-right:4px">' + label + ':</span>';
-  html += '<button class="filter-btn ' + (!selected || selected.length === 0 ? 'active' : '') + '" onclick="' + handlerName + '(this,\'\')">' + (allLabel || 'Tất cả') + '</button>';
-  html += options.map(function(v) {
+  selected = selected || [];
+  if (containerId.indexOf('pi-') !== 0) {
+    var legacyHtml = '<span style="font-size:11px;color:#475569;font-weight:600;margin-right:4px">' + label + ':</span>';
+    legacyHtml += '<button class="filter-btn ' + (selected.length === 0 ? 'active' : '') + '" onclick="' + handlerName + '(this,\'\')">' + (allLabel || 'Tất cả') + '</button>';
+    legacyHtml += options.map(function(v) {
+      var safe = String(v).replace(/'/g, "\\'");
+      return '<button class="filter-btn ' + (selected.indexOf(v) > -1 ? 'active' : '') + '" onclick="' + handlerName + '(this,\'' + safe + '\')">' + v + '</button>';
+    }).join('');
+    el.innerHTML = legacyHtml;
+    return;
+  }
+  var groupId = 'pi-filter-group-' + containerId;
+  var isExpanded = !!PI_FILTERS_EXPANDED[groupId];
+  var visible = options.slice(0, 5);
+  selected.forEach(function(v) { if (options.indexOf(v) > -1 && visible.indexOf(v) === -1) visible.push(v); });
+  var extra = options.filter(function(v) { return visible.indexOf(v) === -1; });
+  function pill(v) {
     var safe = String(v).replace(/'/g, "\\'");
-    var active = selected && selected.indexOf(v) > -1;
-    return '<button class="filter-btn ' + (active ? 'active' : '') + '" onclick="' + handlerName + '(this,\'' + safe + '\')">' + v + '</button>';
-  }).join('');
+    var active = selected.indexOf(v) > -1;
+    return '<button class="filter-btn ' + (active ? 'active' : '') + '" onclick="' + handlerName + '(this,\'' + safe + '\')">' + escHtml(v) + '</button>';
+  }
+  var html = '<div class="pi-filter-group ' + (isExpanded ? 'expanded' : '') + '" id="' + groupId + '">'
+    + '<span class="pi-filter-label">' + escHtml(label) + '</span>'
+    + '<div class="pi-filter-options"><button class="filter-btn ' + (selected.length === 0 ? 'active' : '') + '" onclick="' + handlerName + '(this,\'\')">' + (allLabel || 'Tất cả') + '</button>'
+    + visible.map(pill).join('') + '</div>';
+  if (extra.length) {
+    html += '<button class="pi-filter-more" type="button" data-extra-count="' + extra.length + '" onclick="toggleProductFilterGroup(\'' + groupId + '\')">'
+      + (isExpanded ? 'Thu gọn' : 'Xem thêm (' + extra.length + ')') + '</button>'
+      + '<div class="pi-filter-extra">' + extra.map(pill).join('') + '</div>';
+  }
+  html += '</div>';
   el.innerHTML = html;
+}
+
+function toggleProductFilterGroup(groupId) {
+  var group = document.getElementById(groupId);
+  if (!group) return;
+  PI_FILTERS_EXPANDED[groupId] = !group.classList.contains('expanded');
+  group.classList.toggle('expanded', PI_FILTERS_EXPANDED[groupId]);
+  var button = group.querySelector('.pi-filter-more');
+  if (button) button.textContent = PI_FILTERS_EXPANDED[groupId] ? 'Thu gọn' : 'Xem thêm (' + button.getAttribute('data-extra-count') + ')';
 }
 
 
@@ -3220,13 +3299,14 @@ function addMetric(target, src) {
 
 function renderProducts(d) {
   var fo = d.filterOptions || {};
-  renderFilterPills('pi-market-pills', 'Market', fo.markets || [], PI_MKT_FILTER === 'all' ? [] : [PI_MKT_FILTER], 'setProductMarket');
-  renderFilterPills('pi-type-pills', 'Product Type', fo.types || [], PI_TYPES_FILTER, 'setProductType');
-  renderFilterPills('pi-occasion-pills', 'Occasion', fo.occasions || [], PI_OCCASIONS_FILTER, 'setProductOccasion');
-  renderFilterPills('pi-interest-pills', 'Interest', fo.interests || [], PI_INTERESTS_FILTER, 'setProductInterest');
-  renderFilterPills('pi-recipient-pills', 'Recipient', fo.recipients || [], PI_RECIPIENTS_FILTER, 'setProductRecipient');
   var filter = { market: PI_MKT_FILTER, types: PI_TYPES_FILTER, occasions: PI_OCCASIONS_FILTER,
     interests: PI_INTERESTS_FILTER, recipients: PI_RECIPIENTS_FILTER };
+  var rankRows = (d.shopifyRows || []).filter(function(r) { return !isServiceType(r.type); });
+  renderFilterPills('pi-market-pills', 'Market', rankProductFilterOptions(fo.markets || [], rankRows, filter, 'market'), PI_MKT_FILTER === 'all' ? [] : [PI_MKT_FILTER], 'setProductMarket');
+  renderFilterPills('pi-type-pills', 'Product Type', rankProductFilterOptions(fo.types || [], rankRows, filter, 'types'), PI_TYPES_FILTER, 'setProductType');
+  renderFilterPills('pi-occasion-pills', 'Occasion', rankProductFilterOptions(fo.occasions || [], rankRows, filter, 'occasions'), PI_OCCASIONS_FILTER, 'setProductOccasion');
+  renderFilterPills('pi-interest-pills', 'Interest', rankProductFilterOptions(fo.interests || [], rankRows, filter, 'interests'), PI_INTERESTS_FILTER, 'setProductInterest');
+  renderFilterPills('pi-recipient-pills', 'Recipient', rankProductFilterOptions(fo.recipients || [], rankRows, filter, 'recipients'), PI_RECIPIENTS_FILTER, 'setProductRecipient');
   PI_CURRENT_FILTER = filter;
   var shopRows = (d.shopifyRows || []).filter(function(r) { return !isServiceType(r.type) && rowMatchesFilters(r, filter); });
   var adRows = (d.adsRows || []).filter(function(r) { return rowMatchesFilters(r, filter); });
@@ -3304,9 +3384,10 @@ function renderProducts(d) {
     if (!byProduct[key]) byProduct[key] = { productId: r.productId || '', title: r.title || r.productId || '',
       fullUrl: r.fullUrl || '', imageUrl: r.imageUrl || '', productCreatedAt: r.productCreatedAt || '',
       type: r.type || 'Unknown', markets: r.markets || [], interests: r.interests || [], occasions: r.occasions || [],
-      recipients: r.recipients || [], unitsSold: 0, revenue: 0, orderLines: 0 };
+      recipients: r.recipients || [], unitsSold: 0, mainUnits: 0, revenue: 0, orderLines: 0 };
     var p = byProduct[key];
-    p.unitsSold += Number(r.unitsSold || 0); p.revenue += Number(r.revenue || 0); p.orderLines += Number(r.orderLines || 0);
+    p.unitsSold += Number(r.unitsSold || 0); p.mainUnits += Number(r.mainUnits || 0);
+    p.revenue += Number(r.revenue || 0); p.orderLines += Number(r.orderLines || 0);
     var tm = typeMetrics(p.type); tm.true_revenue += Number(r.revenue || 0); tm.true_purchases += Number(r.unitsSold || 0);
   });
   mappedAdRows.forEach(function(r) {
@@ -3334,6 +3415,7 @@ function renderProducts(d) {
   var best = qualified.slice().sort(function(a,b) { return b[1].true_roas-a[1].true_roas; })[0];
   var worst = qualified.slice().sort(function(a,b) { return a[1].true_roas-b[1].true_roas; })[0];
   var soldProductKeys = Object.keys(byProduct).filter(function(key) { return byProduct[key].unitsSold > 0; });
+  var mainProductKeys = Object.keys(byProduct).filter(function(key) { return byProduct[key].mainUnits > 0; });
   var filteredSpend = 0, filteredRevenue = 0;
   soldProductKeys.forEach(function(key) {
     filteredRevenue += Number(byProduct[key].revenue || 0);
@@ -3352,7 +3434,7 @@ function renderProducts(d) {
     .sort(function(a,b) { return b.m.revenue-a.m.revenue; });
   var unmatchedItemsTotal = unmatchedRows.reduce(function(s,x) { return s+x.m.items; },0);
   var unmatchedRevenueTotal = unmatchedRows.reduce(function(s,x) { return s+x.m.revenue; },0);
-  document.getElementById('pi-unmatched').innerHTML = mkTable(['Product Type','Sản phẩm','Items','% Items','Shopify Product Gross Sales','% Sales'],
+  document.getElementById('pi-unmatched').innerHTML = mkTable(['Product Type','Sản phẩm','Items','% Items','Allocated Shopify Revenue','% Sales'],
     unmatchedRows.map(function(x) { return [escHtml(x.type),nf(x.m.products),nf(x.m.items),pct(unmatchedItemsTotal>0?x.m.items/unmatchedItemsTotal*100:0),cur(x.m.revenue),pct(unmatchedRevenueTotal>0?x.m.revenue/unmatchedRevenueTotal*100:0)]; }));
   filteredSpend = r2(filteredSpend);
   filteredRevenue = r2(filteredRevenue);
@@ -3360,7 +3442,7 @@ function renderProducts(d) {
   document.getElementById('pi-kpis').innerHTML = [
     kpi('Filtered Products', soldProductKeys.length, 'Sản phẩm có item sales trong date range'),
     kpi('Paid Spend', cur(filteredSpend), 'FB + Google · spend map được sản phẩm theo bộ lọc', 'blue'),
-    kpi('Shopify Product Gross Sales', cur(filteredRevenue), 'Listed item price × items sold; discounts excluded', 'green'),
+    kpi('Shopify Product Gross Sales', cur(filteredRevenue), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
     kpi('Product Gross ROAS', nf(filteredRoas, 2) + 'x', 'Shopify Product Gross Sales ÷ mapped paid spend'),
     best ? kpi('Highest ROAS: ' + best[0], nf(best[1].true_roas, 2) + 'x', cur(best[1].spend)) : '',
     worst ? kpi('Lowest ROAS: ' + worst[0], nf(worst[1].true_roas, 2) + 'x', cur(worst[1].spend)) : ''
@@ -3377,7 +3459,7 @@ function renderProducts(d) {
   } else dates = Array.from(new Set(Object.keys(dailyRev).concat(Object.keys(dailySpend)))).sort();
   mkCh('ch-pi-daily', { type: 'bar', data: { labels: dates.map(fd), datasets: [
     { type: 'bar', label: 'Paid Spend ($)', data: dates.map(function(x) { return r2(dailySpend[x] || 0); }), yAxisID: 'yS', backgroundColor: 'rgba(96,165,250,.58)', borderRadius: 3 },
-    { type: 'line', label: 'Shopify Product Gross Sales ($)', data: dates.map(function(x) { return r2(dailyRev[x] || 0); }), yAxisID: 'yS', borderColor: '#4ade80', pointRadius: 2, tension: .3 },
+    { type: 'line', label: 'Allocated Shopify Revenue ($)', data: dates.map(function(x) { return r2(dailyRev[x] || 0); }), yAxisID: 'yS', borderColor: '#4ade80', pointRadius: 2, tension: .3 },
     { type: 'line', label: 'Product Gross ROAS', data: dates.map(function(x) { var s = dailySpend[x] || 0; return s > 0 ? r2((dailyRev[x] || 0) / s) : 0; }), yAxisID: 'yR', borderColor: '#fbbf24', pointRadius: 2, tension: .3 }
   ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
     plugins: { legend: { labels: { color: '#94a3b8' } } }, scales: {
@@ -3385,13 +3467,13 @@ function renderProducts(d) {
       yR: { position: 'right', grid: { drawOnChartArea: false }, min: 0, title: { display: true, text: 'True ROAS (x)' } }
   } } });
 
-  PI_DATA = soldProductKeys.map(function(key, i) {
+  PI_DATA = mainProductKeys.map(function(key, i) {
     var p = byProduct[key], ad = adByProduct[p.productId || p.title] || {}, spend = r2(ad.spend || 0), trueRev = r2(p.revenue || 0);
     return { idx: i + 1, productId: p.productId, title: p.title, fullUrl: p.fullUrl, imageUrl: p.imageUrl,
       productCreatedAt: isoDateOnly(p.productCreatedAt), type: p.type, markets: p.markets, occasions: p.occasions,
       interests: p.interests, recipients: p.recipients, spend: spend, trueRev: trueRev,
       trueRoas: spend > 0 ? r2(trueRev / spend) : 0, attrRev: r2(ad.revenue || 0),
-      attrRoas: ad.spend > 0 ? r2(ad.revenue / ad.spend) : 0, truePurch: r2(p.unitsSold || 0),
+      attrRoas: ad.spend > 0 ? r2(ad.revenue / ad.spend) : 0, truePurch: r2(p.mainUnits || 0),
       fbSpend: r2(ad.fb_spend || 0), ggSpend: r2(ad.gg_spend || 0), beRoas: ad.beRoas || 1.63 };
   });
   renderPITable();
@@ -3425,7 +3507,7 @@ function renderPITable() {
 
   var piSpendTotal = filtered.reduce(function(s,p) { return s+(Number(p.spend)||0); },0);
   var piRevenueTotal = filtered.reduce(function(s,p) { return s+(Number(p.trueRev)||0); },0);
-  var headers = ['#','ID','Preview','Product Created At','Product','Type','Market','Paid Spend','% Spend','Shopify Items Sold','Shopify Product Gross Sales ($)','% Sales','Product Gross ROAS','Attr.Revenue ($)','Attr.ROAS','FB/GG Spend','Xem Ads','Product Perform'];
+  var headers = ['#','ID','Preview','Product Created At','Product','Type','Market','Paid Spend','% Spend','Shopify Main Items Sold','Allocated Shopify Revenue ($)','% Sales','Product Gross ROAS','Attr.Revenue ($)','Attr.ROAS','FB/GG Spend','Xem Ads','Product Perform'];
   var sortableIdx = [3,7,9,10,12,13,14]; // Created, Spend, Items Sold, Gross Sales, Gross ROAS, Attr Rev, Attr ROAS
 
   var headerHtml = '<thead><tr>' + headers.map(function(h, i) {
@@ -3509,7 +3591,7 @@ function renderPITable() {
 
 var PRODUCT_DAILY_METRICS = [
   { key: 'spend', label: 'Paid Spend ($)', color: '#60a5fa', axis: 'yMoney', format: 'money', shown: true },
-  { key: 'revenue', label: 'Shopify Product Gross Sales ($)', color: '#4ade80', axis: 'yMoney', format: 'money', shown: true },
+  { key: 'revenue', label: 'Allocated Shopify Revenue ($)', color: '#4ade80', axis: 'yMoney', format: 'money', shown: true },
   { key: 'roas', label: 'Product Gross ROAS (x)', color: '#fbbf24', axis: 'yRoas', format: 'roas', shown: true }
 ];
 
@@ -3705,7 +3787,7 @@ function renderPITypesTable() {
 
   var typeSpendTotal = sorted.reduce(function(s,x) { return s+(Number(x.m.spend)||0); },0);
   var typeSalesTotal = sorted.reduce(function(s,x) { return s+(Number(x.m.true_revenue)||0); },0);
-  var heads = ['Type','BE (provisional)','Paid Spend','% Spend','Shopify Product Gross Sales ($)','% Sales','Product Gross ROAS','Attr.Revenue ($)','Attr.ROAS','vs BE (provisional)','Shopify Items Sold','Spend per Item','FB/GG Spend'];
+  var heads = ['Type','BE (provisional)','Paid Spend','% Spend','Allocated Shopify Revenue ($)','% Sales','Product Gross ROAS','Attr.Revenue ($)','Attr.ROAS','vs BE (provisional)','Shopify Items Sold','Spend per Item','FB/GG Spend'];
   var sortableCols = [2,4,6,7,8,9,10,11];
   var headerHtml = '<thead><tr>' + heads.map(function(h, i) {
     if (sortableCols.indexOf(i) === -1) return '<th>' + h + '</th>';
