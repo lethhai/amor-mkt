@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .tab-btn:hover{color:#94a3b8}
 .tab-btn.active{color:#a78bfa;border-bottom-color:#a78bfa}
 /* ── LAYOUT ── */
-#main{padding:18px;max-width:1700px;margin:0 auto}
+#main{width:100%;padding:clamp(12px,1.1vw,22px);max-width:1920px;margin:0 auto}
 .tab-panel{display:none}.tab-panel.active{display:block}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:18px}
@@ -93,6 +93,38 @@ tbody tr{border-bottom:1px solid #1a1d2e}
 tbody tr:last-child{border-bottom:none}
 tbody td{padding:7px 11px;color:#cbd5e1;vertical-align:middle}
 tbody tr:hover{background:#181b2e}
+.twrap.has-responsive-cards table{min-width:100%}
+@media(min-width:1200px){
+  .twrap.has-responsive-cards table{table-layout:fixed;width:100%}
+  .twrap.has-responsive-cards th,.twrap.has-responsive-cards td{min-width:0}
+  .twrap thead th{white-space:normal;line-height:1.3;padding:8px 8px;vertical-align:bottom}
+  .twrap tbody td{padding:7px 8px;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+  #main{padding:10px 9px}
+  #topbar{padding:8px 10px;gap:7px}
+  #status-bar{flex-basis:100%;margin-left:0;white-space:normal}
+  #tab-bar{padding:0 4px}
+  .tab-btn{padding:9px 10px;font-size:11px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:10px}
+  .kpi .val{font-size:18px}
+  .cbox{padding:11px}
+  .twrap.has-responsive-cards,.xmas-table-wrap{overflow:visible;border:0;border-radius:0;scrollbar-gutter:auto}
+  .twrap.has-responsive-cards table,.xmas-table-wrap table{display:block;width:100%;min-width:0!important;table-layout:auto}
+  .twrap.has-responsive-cards thead,.xmas-table-wrap thead{display:none}
+  .twrap.has-responsive-cards tbody,.xmas-table-wrap tbody{display:block}
+  .twrap.has-responsive-cards tbody tr,.xmas-table-wrap tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;
+    margin:0 0 9px;padding:7px;background:#111526;border:1px solid #252840;border-radius:9px}
+  .twrap.has-responsive-cards tbody tr[hidden],.xmas-table-wrap tbody tr[hidden]{display:none!important}
+  .twrap.has-responsive-cards tbody td,.xmas-table-wrap tbody td{display:flex;flex-direction:column;justify-content:center;min-width:0;
+    padding:6px 5px;border:0;overflow-wrap:anywhere;word-break:break-word;font-size:11px}
+  .twrap.has-responsive-cards tbody td::before,.xmas-table-wrap tbody td::before{content:attr(data-label);display:block;margin-bottom:3px;
+    color:#64748b;font-size:8px;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.35px}
+  .twrap.has-responsive-cards tbody td[colspan],.xmas-table-wrap tbody td[colspan]{grid-column:1/-1}
+  .twrap.has-responsive-cards tbody td .product-thumb-btn,.xmas-table-wrap tbody td .product-thumb-btn{width:36px;height:36px}
+  #sticky-table-header-host{display:none!important}
+}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .product-id-link{font-size:10px;color:#93c5fd;text-decoration:underline;text-underline-offset:2px}
 .product-id-link:hover{color:#bfdbfe}
@@ -863,6 +895,33 @@ function applyMetricFilterToTab(tab) {
   }
 }
 
+function decorateResponsiveTables(root) {
+  var scope = root || document;
+  var tables = scope.querySelectorAll('.twrap table, .xmas-table-wrap table');
+  tables.forEach(function(table) {
+    var headerRow = table.tHead && table.tHead.rows.length ? table.tHead.rows[0] : null;
+    if (!headerRow) return;
+    var labels = Array.from(headerRow.cells).map(function(cell) {
+      return String(cell.textContent || '').replace(/\s+/g, ' ').trim();
+    });
+    var wrap = table.closest('.twrap');
+    if (wrap) wrap.classList.toggle('has-responsive-cards', labels.length > 6);
+
+    Array.from(table.tBodies || []).forEach(function(body) {
+      Array.from(body.rows).forEach(function(row) {
+        var column = 0;
+        Array.from(row.cells).forEach(function(cell) {
+          var span = Math.max(1, Number(cell.colSpan) || 1);
+          var label = labels[column] || 'Thông tin';
+          if (!cell.hasAttribute('data-label')) cell.setAttribute('data-label', label);
+          column += span;
+        });
+      });
+    });
+  });
+}
+decorateResponsiveTables(document);
+
 function applyAllMetricFilters() {
   Object.keys(METRIC_FILTER_CONFIG).forEach(applyMetricFilterToTab);
 }
@@ -961,8 +1020,10 @@ if (window.MutationObserver) {
   var metricTableObserver = new MutationObserver(function(records) {
     var tabs = {};
     records.forEach(function(record) {
-      var host = record.target.closest && record.target.closest('.twrap');
-      var panel = host && host.closest('.tab-panel');
+      var host = record.target.closest && record.target.closest('.twrap, .xmas-table-wrap');
+      if (host) decorateResponsiveTables(host);
+      var twrap = host && host.classList.contains('twrap') ? host : null;
+      var panel = twrap && twrap.closest('.tab-panel');
       if (panel) tabs[panel.id.replace(/^tab-/, '')] = true;
     });
     Object.keys(tabs).forEach(applyMetricFilterToTab);
