@@ -93,12 +93,11 @@ tbody tr{border-bottom:1px solid #1a1d2e}
 tbody tr:last-child{border-bottom:none}
 tbody td{padding:7px 11px;color:#cbd5e1;vertical-align:middle}
 tbody tr:hover{background:#181b2e}
-.twrap.has-responsive-cards table{min-width:100%}
+.twrap.has-responsive-cards table{width:max-content;min-width:100%;table-layout:auto}
 @media(min-width:1200px){
-  .twrap.has-responsive-cards table{table-layout:fixed;width:100%}
-  .twrap.has-responsive-cards th,.twrap.has-responsive-cards td{min-width:0}
-  .twrap thead th{white-space:normal;line-height:1.3;padding:8px 8px;vertical-align:bottom}
-  .twrap tbody td{padding:7px 8px;overflow-wrap:anywhere}
+  .twrap.has-responsive-cards th,.twrap.has-responsive-cards td{min-width:72px;max-width:220px}
+  .twrap.has-responsive-cards thead th{white-space:normal;line-height:1.3;padding:8px 8px;vertical-align:bottom}
+  .twrap.has-responsive-cards tbody td{padding:7px 8px;overflow-wrap:break-word}
 }
 @media(max-width:760px){
   #main{padding:10px 9px}
