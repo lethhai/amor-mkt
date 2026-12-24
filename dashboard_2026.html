@@ -83,15 +83,19 @@ a{color:inherit;text-decoration:none}
 .twrap{overflow-x:auto;border-radius:10px;border:1px solid var(--bd);margin-bottom:16px;scrollbar-gutter:stable}
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead th{position:static;background:var(--surf);color:var(--tx4);font-weight:700;text-transform:uppercase;
-         font-size:10px;letter-spacing:.6px;padding:8px 11px;text-align:left;
+         font-size:10px;letter-spacing:.4px;padding:8px 8px;text-align:left;
          border-bottom:1px solid var(--bd);white-space:nowrap}
 #sticky-table-header-host{position:fixed;display:none;z-index:250;overflow:hidden;pointer-events:none;background:var(--surf);border-bottom:1px solid var(--bd);box-shadow:0 4px 10px rgba(0,0,0,.24)}
 #sticky-table-header-host table{position:absolute;top:0;border-collapse:collapse;table-layout:fixed;font-size:12px;pointer-events:auto}
 #sticky-table-header-host th{position:static!important;background:var(--surf);color:var(--tx4);font-weight:700;text-transform:uppercase;
-         font-size:10px;letter-spacing:.6px;padding:8px 11px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+         font-size:10px;letter-spacing:.4px;padding:8px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
 tbody tr{border-bottom:1px solid #1a1d2e}
 tbody tr:last-child{border-bottom:none}
-tbody td{padding:7px 11px;color:var(--tx1);vertical-align:middle}
+tbody td{padding:7px 8px;color:var(--tx1);vertical-align:middle}
+.pf-btn{padding:3px 8px!important;font-size:11px!important;white-space:nowrap}
+#pi-top-tbl td.pf-cell{width:1%;white-space:nowrap}
+#pi-top-tbl td:nth-child(4){max-width:200px;white-space:normal;line-height:1.25}
+#pi-top-tbl td:nth-child(5){max-width:110px;white-space:normal;line-height:1.2}
 tbody tr:hover{background:#181b2e}
 .twrap.has-responsive-cards table{width:max-content;min-width:100%;table-layout:auto}
 @media(min-width:1200px){
@@ -1319,7 +1323,28 @@ var PI_PAGE = 1;
 var PI_PAGE_SIZE = 20;
 var PI_CREATED_FROM = '';
 var PI_CREATED_TO = '';
-var PI_SORT = { col: 9, dir: -1 };
+// Cột bảng Product Performance: [nhãn ngắn, tên đầy đủ (tooltip), key sắp xếp hoặc '']
+var PI_COLS = [
+  ['#', 'Số thứ tự', ''],
+  ['Perf', 'Xem performance theo ngày của sản phẩm', ''],
+  ['Ảnh', 'Preview ảnh sản phẩm', ''],
+  ['Sản phẩm', 'Tên sản phẩm', ''],
+  ['Type', 'Product Type', ''],
+  ['Mkt', 'Market', ''],
+  ['Spend', 'Paid Spend ($)', 'spend'],
+  ['%Spend', '% trên tổng Paid Spend', ''],
+  ['Items', 'Shopify Main Items Sold (số item chính bán ra)', 'truePurch'],
+  ['Revenue', 'Allocated Shopify Revenue ($) — doanh thu đơn phân bổ cho item chính', 'trueRev'],
+  ['%Sales', '% trên tổng doanh thu phân bổ', ''],
+  ['G.ROAS', 'Product Gross ROAS = Allocated Revenue ÷ Paid Spend', 'trueRoas'],
+  ['Attr.Rev', 'Attr.Revenue ($) — doanh thu nền tảng ghi nhận', 'attrRev'],
+  ['Attr.ROAS', 'Attr.ROAS — nền tảng ghi nhận', 'attrRoas'],
+  ['FB/GG', 'Spend Facebook / Google', 'fbSpend'],
+  ['Ads', 'Xem danh sách Ads của sản phẩm', ''],
+  ['ID', 'Product ID', ''],
+  ['Tạo', 'Product Created At — ngày tạo sản phẩm', 'productCreatedAt']
+];
+var PI_SORT = { col: 8, dir: -1 };
 var PI_TYPES_DATA = [];
 var PI_TYPES_SORT = { col: 2, dir: -1 };
 var GG_PRODUCT_ROWS = [];
@@ -2106,6 +2131,7 @@ function renderOverview(d) {
   var orderDiscounts = o.discount || 0;
   var orderTips = o.tip || 0;
   var apiCostPerOrder = overviewOrders > 0 ? r2(aiSpend / overviewOrders) : 0;
+  var apiCostPct = overviewRevenue > 0 ? aiSpend / overviewRevenue * 100 : 0;
 
   document.getElementById('ov-kpis').innerHTML = noDataBanner + [
     kpi('Ads Spend', cur(overviewAdsSpend) + wowDelta(overviewAdsSpend,'spend'), 'Facebook + Google'),
@@ -2117,7 +2143,8 @@ function renderOverview(d) {
     kpi('AOV', cur(overviewAov), 'Shopify Revenue ÷ Shopify Orders', 'blue'),
     kpi('ROAS', nf(overviewRoas, 2) + 'x' + wowDelta(overviewRoas,'roas'), 'Shopify Revenue ÷ Ads Spend', roasCls(overviewRoas, 1.65)),
     kpi('Profit', cur(overviewProfit), 'Fulfillment ' + cur(fulfillmentCost) + ' · Fixed ' + cur(fixedCost) + ' · AI ' + cur(aiSpend), overviewProfit >= 0 ? 'green' : 'red'),
-    kpi('API Cost / Order', cur(apiCostPerOrder), 'GPT + Gemini ÷ Shopify Orders'),
+    kpi('API Cost', cur(aiSpend), 'GPT + Gemini · chiếm ' + nf(apiCostPct, 2) + '% Shopify Revenue', 'blue'),
+    kpi('API Cost / Order', cur(apiCostPerOrder), 'GPT + Gemini ÷ Shopify Orders · ' + nf(apiCostPct, 2) + '% revenue'),
     kpi('% Spend Ads', pct(overviewSpendPct), 'Ads Spend ÷ Shopify Revenue'),
   ].join('');
 
@@ -4182,9 +4209,9 @@ function renderPITable() {
 
   // Sort
   var col = PI_SORT.col, dir = PI_SORT.dir;
-  var colKeys = ['idx','productId','imageUrl','productCreatedAt','title','type','markets','spend',null,'truePurch','trueRev',null,'trueRoas','attrRev','attrRoas','fbSpend'];
+  var sortKey = (PI_COLS[col] && PI_COLS[col][2]) || 'truePurch';
   filtered.sort(function(a, b) {
-    var av = a[colKeys[col]], bv = b[colKeys[col]];
+    var av = a[sortKey], bv = b[sortKey];
     if (typeof av === 'string') return dir * av.localeCompare(bv);
     return dir * ((av || 0) - (bv || 0));
   });
@@ -4199,17 +4226,19 @@ function renderPITable() {
 
   var piSpendTotal = filtered.reduce(function(s,p) { return s+(Number(p.spend)||0); },0);
   var piRevenueTotal = filtered.reduce(function(s,p) { return s+(Number(p.trueRev)||0); },0);
-  var headers = ['#','ID','Preview','Product Created At','Product','Type','Market','Paid Spend','% Spend','Shopify Main Items Sold','Allocated Shopify Revenue ($)','% Sales','Product Gross ROAS','Attr.Revenue ($)','Attr.ROAS','FB/GG Spend','Xem Ads','Product Perform'];
-  var sortableIdx = [3,7,9,10,12,13,14]; // Created, Spend, Items Sold, Gross Sales, Gross ROAS, Attr Rev, Attr ROAS
+  var COLS = PI_COLS;
+  var headers = COLS.map(function(c) { return c[0]; });
+  var sortableIdx = COLS.map(function(c, i) { return c[2] ? i : -1; }).filter(function(i) { return i > -1; });
 
   var headerHtml = '<thead><tr>' + headers.map(function(h, i) {
     var isSortable = sortableIdx.indexOf(i) > -1;
     var indicator  = (PI_SORT.col === i) ? (PI_SORT.dir === 1 ? ' ▲' : ' ▼') : '';
+    var tip = escHtml(COLS[i][1] || h);
     if (isSortable) {
-      return '<th class="sortable" onclick="sortPI(' + i + ')" title="Sort by ' + h + '">'
+      return '<th class="sortable" onclick="sortPI(' + i + ')" title="' + tip + ' (bấm để sắp xếp)">'
         + h + '<span class="sort-indicator">' + indicator + '</span></th>';
     }
-    return '<th>' + h + '</th>';
+    return '<th title="' + tip + '">' + h + '</th>';
   }).join('') + '</tr></thead>';
 
   var bodyHtml = '<tbody>' + pageRows.map(function(p, i) {
@@ -4234,13 +4263,12 @@ function renderPITable() {
           + '<img class="product-thumb" src="' + escHtml(p.imageUrl) + '" alt="' + escHtml(p.title || 'Product preview') + '" loading="lazy">'
         + '</button>'
       : '<span class="product-thumb-empty">No img</span>';
+    var perfBtn = '<button class="filter-btn pf-btn" onclick="showProductPerformance(this)" data-product-id="' + escHtml(p.productId || '') + '" data-product-title="' + escHtml(p.title || '') + '" title="Xem performance theo ngày">📈 Perf</button>';
     return '<tr>'
       + '<td><span style="color:var(--tx4)">' + (startIdx + i + 1) + '</span></td>'
-      + '<td>' + idCell + '</td>'
+      + '<td class="pf-cell">' + perfBtn + '</td>'
       + '<td>' + previewCell + '</td>'
-      + '<td><span style="font-size:10px;color:var(--tx2)">' + escHtml(p.productCreatedAt || '–') + '</span></td>'
       + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml((p.title || p.productId || '').slice(0, 42)) + '</span></td>'
-         
       + '<td><span style="font-size:10px;color:#a78bfa">' + escHtml(p.type) + '</span></td>'
       + '<td>' + mkts + '</td>'
       + '<td class="num">' + cur(p.spend) + '</td>'
@@ -4253,9 +4281,10 @@ function renderPITable() {
       + '<td class="num" style="color:var(--tx2)">' + nf(p.attrRoas, 2) + 'x</td>'
       + '<td style="font-size:10px"><span style="color:#60a5fa">' + cur(p.fbSpend) + '</span>'
         + '/<span style="color:#4ade80">' + cur(p.ggSpend) + '</span></td>'
-      + '<td>' + (p.productId ? '<button class="filter-btn" onclick="openProductAds(this,\'facebook\')" data-product-id="' + escHtml(p.productId) + '">FB</button> '
-        + '<button class="filter-btn" onclick="openProductAds(this,\'google\')" data-product-id="' + escHtml(p.productId) + '">GG</button>' : '–') + '</td>'
-      + '<td><button class="filter-btn" onclick="showProductPerformance(this)" data-product-id="' + escHtml(p.productId || '') + '" data-product-title="' + escHtml(p.title || '') + '">Xem perform</button></td>'
+      + '<td>' + (p.productId ? '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'facebook\')" data-product-id="' + escHtml(p.productId) + '">FB</button> '
+        + '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'google\')" data-product-id="' + escHtml(p.productId) + '">GG</button>' : '–') + '</td>'
+      + '<td>' + idCell + '</td>'
+      + '<td><span style="font-size:10px;color:var(--tx2)">' + escHtml(p.productCreatedAt || '–') + '</span></td>'
       + '</tr>';
   }).join('') + '</tbody>';
 
