@@ -1280,8 +1280,8 @@ function isServiceType(t) {
 // ═══════════════════════════════════════
 // CONFIG & STATE
 // ═══════════════════════════════════════
-var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzJ0SPUH7g5La9IxxkD4JMeTQv4ZtRb_RjBEJbWf6FfiM-70C4Mt06v20L5tJLKJ-A8/exec';
-var GAS_URL_VERSION = '2026-11-07-v10';
+var DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyZUPE-VIe4oaUybK_PhP-2_0t4SJjrzAjUthPtIMCt7r_yWx_gJk1UzL0bRBnitvVu/exec';
+var GAS_URL_VERSION = '2026-12-24-v11';
 function getGasUrl() {
   try {
     // Older releases may have saved a retired deployment in this browser.
@@ -1497,20 +1497,72 @@ function unpackPayload(j) {
   return j;
 }
 
-async function fetchGAS(from, to) {
+// ── Lớp tải dữ liệu: nhớ trong trình duyệt + tải trước các khung hay dùng ──
+var PAYLOAD_MEMO = {};        // key -> { t, text }  (lưu chuỗi JSON thô, parse lại mỗi lần để renderer không làm bẩn bản gốc)
+var PAYLOAD_INFLIGHT = {};
+var MEMO_TTL = 5 * 60000;     // bản nhớ trong trình duyệt dùng được 5 phút
+var MEMO_MAX_TOTAL = 32e6;    // tổng số ký tự tối đa giữ lại
+var MEMO_MAX_ONE = 16e6;      // một payload lớn hơn mức này thì không giữ
+function memoKey(from, to) { return from + '_' + to + '_' + (getViewKey() ? 1 : 0); }
+function memoStore(key, text) {
+  if (text.length > MEMO_MAX_ONE) return;
+  PAYLOAD_MEMO[key] = { t: Date.now(), text: text };
+  var keys = Object.keys(PAYLOAD_MEMO).sort(function(a, b) { return PAYLOAD_MEMO[b].t - PAYLOAD_MEMO[a].t; });
+  var total = 0;
+  keys.forEach(function(k) { total += PAYLOAD_MEMO[k].text.length; if (total > MEMO_MAX_TOTAL) delete PAYLOAD_MEMO[k]; });
+}
+async function fetchGasText(from, to) {
   var controller = new AbortController();
   var timeout = setTimeout(function() { controller.abort(); }, 90000);
   try {
     var k = getViewKey();
     var r = await fetch(getGasUrl() + '?from=' + from + '&to=' + to + (k ? '&key=' + encodeURIComponent(k) : '') + '&pack=1' + (FORCE_FRESH ? '&nocache=1' : ''), {signal: controller.signal});
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    var j = unpackPayload(await r.json());
-    if (j && j.auth) { var ae = new Error(j.error || 'Cần mật khẩu'); ae.code = 'AUTH'; throw ae; }
-    return j;
+    return await r.text();
   } catch(e) {
     if (e.name === 'AbortError') throw new Error('Web App không trả dữ liệu sau 90 giây');
     throw e;
   } finally { clearTimeout(timeout); }
+}
+function getGasText(from, to) {
+  var key = memoKey(from, to);
+  if (!FORCE_FRESH) {
+    var m = PAYLOAD_MEMO[key];
+    if (m && Date.now() - m.t < MEMO_TTL) return Promise.resolve(m.text);
+    if (PAYLOAD_INFLIGHT[key]) return PAYLOAD_INFLIGHT[key];
+  }
+  var p = fetchGasText(from, to).then(function(text) {
+    if (text.slice(0, 12) === '{"ok":true,"') memoStore(key, text); // không nhớ lỗi / yêu cầu mật khẩu
+    return text;
+  });
+  PAYLOAD_INFLIGHT[key] = p;
+  var clear = function() { if (PAYLOAD_INFLIGHT[key] === p) delete PAYLOAD_INFLIGHT[key]; };
+  p.then(clear, clear);
+  return p;
+}
+async function fetchGAS(from, to) {
+  var text = await getGasText(from, to);
+  var j = unpackPayload(JSON.parse(text));
+  if (j && j.auth) { var ae = new Error(j.error || 'Cần mật khẩu'); ae.code = 'AUTH'; throw ae; }
+  return j;
+}
+// Tải trước (nền) các khung hay xem sau khi trang đã hiện dữ liệu, để đổi khung ngày gần như tức thì.
+var PREFETCH_STARTED = false;
+function schedulePrefetch() {
+  if (PREFETCH_STARTED) return;
+  try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
+  PREFETCH_STARTED = true;
+  setTimeout(async function() {
+    var presets = ['yesterday', '7', 'week', 'today', '30', 'mtd'];
+    for (var i = 0; i < presets.length; i++) {
+      try {
+        var r = rangeFrom(presets[i]);
+        await getGasText(r.from, r.to);
+        if (WOW_ON) { var pr = computePrevRange(r.from, r.to, presets[i]); if (pr) await getGasText(pr.from, pr.to); }
+      } catch (e) { /* tải trước lỗi thì bỏ qua */ }
+      await new Promise(function(res) { setTimeout(res, 800); });
+    }
+  }, 2500);
 }
 
 async function loadAll(from, to) {
@@ -1549,6 +1601,7 @@ async function loadAll(from, to) {
 
   ov(false);
   var lb = document.getElementById('lock-btn'); if (lb) lb.style.display = getViewKey() ? '' : 'none';
+  schedulePrefetch();
   // Allow Chrome to paint the cleared overlay before building tables and charts.
   await new Promise(function(resolve) { setTimeout(resolve, 0); });
 
@@ -4672,6 +4725,7 @@ function submitLock(ev) {
   loadAll(r.from, r.to);
 }
 function refreshLive() {
+  PAYLOAD_MEMO = {};
   FORCE_FRESH = true;
   var r = currentRange();
   loadAll(r.from, r.to).then(function() { FORCE_FRESH = false; }, function() { FORCE_FRESH = false; });
