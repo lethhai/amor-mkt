@@ -359,6 +359,15 @@ body{transition:background .25s,color .25s}
 .theme-menu .tm-row:last-child{margin-bottom:0}
 .theme-menu button{padding:4px 10px;border-radius:16px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font-size:11px;font-weight:600;cursor:pointer}
 .theme-menu button:hover{border-color:var(--ac);color:var(--ac4)}
+.dp-more-wrap{position:relative;display:inline-block}
+.dp-more{padding:4px 10px;border-radius:20px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dp-more:hover{border-color:var(--ac2);color:var(--ac4)}
+.dp-more.active{background:var(--ac3);border-color:var(--ac2);color:#fff}
+.dp-menu{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:400;min-width:330px;background:var(--surf);border:1px solid var(--bd2);border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dp-menu.open{display:block}
+.dp-menu .tm-lbl{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;margin:2px 0 6px}
+.dp-menu .tm-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.dp-menu .cr{flex-wrap:wrap}
 .theme-menu button.active{background:var(--ac3);border-color:var(--ac2);color:#fff}
 #prev-mode{background:var(--surf2);border:1px solid var(--bd2);color:var(--tx);border-radius:6px;padding:4px 6px;font-size:11px;outline:none}
 #prev-mode:focus{border-color:var(--ac2)}
@@ -411,11 +420,47 @@ body{transition:background .25s,color .25s}
 #lock input:focus{border-color:var(--ac2)}
 #lock button{width:100%;padding:9px;border:none;border-radius:8px;background:var(--ac3);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
 #lock button:hover{background:var(--ac5)}
+/* ═══ SEASON THEMES: 4 mùa × sáng/tối (áp cho cả trang) ═══ */
+:root[data-theme="dark"][data-season="spring"]{--bg:#15101a;--surf0:#130e17;--surf:#1e1624;--surf2:#271d2e;--bd:#3b2b44;--bd2:#4a3555;--tx:#f6e9f0;--tx1:#e4d0dc;--tx2:#bda2b3;--tx3:#9c8095;--tx4:#836a7d;--grid:#2b2031;--ac:#f472b6;--ac2:#ec4899;--ac3:#be185d;--ac4:#fbcfe8;--ac5:#db2777;--logo2:#86efac;--warn-bg:#2a1d10;--warn-bd:#b45309;--info-bg:#20172b;--info-bd:#4a3566;--bg-fx:radial-gradient(900px 520px at 88% -12%,rgba(244,114,182,.17),transparent 62%),radial-gradient(700px 500px at -6% 18%,rgba(134,239,172,.07),transparent 60%)}
+:root[data-theme="dark"][data-season="summer"]{--bg:#0d1620;--surf0:#0b131b;--surf:#142130;--surf2:#1b2c3e;--bd:#26405a;--bd2:#31506f;--tx:#eaf3fb;--tx1:#d3e2ef;--tx2:#9fb7cc;--tx3:#7f99b0;--tx4:#66809a;--grid:#1d3043;--ac:#fbbf24;--ac2:#f59e0b;--ac3:#b45309;--ac4:#fde68a;--ac5:#d97706;--logo2:#38bdf8;--warn-bg:#2a2208;--warn-bd:#b45309;--info-bg:#0f2236;--info-bd:#1f4666;--bg-fx:radial-gradient(900px 520px at 90% -15%,rgba(251,191,36,.19),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(56,189,248,.10),transparent 60%)}
+:root[data-theme="dark"][data-season="autumn"]{--bg:#16100c;--surf0:#130d0a;--surf:#20160f;--surf2:#2a1d14;--bd:#403023;--bd2:#51392a;--tx:#f7ece1;--tx1:#e6d3c0;--tx2:#bda58f;--tx3:#9b836e;--tx4:#82695a;--grid:#2e2218;--ac:#fb923c;--ac2:#f97316;--ac3:#c2410c;--ac4:#fed7aa;--ac5:#ea580c;--logo2:#fbbf24;--warn-bg:#2d1c08;--warn-bd:#b45309;--info-bg:#241a10;--info-bd:#5a3f26;--bg-fx:radial-gradient(900px 520px at 90% -12%,rgba(249,115,22,.18),transparent 62%),radial-gradient(700px 500px at -6% 16%,rgba(234,179,8,.08),transparent 60%)}
+:root[data-theme="dark"][data-season="winter"]{--bg:#0a121c;--surf0:#09101a;--surf:#111c2b;--surf2:#182739;--bd:#233a52;--bd2:#2e4b69;--tx:#e8f2fc;--tx1:#cfe0f0;--tx2:#9db6cd;--tx3:#7d97b0;--tx4:#637f9a;--grid:#1a2b3e;--ac:#38bdf8;--ac2:#0ea5e9;--ac3:#0369a1;--ac4:#bae6fd;--ac5:#0284c7;--logo2:#a5b4fc;--warn-bg:#231d0a;--warn-bd:#b45309;--info-bg:#0e2236;--info-bd:#1f4a6e;--bg-fx:radial-gradient(900px 520px at 88% -12%,rgba(56,189,248,.17),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(165,180,252,.09),transparent 60%)}
+:root[data-theme="light"][data-season="spring"]{--bg:#fff4f8;--surf0:#fde9f1;--surf:#ffffff;--surf2:#fff0f6;--bd:#f4d4e2;--bd2:#e9bcd0;--tx:#3b2030;--tx1:#52303f;--tx2:#6e4a5c;--tx3:#85606f;--tx4:#98727f;--grid:#f6e0ea;--ac:#be185d;--ac2:#db2777;--ac3:#be185d;--ac4:#9d174d;--ac5:#9d174d;--logo2:#047857;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#fde9f4;--info-bd:#f2c2d9;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(244,114,182,.24),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(110,231,183,.20),transparent 60%)}
+:root[data-theme="light"][data-season="summer"]{--bg:#fffaea;--surf0:#fdf0c9;--surf:#ffffff;--surf2:#fff7de;--bd:#f0e0b0;--bd2:#e5cf93;--tx:#33291a;--tx1:#4a3c24;--tx2:#665334;--tx3:#7d6a48;--tx4:#917d5a;--grid:#f3e8c6;--ac:#b45309;--ac2:#d97706;--ac3:#b45309;--ac4:#92400e;--ac5:#92400e;--logo2:#0369a1;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#e7f3fc;--info-bd:#b4d6ef;--bg-fx:radial-gradient(900px 520px at 92% -10%,rgba(251,191,36,.32),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(56,189,248,.18),transparent 60%)}
+:root[data-theme="light"][data-season="autumn"]{--bg:#fff5ea;--surf0:#fbe6d0;--surf:#ffffff;--surf2:#fff1e2;--bd:#efd3b6;--bd2:#e2bc98;--tx:#3a281a;--tx1:#523923;--tx2:#6f5238;--tx3:#85694e;--tx4:#987d62;--grid:#f3e0cc;--ac:#c2410c;--ac2:#ea580c;--ac3:#c2410c;--ac4:#9a3412;--ac5:#9a3412;--logo2:#a16207;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#fdeedd;--info-bd:#f0c9a2;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(249,115,22,.24),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(234,179,8,.16),transparent 60%)}
+:root[data-theme="light"][data-season="winter"]{--bg:#eff6fd;--surf0:#dfeaf6;--surf:#ffffff;--surf2:#f1f7fd;--bd:#d0e0ef;--bd2:#b8cfe4;--tx:#1b2b3d;--tx1:#2c4259;--tx2:#46607a;--tx3:#5d7791;--tx4:#7089a1;--grid:#dde9f4;--ac:#0369a1;--ac2:#0284c7;--ac3:#0369a1;--ac4:#075985;--ac5:#075985;--logo2:#4338ca;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#e4f1fc;--info-bd:#b4d3ef;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(56,189,248,.26),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(129,140,248,.15),transparent 60%)}
+:root[data-season="winter"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><g fill='%2338bdf8' fill-opacity='.30'><path d='M300 60l15-36 15 36zM322 60l19-48 19 48zM362 60l13-32 13 32zM392 60l18-42 18 42zM430 60l12-26 12 26zM456 60l17-40 17 40z'/></g><g fill='%2338bdf8' fill-opacity='.55'><circle cx='250' cy='14' r='2'/><circle cx='275' cy='34' r='1.5'/><circle cx='345' cy='8' r='1.8'/><circle cx='420' cy='18' r='2'/><circle cx='488' cy='12' r='1.6'/><circle cx='505' cy='40' r='2'/><circle cx='225' cy='42' r='1.3'/></g></svg>")}
+:root[data-season="autumn"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><g fill='%23f97316' fill-opacity='.38'><path d='M300 46c-8-12 0-24 14-28 5 14 0 26-14 28z'/><path d='M360 30c-7-10 0-20 12-24 4 12 0 21-12 24z'/><path d='M420 50c-8-12 0-24 14-28 5 14 0 26-14 28z'/><path d='M470 24c-7-10 0-20 12-24 4 12 0 21-12 24z'/></g><g fill='%23eab308' fill-opacity='.34'><path d='M335 56c-6-9 0-17 10-20 3 10 0 18-10 20z'/><path d='M395 22c-6-9 0-17 10-20 3 10 0 18-10 20z'/><path d='M500 52c-6-9 0-17 10-20 3 10 0 18-10 20z'/></g></svg>")}
+:root[data-season="spring"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><path d='M250 58C330 52 390 40 450 22S510 8 520 4' stroke='%23a16207' stroke-opacity='.35' stroke-width='2.5' fill='none'/><g fill='%23f472b6' fill-opacity='.55'><circle cx='320' cy='46' r='6'/><circle cx='372' cy='38' r='7'/><circle cx='420' cy='26' r='6'/><circle cx='462' cy='20' r='7'/><circle cx='500' cy='9' r='6'/></g><g fill='%23fde68a' fill-opacity='.8'><circle cx='320' cy='46' r='2'/><circle cx='372' cy='38' r='2.2'/><circle cx='420' cy='26' r='2'/><circle cx='462' cy='20' r='2.2'/><circle cx='500' cy='9' r='2'/></g><g fill='%2334d399' fill-opacity='.4'><ellipse cx='345' cy='50' rx='7' ry='3'/><ellipse cx='445' cy='30' rx='7' ry='3'/></g></svg>")}
+:root[data-season="summer"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><g stroke='%23fbbf24' stroke-opacity='.45' stroke-width='2' stroke-linecap='round'><path d='M470 4v6M470 30v6M448 20h6M486 20h6M454 6l4 4M482 30l4 4M486 6l-4 4M454 34l4-4'/></g><circle cx='470' cy='20' r='9' fill='%23fbbf24' fill-opacity='.55'/><path d='M250 50q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0' stroke='%2338bdf8' stroke-opacity='.5' stroke-width='2' fill='none'/><path d='M250 57q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0' stroke='%2338bdf8' stroke-opacity='.3' stroke-width='2' fill='none'/></svg>")}
+
+body{background-image:var(--bg-fx,none);background-attachment:fixed;background-repeat:no-repeat}
+#topbar{background:var(--surf)}
+:root[data-season] #topbar{background:linear-gradient(90deg,var(--surf) 40%,color-mix(in srgb,var(--ac) 16%,var(--surf)))}
+#tab-bar{position:relative}
+#tab-bar::before{content:'';position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:auto 100%;opacity:1;z-index:0}
+#tab-bar>*{position:relative;z-index:1}
+#sticky-header{box-shadow:0 2px 14px rgba(0,0,0,.18)}
+:root[data-season] #tab-bar{background:color-mix(in srgb,var(--surf0) 92%,var(--ac))}
+:root[data-season] .tab-btn.active{border-bottom-width:3px;color:var(--ac)}
+:root[data-season] .kpi,:root[data-season] .cbox,:root[data-season] .twrap{border-radius:14px;box-shadow:0 1px 0 color-mix(in srgb,var(--ac) 8%,transparent),0 6px 18px rgba(0,0,0,.10)}
+:root[data-season] .kpi{transition:transform .15s,box-shadow .15s}
+:root[data-season] .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 20%,transparent)}
+:root[data-season] .st{color:var(--ac4)}
+:root[data-season] .st::before{content:'';width:4px;height:12px;border-radius:2px;background:var(--ac);margin-right:8px;display:inline-block;vertical-align:-1px}
+:root[data-season] .st::after{background:linear-gradient(90deg,var(--bd),transparent)}
+:root[data-season] .infobox,:root[data-season] .disclaimer{border-radius:12px}
+:root[data-season] thead th{background:color-mix(in srgb,var(--surf) 90%,var(--ac))}
+:root[data-season] .logo{letter-spacing:.2px}
+#main{position:relative;z-index:1}
+#season-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media print{#season-fx{display:none}}
+
 </style>
 <script>
 (function(){try{var p=JSON.parse(localStorage.getItem('amor_theme_v1')||'{}');
 var mode=p.mode||'dark';if(mode==='system')mode=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
-var season=p.season||'default';
+var season=p.season||'auto';
 if(season==='auto'){var m=+new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date()).slice(5,7);season=m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter';}
 document.documentElement.setAttribute('data-theme',mode);
 if(season!=='default')document.documentElement.setAttribute('data-season',season);}catch(e){}})();
@@ -423,6 +468,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 </head>
 <body>
 
+<canvas id="season-fx" aria-hidden="true"></canvas>
 <div id="lock" class="hidden">
   <form onsubmit="submitLock(event)" autocomplete="off">
     <div class="lock-ico">🔒</div>
@@ -525,23 +571,36 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
   <div class="date-pills">
     <button class="dp" data-r="today">Hôm nay</button>
     <button class="dp" data-r="yesterday">Hôm qua</button>
-    <button class="dp" data-r="3">3N</button>
-    <button class="dp active" data-r="7">7N</button>
-    <button class="dp" data-r="14">14N</button>
-    <button class="dp" data-r="30">30N</button>
-    <button class="dp" data-r="mtd">Tháng này</button>
-    <button class="dp" data-r="lastmonth">Tháng trước</button>
-    <button class="dp" data-r="qtd">Quý này</button>
-    <button class="dp" data-r="lastquarter">Quý trước</button>
-    <button class="dp" data-r="ytd">Năm nay</button>
-    <button class="dp" data-r="all">Tất cả</button>
-  </div>
-  <div class="cr">
-    <span style="color:var(--tx4);font-size:11px">Từ</span>
-    <input type="date" id="cf">
-    <span style="color:var(--tx4)">→</span>
-    <input type="date" id="ct">
-    <button onclick="applyCustom()">Áp dụng</button>
+    <button class="dp active" data-r="7">7 ngày qua</button>
+    <button class="dp" data-r="week">Tuần này</button>
+    <div class="dp-more-wrap">
+      <button class="dp-more" id="dp-more" type="button" onclick="toggleDpMenu(event)">Khác ▾</button>
+      <div class="dp-menu" id="dp-menu" onclick="event.stopPropagation()">
+        <div class="tm-lbl">Gần đây</div>
+        <div class="tm-row">
+          <button class="dp" data-r="3">3 ngày</button>
+          <button class="dp" data-r="14">14 ngày</button>
+          <button class="dp" data-r="30">30 ngày</button>
+          <button class="dp" data-r="lastweek">Tuần trước</button>
+        </div>
+        <div class="tm-lbl">Theo lịch</div>
+        <div class="tm-row">
+          <button class="dp" data-r="mtd">Tháng này</button>
+          <button class="dp" data-r="lastmonth">Tháng trước</button>
+          <button class="dp" data-r="qtd">Quý này</button>
+          <button class="dp" data-r="lastquarter">Quý trước</button>
+          <button class="dp" data-r="ytd">Năm nay</button>
+          <button class="dp" data-r="all">Tất cả</button>
+        </div>
+        <div class="tm-lbl">Tùy chọn ngày</div>
+        <div class="cr">
+          <input type="date" id="cf">
+          <span style="color:var(--tx4)">→</span>
+          <input type="date" id="ct">
+          <button onclick="applyCustom()">Áp dụng</button>
+        </div>
+      </div>
+    </div>
   </div>
   <button class="wow-toggle" id="wow-btn" onclick="toggleWoW()" title="So sánh vs kỳ trước">
     <span class="toggle-dot"></span>
@@ -567,6 +626,11 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
         <button data-mode="light" onclick="setThemeMode('light')">☀️ Sáng</button>
         <button data-mode="system" onclick="setThemeMode('system')">💻 Theo máy</button>
       </div>
+      <div class="tm-lbl">Hiệu ứng nền</div>
+      <div class="tm-row" id="tm-fx">
+        <button data-fx="1" onclick="setThemeFx(true)">✨ Bật</button>
+        <button data-fx="0" onclick="setThemeFx(false)">Tắt</button>
+      </div>
       <div class="tm-lbl">Mùa</div>
       <div class="tm-row" id="tm-season">
         <button data-season="auto" onclick="setThemeSeason('auto')">✨ Tự động</button>
@@ -578,6 +642,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       </div>
     </div>
   </div>
+  <button class="btn-settings" id="refresh-btn" onclick="refreshLive()" title="Quét live ngay (bỏ qua snapshot 30 phút)">🔄</button>
   <button class="btn-settings" id="lock-btn" onclick="lockDashboard()" title="Khóa dashboard / đăng xuất" style="display:none">🔒</button>
   <button class="btn-settings" onclick="openSettings()" title="Cài đặt URL">⚙️</button>
 </div>
@@ -695,15 +760,12 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 
   <!-- TAB 3 — STORE -->
   <div class="tab-panel" id="tab-store">
-    <div class="filter-bar" style="margin-bottom:12px">
-      <span style="font-size:11px;color:var(--tx4);font-weight:600">Market:</span>
-      <button class="filter-btn active" onclick="setStoreMarket(this,'all')">🌍 Tất cả</button>
-      <button class="filter-btn" onclick="setStoreMarket(this,'ES')">🇪🇸 ES</button>
-      <button class="filter-btn" onclick="setStoreMarket(this,'IT')">🇮🇹 IT</button>
-    </div> 
-    <div class="filter-bar" style="margin-bottom:12px" id="st-type-pills"></div>   
-    <div class="filter-bar" style="margin-bottom:12px" id="st-occasion-pills"></div>
-    <div class="filter-bar" style="margin-bottom:12px" id="st-interest-pills"></div>
+    <div class="pi-filter-stack">
+      <div id="st-market-pills"></div>
+      <div id="st-type-pills"></div>
+      <div id="st-occasion-pills"></div>
+      <div id="st-interest-pills"></div>
+    </div>
     <div class="disclaimer">
       <div class="di">🛒</div>
       <p><strong>Dữ liệu thuần Shopify — Cấp độ Order &amp; Sản phẩm · Currency: USD ($)</strong>
@@ -766,6 +828,10 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <div class="g2">
       <div><div class="st">Attr.Revenue và Spend theo ngày</div><div class="cbox"><div class="chart-container"><canvas id="ch-fb-daily"></canvas></div></div></div>
       <div><div class="st">Phân bổ spend theo market</div><div class="cbox"><div class="chart-container-sm"><canvas id="ch-fb-market"></canvas></div></div></div>
+    </div>
+    <div class="g2">
+      <div><div class="st">Phân bổ spend theo Ad Account</div><div class="cbox"><div class="chart-container-sm"><canvas id="ch-fb-account"></canvas></div></div></div>
+      <div><div class="st">Ad Account × Market · đối chiếu spend</div><div class="infobox">Dùng để kiểm tra dữ liệu cũ khi chạy nhiều tài khoản, và phát hiện account chạy chéo market. Cột "Chéo market" báo khi market phụ chiếm từ 5% spend của account.</div><div id="fb-account-matrix" class="twrap"></div></div>
     </div>
     <div id="fb-focus" class="infobox" style="display:none"></div>
     <div class="section"><div class="st">Facebook Campaign → Ad Set → Ad</div><div id="cp-fb-hierarchy" class="twrap"></div></div>
@@ -1284,6 +1350,7 @@ try { PREV_MODE = localStorage.getItem('amor_prev_mode') || 'auto'; } catch (e) 
 var DATA_START = '2026-01-01'; // dữ liệu Shopify bắt đầu từ ngày này
 var FB_FILTER = { account: [], market: [], status: [], types: [], occasions: [], interests: [], recipients: [] };
 var FB_SEARCH = '';
+var FORCE_FRESH = false; // true = bỏ qua snapshot, quét live một lần
 var OV_MARKET = 'all'; // Marketing Overview chart store selector
 
 // ═══════════════════════════════════════
@@ -1313,6 +1380,10 @@ function rangeFrom(r) {
   var monthStart = t.slice(0, 8) + '01';
   var qStartOf = function(d) { var m = +d.slice(5, 7); var qm = Math.floor((m - 1) / 3) * 3 + 1; return d.slice(0, 5) + (qm < 10 ? '0' : '') + qm + '-01'; };
   var endOr = function(from) { return y >= from ? y : t; }; // ngày đầu kỳ: dùng hôm nay để không bị from > to
+  var dowOff = (new Date(t + 'T12:00:00Z').getUTCDay() + 6) % 7; // Thứ 2 = 0
+  var weekStart = addDays(t, -dowOff);
+  if (r === 'week') return { from: weekStart, to: endOr(weekStart) };
+  if (r === 'lastweek') return { from: addDays(weekStart, -7), to: addDays(weekStart, -1) };
   if (r === 'mtd') return { from: monthStart, to: endOr(monthStart) };
   if (r === 'lastmonth') { var lm = addDays(monthStart, -1); return { from: lm.slice(0, 8) + '01', to: lm }; }
   if (r === 'qtd') { var qs = qStartOf(t); return { from: qs, to: endOr(qs) }; }
@@ -1401,14 +1472,39 @@ function retryDashboard() {
 // ═══════════════════════════════════════
 // FETCH
 // ═══════════════════════════════════════
+// Giải nén payload từ Web App (xem _packPayload trong WebApp): trả lại adsRows/shopifyRows dạng object như cũ.
+function unpackPayload(j) {
+  if (!j || (!j.adsRowsPacked && !j.shopifyRowsPacked)) return j;
+  var strs = j.strs || [];
+  ['adsRows', 'shopifyRows'].forEach(function(name) {
+    var pk = j[name + 'Packed'];
+    if (!pk) return;
+    var keys = pk.keys, data = pk.data, out = new Array(data.length);
+    for (var i = 0; i < data.length; i++) {
+      var row = data[i], o = {};
+      for (var k = 0; k < keys.length; k++) {
+        var v = row[k];
+        if (v === '\u27E7') continue;
+        if (typeof v === 'string' && v.charAt(0) === '\u27E6') v = strs[+v.slice(1)];
+        o[keys[k]] = v;
+      }
+      out[i] = o;
+    }
+    j[name] = out;
+    delete j[name + 'Packed'];
+  });
+  delete j.strs;
+  return j;
+}
+
 async function fetchGAS(from, to) {
   var controller = new AbortController();
   var timeout = setTimeout(function() { controller.abort(); }, 90000);
   try {
     var k = getViewKey();
-    var r = await fetch(getGasUrl() + '?from=' + from + '&to=' + to + (k ? '&key=' + encodeURIComponent(k) : ''), {signal: controller.signal});
+    var r = await fetch(getGasUrl() + '?from=' + from + '&to=' + to + (k ? '&key=' + encodeURIComponent(k) : '') + '&pack=1' + (FORCE_FRESH ? '&nocache=1' : ''), {signal: controller.signal});
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    var j = await r.json();
+    var j = unpackPayload(await r.json());
     if (j && j.auth) { var ae = new Error(j.error || 'Cần mật khẩu'); ae.code = 'AUTH'; throw ae; }
     return j;
   } catch(e) {
@@ -1431,8 +1527,10 @@ async function loadAll(from, to) {
     prevFrom = pr ? pr.from : ''; prevTo = pr ? pr.to : '';
 
     // Chỉ gọi một payload chính và tùy chọn một kỳ so sánh; tránh fetch thừa.
-    main = await fetchGAS(from, to);
-    prev = (WOW_ON && pr) ? await fetchGAS(prevFrom, prevTo) : null;
+    var mainP = fetchGAS(from, to);
+    var prevP = (WOW_ON && pr) ? fetchGAS(prevFrom, prevTo).catch(function() { return null; }) : Promise.resolve(null);
+    main = await mainP;
+    prev = await prevP;
 
     if (!main || !main.ok) throw new Error(
       (main && main.error) ? main.error : 'GAS không trả về dữ liệu hợp lệ'
@@ -2259,17 +2357,9 @@ function renderStore(d) {
     return k !== 'Unknown' && !isServiceType(k);
   }).sort();
 
-  var pillsHtml = '<span style="font-size:11px;color:var(--tx4);font-weight:600;margin-right:4px">Type:</span>'
-    + '<button class="filter-btn ' + (ST_TYPES.length === 0 ? 'active' : '') + '" '
-    + 'onclick="setStoreTypes(this,\'\')" >Tất cả</button>'
-    + allTypes.map(function(t) {
-        var isActive = ST_TYPES.indexOf(t) > -1;
-        return '<button class="filter-btn ' + (isActive ? 'active' : '') + '" '
-          + 'onclick="setStoreTypes(this,\'' + t + '\')">' + t + '</button>';
-      }).join('');
-
-  var pillsEl = document.getElementById('st-type-pills');
-  if (pillsEl) pillsEl.innerHTML = pillsHtml;
+  allTypes.sort(function(x, y) { return ((st[y] && st[y].revenue) || 0) - ((st[x] && st[x].revenue) || 0) || x.localeCompare(y); });
+  renderFilterPills('st-market-pills', 'Market', ['ES', 'IT'], ST_MARKET === 'all' ? [] : [ST_MARKET], 'setStoreMarketPill');
+  renderFilterPills('st-type-pills', 'Product Type', allTypes, ST_TYPES, 'setStoreTypes');
   var fo = d.filterOptions || {};
   renderFilterPills('st-occasion-pills', 'Occasion', fo.occasions || [], ST_OCCASIONS, 'setStoreOccasion');
   renderFilterPills('st-interest-pills', 'Interest', fo.interests || [], ST_INTERESTS, 'setStoreInterest');
@@ -2868,6 +2958,48 @@ function clearFbFilters() {
   fbRerender();
 }
 
+function renderFbAccountSplit(rows) {
+  var acc = {};
+  rows.forEach(function(r) {
+    var name = r.account || '(không rõ account)';
+    if (!acc[name]) acc[name] = { name: name, spend: 0, ES: 0, IT: 0, 'Khác': 0 };
+    var sp = Number(r.spend) || 0;
+    acc[name].spend += sp; acc[name][spendMarketKey(r.country)] += sp;
+  });
+  var list = Object.keys(acc).map(function(k) { return acc[k]; }).filter(function(a) { return a.spend > 0; })
+    .sort(function(a, b) { return b.spend - a.spend; });
+  var total = list.reduce(function(sum, a) { return sum + a.spend; }, 0);
+  mkCh('ch-fb-account', {
+    type: 'doughnut',
+    data: { labels: list.map(function(a) { return a.name; }),
+      datasets: [{ data: list.map(function(a) { return a.spend; }),
+        backgroundColor: list.map(function(a, i) { return ACCOUNT_COLORS[i % ACCOUNT_COLORS.length]; }), borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'right' }, tooltip: { callbacks: { label: function(ctx) {
+        return ' ' + cur(ctx.raw) + ' · ' + pct(total > 0 ? ctx.raw / total * 100 : 0);
+      } } } } }
+  });
+  var el = document.getElementById('fb-account-matrix');
+  if (!list.length) { el.innerHTML = '<div class="placeholder"><div class="ph-title">Không có spend theo account trong khoảng này</div></div>'; return; }
+  var tot = { ES: 0, IT: 0, 'Khác': 0 };
+  var body = list.map(function(a) {
+    ['ES', 'IT', 'Khác'].forEach(function(m) { tot[m] += a[m]; });
+    var parts = ['ES', 'IT', 'Khác'].map(function(m) { return { m: m, v: a[m] }; }).sort(function(x, y) { return y.v - x.v; });
+    var minor = a.spend > 0 ? (a.spend - parts[0].v) / a.spend * 100 : 0;
+    var flag = minor >= 5 ? '<span style="color:#f59e0b;font-weight:700">⚠ ' + pct(minor) + ' ' + parts.slice(1).filter(function(x) { return x.v > 0; }).map(function(x) { return x.m; }).join('/') + '</span>'
+      : '<span style="color:var(--tx4)">Một market (' + parts[0].m + ')</span>';
+    return [
+      '<strong>' + escHtml(a.name) + '</strong>',
+      '<span class="num">' + cur(a.ES) + '</span>', '<span class="num">' + cur(a.IT) + '</span>', '<span class="num">' + cur(a['Khác']) + '</span>',
+      '<span class="num"><strong>' + cur(a.spend) + '</strong></span>',
+      '<span class="num">' + pct(total > 0 ? a.spend / total * 100 : 0) + '</span>', flag
+    ];
+  });
+  body.push(['<strong>Tổng</strong>', '<span class="num">' + cur(tot.ES) + '</span>', '<span class="num">' + cur(tot.IT) + '</span>',
+    '<span class="num">' + cur(tot['Khác']) + '</span>', '<span class="num"><strong>' + cur(total) + '</strong></span>', '<span class="num">100%</span>', '']);
+  el.innerHTML = mkTable(['Ad Account', 'ES ($)', 'IT ($)', 'Khác ($)', 'Tổng ($)', '% Tổng', 'Chéo market'], body);
+}
+
 function renderFacebookAds(d) {
   var allFacebookRows = (d.adsRows || []).filter(function(r) { return r.source === 'FB'; });
   var rows = allFacebookRows.filter(function(r) { return !AD_PRODUCT_FOCUS || String(r.productId) === AD_PRODUCT_FOCUS; });
@@ -2928,6 +3060,7 @@ function renderFacebookAds(d) {
       plugins: { legend: { position: 'right' }, tooltip: { callbacks: { label: function(ctx) { return ' ' + cur(ctx.raw) + ' spend'; } } } } }
   });
 
+  renderFbAccountSplit(rows);
   renderFbHierarchy(Object.assign({}, d, { adsRows: rows }));
   renderTopCreatives(d, fbFiltersActive() ? rows : null);
   renderFBSignals(rows, allFacebookRows);
@@ -3713,7 +3846,7 @@ function renderFilterPills(containerId, label, options, selected, handlerName, a
   if (!el) return;
   options = (options || []).filter(Boolean);
   selected = selected || [];
-  if (!/^(pi|fb)-/.test(containerId)) {
+  if (!/^(pi|fb|st)-/.test(containerId)) {
     var legacyHtml = '<span style="font-size:11px;color:var(--tx4);font-weight:600;margin-right:4px">' + label + ':</span>';
     legacyHtml += '<button class="filter-btn ' + (selected.length === 0 ? 'active' : '') + '" onclick="' + handlerName + '(this,\'\')">' + (allLabel || 'Tất cả') + '</button>';
     legacyHtml += options.map(function(v) {
@@ -4218,24 +4351,11 @@ function setStoreMarket(btn, mkt) {
   renderStore(DATA);
 }
 
+function setStoreMarketPill(btn, v) { ST_MARKET = v || 'all'; renderStore(DATA); }
 function setStoreTypes(btn, type) {
-  if (type === '') {
-    ST_TYPES = [];
-    document.querySelectorAll('#st-type-pills .filter-btn').forEach(function(b) {
-      b.classList.remove('active');
-    });
-    btn.classList.add('active');
-  } else {
-    var idx = ST_TYPES.indexOf(type);
-    if (idx > -1) ST_TYPES.splice(idx, 1);
-    else ST_TYPES.push(type);
-    var allBtn = document.querySelector('#st-type-pills .filter-btn:first-child');
-    if (allBtn) allBtn.classList.toggle('active', ST_TYPES.length === 0);
-    btn.classList.toggle('active', ST_TYPES.indexOf(type) > -1);
-  }
+  ST_TYPES = toggleFilterValue(ST_TYPES, type);
   renderStore(DATA);
 }
-
 function setStoreOccasion(btn, value) {
   ST_OCCASIONS = toggleFilterValue(ST_OCCASIONS, value);
   renderStore(DATA);
@@ -4551,6 +4671,11 @@ function submitLock(ev) {
   var r = currentRange();
   loadAll(r.from, r.to);
 }
+function refreshLive() {
+  FORCE_FRESH = true;
+  var r = currentRange();
+  loadAll(r.from, r.to).then(function() { FORCE_FRESH = false; }, function() { FORCE_FRESH = false; });
+}
 function lockDashboard() {
   setViewKey('');
   location.reload();
@@ -4559,7 +4684,7 @@ function lockDashboard() {
 // ═══════════════════════════════════════
 // THEME · sáng/tối + 4 mùa (lưu trong localStorage của trình duyệt này)
 // ═══════════════════════════════════════
-var THEME = { mode: 'dark', season: 'default' };
+var THEME = { mode: 'dark', season: 'auto', fx: true };
 var SEASON_ICON = { default: '', spring: '🌸 ', summer: '🌞 ', autumn: '🍂 ', winter: '❄️ ' };
 function cssv(name) {
   var v = '';
@@ -4567,7 +4692,7 @@ function cssv(name) {
   return v || '#94a3b8';
 }
 function themeLoad() {
-  try { var p = JSON.parse(localStorage.getItem('amor_theme_v1') || '{}'); THEME.mode = p.mode || 'dark'; THEME.season = p.season || 'default'; } catch (e) {}
+  try { var p = JSON.parse(localStorage.getItem('amor_theme_v1') || '{}'); THEME.mode = p.mode || 'dark'; THEME.season = p.season || 'auto'; THEME.fx = (p.fx === undefined) ? !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) : !!p.fx; } catch (e) {}
 }
 function themeSave() { try { localStorage.setItem('amor_theme_v1', JSON.stringify(THEME)); } catch (e) {} }
 function resolveThemeMode(m) {
@@ -4579,6 +4704,75 @@ function resolveSeason(s) {
   var m = +today().slice(5, 7);
   return m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
 }
+
+// ── Hiệu ứng nền theo mùa (canvas nhẹ, tự tắt khi tab ẩn / reduced-motion) ──
+var FX = { raf: 0, parts: [], ctx: null, w: 0, h: 0, last: 0, season: '' };
+function fxResize() {
+  var c = document.getElementById('season-fx'); if (!c) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  FX.w = window.innerWidth; FX.h = window.innerHeight;
+  c.width = FX.w * dpr; c.height = FX.h * dpr;
+  FX.ctx = c.getContext('2d'); FX.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function fxMake(season, light) {
+  var n = Math.max(18, Math.min(56, Math.round(FX.w / 28))), out = [];
+  var leaf = ['#fb923c', '#f97316', '#dc2626', '#eab308'];
+  for (var i = 0; i < n; i++) {
+    var p = { x: Math.random() * FX.w, y: Math.random() * FX.h, ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .03 };
+    if (season === 'winter') { p.r = 1.3 + Math.random() * 2.4; p.vy = .25 + Math.random() * .6; p.sw = .4; p.col = light ? 'rgba(90,140,190,.55)' : 'rgba(255,255,255,.75)'; }
+    else if (season === 'spring') { p.r = 4 + Math.random() * 4; p.vy = .35 + Math.random() * .55; p.sw = .9; p.col = light ? 'rgba(236,72,153,.38)' : 'rgba(249,168,212,.55)'; }
+    else if (season === 'autumn') { p.r = 5 + Math.random() * 5; p.vy = .4 + Math.random() * .7; p.sw = 1.1; p.col = leaf[i % 4]; p.a = light ? .45 : .6; }
+    else { p.r = 1.2 + Math.random() * 2.4; p.vy = -(.1 + Math.random() * .3); p.sw = .3; p.col = light ? 'rgba(217,119,6,.45)' : 'rgba(253,230,138,.5)'; }
+    out.push(p);
+  }
+  return out;
+}
+function fxFrame(ts) {
+  FX.raf = requestAnimationFrame(fxFrame);
+  if (document.hidden || ts - FX.last < 33) return;
+  var dt = Math.min(2.5, (ts - FX.last) / 16.7 || 1); FX.last = ts;
+  var c = FX.ctx; if (!c) return;
+  c.clearRect(0, 0, FX.w, FX.h);
+  var se = FX.season;
+  FX.parts.forEach(function(p) {
+    p.ph += .02 * dt; p.rot += p.vr * dt;
+    p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sw * dt;
+    if (p.vy > 0 && p.y > FX.h + 12) { p.y = -12; p.x = Math.random() * FX.w; }
+    if (p.vy < 0 && p.y < -12) { p.y = FX.h + 12; p.x = Math.random() * FX.w; }
+    if (p.x < -14) p.x = FX.w + 12; if (p.x > FX.w + 14) p.x = -12;
+    c.save(); c.translate(p.x, p.y); c.rotate(p.rot);
+    if (se === 'autumn') {
+      c.globalAlpha = p.a; c.fillStyle = p.col; c.beginPath();
+      c.moveTo(0, -p.r); c.quadraticCurveTo(p.r * .9, -p.r * .2, 0, p.r); c.quadraticCurveTo(-p.r * .9, -p.r * .2, 0, -p.r); c.fill();
+    } else if (se === 'spring') {
+      c.fillStyle = p.col; c.beginPath(); c.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.2832); c.fill();
+    } else {
+      c.fillStyle = p.col; c.beginPath(); c.arc(0, 0, p.r, 0, 6.2832); c.fill();
+    }
+    c.restore();
+  });
+}
+function fxStop() { if (FX.raf) cancelAnimationFrame(FX.raf); FX.raf = 0; var c = document.getElementById('season-fx'); if (c && FX.ctx) FX.ctx.clearRect(0, 0, FX.w, FX.h); }
+function fxApply(season, light) {
+  fxStop();
+  if (!THEME.fx || season === 'default') return;
+  fxResize(); FX.season = season; FX.parts = fxMake(season, light); FX.last = 0;
+  FX.raf = requestAnimationFrame(fxFrame);
+}
+window.addEventListener('resize', function() { if (FX.raf) { fxResize(); FX.parts = fxMake(FX.season, resolveThemeMode(THEME.mode) === 'light'); } });
+// Biểu đồ dùng màu tím gốc (#a78bfa) sẽ đổi theo màu nhấn của mùa
+try {
+  Chart.register({ id: 'seasonRemap', beforeUpdate: function(chart) {
+    if (!document.documentElement.hasAttribute('data-season')) return;
+    chart.data.datasets.forEach(function(ds) {
+      ['borderColor', 'backgroundColor'].forEach(function(k) {
+        if (typeof ds[k] === 'string' && ds[k].toLowerCase() === '#a78bfa') ds[k] = cssv('--ac');
+      });
+    });
+  } });
+} catch (e) {}
+function setThemeFx(on) { THEME.fx = !!on; themeSave(); applyTheme(false); }
+
 function applyTheme(initial) {
   var root = document.documentElement;
   root.setAttribute('data-theme', resolveThemeMode(THEME.mode));
@@ -4588,6 +4782,8 @@ function applyTheme(initial) {
   Chart.defaults.color = cssv('--tx3');
   Chart.defaults.borderColor = cssv('--grid');
   GRID.color = cssv('--grid');
+  fxApply(se, resolveThemeMode(THEME.mode) === 'light');
+  document.querySelectorAll('#tm-fx button').forEach(function(b) { b.classList.toggle('active', (b.dataset.fx === '1') === !!THEME.fx); });
   document.querySelectorAll('#tm-mode button').forEach(function(b) { b.classList.toggle('active', b.dataset.mode === THEME.mode); });
   document.querySelectorAll('#tm-season button').forEach(function(b) { b.classList.toggle('active', b.dataset.season === THEME.season); });
   if (!initial && DATA) renderAll(); // vẽ lại biểu đồ với màu mới
@@ -4611,12 +4807,24 @@ document.querySelectorAll('.dp').forEach(function(btn) {
     document.querySelectorAll('.dp').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
     CUR_PRESET = btn.dataset.r;
+    closeDpMenu(); syncMoreLabel();
     var range = rangeFrom(btn.dataset.r);
     document.getElementById('cf').value = range.from;
     document.getElementById('ct').value = range.to;
     loadAll(range.from, range.to);
   });
 });
+
+function toggleDpMenu(ev) { if (ev) ev.stopPropagation(); document.getElementById('dp-menu').classList.toggle('open'); }
+function closeDpMenu() { var m = document.getElementById('dp-menu'); if (m) m.classList.remove('open'); }
+function syncMoreLabel() {
+  var act = document.querySelector('.dp.active'), more = document.getElementById('dp-more');
+  if (!more) return;
+  var inMenu = !!(act && act.closest('#dp-menu'));
+  more.classList.toggle('active', inMenu || CUR_PRESET === 'custom');
+  more.textContent = inMenu ? act.textContent + ' ▾' : (CUR_PRESET === 'custom' ? 'Tùy chọn ▾' : 'Khác ▾');
+}
+document.addEventListener('click', closeDpMenu);
 
 function applyCustom() {
   var from = document.getElementById('cf').value;
@@ -4625,6 +4833,7 @@ function applyCustom() {
   if (from > to)    { alert('Từ ngày phải ≤ đến ngày'); return; }
   document.querySelectorAll('.dp').forEach(function(b) { b.classList.remove('active'); });
   CUR_PRESET = 'custom';
+  closeDpMenu(); syncMoreLabel();
   loadAll(from, to);
 }
 
@@ -4652,6 +4861,7 @@ document.querySelectorAll('.tab-btn').forEach(function(btn) {
 (function() {
   themeLoad(); applyTheme(true);
   var pm = document.getElementById('prev-mode'); if (pm) pm.value = PREV_MODE;
+  syncMoreLabel();
   var range = rangeFrom('7'); // Last 7 ngày đã qua (exclude today)
   document.getElementById('cf').value = range.from;
   document.getElementById('ct').value = range.to;
