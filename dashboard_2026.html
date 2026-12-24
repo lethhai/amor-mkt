@@ -665,7 +665,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <div id="ov-kpis" class="kpi-grid"></div>
     <div class="section">
       <div class="st">Hiệu quả theo Market — ES vs IT</div>
-      <div class="infobox">💱 <strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> được tính bằng <code>total_price</code> của đơn chia đều cho từng đơn vị item chính có đơn giá quy đổi trên $10 USD. Phụ kiện vẫn có thể xuất hiện trong thống kê item, nhưng không nhận phần revenue phân bổ. <strong>Attr.*</strong> là số platform tự ghi nhận, có thể trùng attribution giữa Facebook và Google.</div>
+      <div class="infobox">💱 <strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> được tính bằng <code>total_price</code> của đơn chia đều cho từng đơn vị item chính có đơn giá quy đổi trên $10 USD. Phụ kiện vẫn có thể xuất hiện trong thống kê item, nhưng không nhận phần revenue phân bổ. <strong>Attr.*</strong> là tổng Facebook + Google, số platform tự ghi nhận nên có thể trùng attribution giữa hai kênh.</div>
       <div id="ov-market-tbl" class="twrap"></div>
     </div>
     <div class="section">
@@ -674,16 +674,9 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div id="ov-channel-tbl" class="twrap"></div>
     </div>
     <div class="section">
-      <div class="st">Spend theo Ad Account &amp; Market</div>
-      <div class="infobox">Spend lấy từ từng dòng FB_ADS / GG_ADS trong khoảng ngày đang chọn, nhóm theo tài khoản quảng cáo và market của dòng đó. Attr.Revenue/ROAS là số nền tảng tự ghi nhận, chỉ dùng để so sánh tương đối giữa các account.</div>
-      <div class="ov-split">
-        <div><div class="ctitle" style="margin-bottom:6px">Theo Ad Account</div><div id="ov-account-tbl" class="twrap"></div></div>
-        <div><div class="ctitle" style="margin-bottom:6px">Theo Market × Kênh</div><div id="ov-mktchan-tbl" class="twrap"></div></div>
-      </div>
-      <div class="cbox">
-        <div class="ctitle">Spend theo ngày · chia theo Ad Account</div>
-        <div class="chart-container"><canvas id="ch-ov-account-daily"></canvas></div>
-      </div>
+      <div class="st">Spend theo Market × Kênh</div>
+      <div class="infobox">Spend lấy từ FB_ADS / GG_ADS trong khoảng ngày đang chọn, nhóm theo market của từng dòng. Attr.ROAS là số nền tảng tự ghi nhận (có thể trùng attribution giữa hai kênh). Phân tích theo Ad Account xem ở tab Facebook.</div>
+      <div id="ov-mktchan-tbl" class="twrap"></div>
     </div>
     <div class="section">
       <div class="st">Marketing performance theo ngày</div>
@@ -695,7 +688,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
           <button class="filter-btn" data-overview-market="IT" onclick="setOverviewMarket('IT')">🇮🇹 IT</button>
         </div>
         <div class="ctitle" id="ov-daily-title">Revenue · Ads Spend · Profit theo ngày</div>
-        <div class="infobox" style="margin-bottom:10px">Profit ước tính = Shopify Revenue − Ads Spend − 30% fulfillment − 7% chi phí cố định − chi phí GPT/Gemini. Khi chọn riêng ES hoặc IT, chi phí AI được phân bổ theo tỷ trọng Shopify revenue của market đó trong từng ngày.</div>
+        <div class="infobox" style="margin-bottom:10px">Profit ước tính = Shopify Revenue − Ads Spend − <strong id="rt-f">30%</strong> fulfillment − <strong id="rt-x">7%</strong> chi phí cố định − chi phí GPT/Gemini (tỷ lệ chỉnh ở sheet ALL_CONFIG: COST_FULFILLMENT_PCT, COST_FIXED_PCT). Khi chọn riêng ES hoặc IT, chi phí AI được phân bổ theo tỷ trọng Shopify revenue của market đó trong từng ngày.</div>
         <div class="chart-container-lg"><canvas id="ch-ov-daily"></canvas></div>
       </div>
     </div>
@@ -1579,6 +1572,7 @@ async function loadAll(from, to) {
     prevFrom = pr ? pr.from : ''; prevTo = pr ? pr.to : '';
 
     // Chỉ gọi một payload chính và tùy chọn một kỳ so sánh; tránh fetch thừa.
+    var ratesP = fetchRates();
     var mainP = fetchGAS(from, to);
     var prevP = (WOW_ON && pr) ? fetchGAS(prevFrom, prevTo).catch(function() { return null; }) : Promise.resolve(null);
     main = await mainP;
@@ -1588,6 +1582,10 @@ async function loadAll(from, to) {
       (main && main.error) ? main.error : 'GAS không trả về dữ liệu hợp lệ'
     );
 
+    var rt = await ratesP;
+    if (rt) { COST_RATES.f = Number(rt.fulfillmentPct); COST_RATES.x = Number(rt.fixedPct); }
+    else if (main.marketingOverview && main.marketingOverview.fulfillmentPct != null) { COST_RATES.f = Number(main.marketingOverview.fulfillmentPct); COST_RATES.x = Number(main.marketingOverview.fixedPct); }
+    applyCostRates(main, rt); applyCostRates(prev, rt);
     DATA     = main;
     WOW_DATA = prev;
 
@@ -1607,6 +1605,7 @@ async function loadAll(from, to) {
 
   try {
     renderAll();
+    syncRateLabels();
     document.getElementById('st-txt').textContent =
       fdFull(main.fromDate) + ' → ' + fdFull(main.toDate)
       + '  ·  ' + new Date(main.generatedAt).toLocaleTimeString('vi-VN')
@@ -1987,7 +1986,7 @@ function renderOverviewSpendSplit(d) {
     ]);
   }
   var accEl = document.getElementById('ov-account-tbl');
-  accEl.innerHTML = accRows.length
+  if (accEl) accEl.innerHTML = accRows.length
     ? mkTable(['Kênh', 'Ad Account', 'Spend ($)', '% Spend', 'ES ($)', 'IT ($)', 'Khác ($)', 'Attr.Revenue ($)', 'Attr.ROAS', 'Attr.Order'], accRows)
     : '<div class="placeholder"><div class="ph-title">Không có dữ liệu spend theo account trong khoảng này</div></div>';
 
@@ -2018,13 +2017,42 @@ function renderOverviewSpendSplit(d) {
   });
   if (rest.length) sets.push({ label: 'Còn lại', stack: 's', backgroundColor: '#64748b',
     data: dates.map(function(dt) { return Math.round(rest.reduce(function(sum, k) { return sum + ((daily[k] || {})[dt] || 0); }, 0) * 100) / 100; }) });
-  mkCh('ch-ov-account-daily', {
+  if (document.getElementById('ch-ov-account-daily')) mkCh('ch-ov-account-daily', {
     type: 'bar',
     data: { labels: dates.map(fd), datasets: sets },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: function(ctx) { return ' ' + ctx.dataset.label + ': ' + cur(ctx.raw); } } } },
       scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, grid: GRID, ticks: TICK_Y } } }
   });
+}
+
+// ── Tỷ lệ chi phí: lấy từ ALL_CONFIG (COST_FULFILLMENT_PCT, COST_FIXED_PCT) ──
+var COST_RATES = { f: 0.30, x: 0.07 };
+var RATES_MEMO = null;
+function fetchRates() {
+  if (RATES_MEMO && Date.now() - RATES_MEMO.t < 120000) return Promise.resolve(RATES_MEMO.v);
+  var k = getViewKey();
+  return fetch(getGasUrl() + '?rates=1' + (k ? '&key=' + encodeURIComponent(k) : ''))
+    .then(function(r) { return r.json(); })
+    .then(function(j) { if (j && j.ok && j.rates) { RATES_MEMO = { t: Date.now(), v: j.rates }; return j.rates; } return null; })
+    .catch(function() { return null; });
+}
+function applyCostRates(d, rt) {
+  if (!d || !d.marketingOverview) return;
+  var mo = d.marketingOverview;
+  var f = rt ? Number(rt.fulfillmentPct) : Number(mo.fulfillmentPct);
+  var x = rt ? Number(rt.fixedPct) : Number(mo.fixedPct);
+  if (isNaN(f) || isNaN(x)) return;
+  var rev = mo.shopifyRevenue || 0;
+  mo.fulfillmentPct = f; mo.fixedPct = x;
+  mo.fulfillmentCost = r2(rev * f);
+  mo.fixedCost = r2(rev * x);
+  mo.profit = r2(rev - (mo.adsSpend || 0) - mo.fulfillmentCost - mo.fixedCost - (mo.aiToolSpend || 0));
+}
+function syncRateLabels() {
+  var ef = document.getElementById('rt-f'), ex = document.getElementById('rt-x');
+  if (ef) ef.textContent = nf(COST_RATES.f * 100, 1).replace(/\.0$/, '') + '%';
+  if (ex) ex.textContent = nf(COST_RATES.x * 100, 1).replace(/\.0$/, '') + '%';
 }
 
 function renderOverview(d) {
@@ -2081,10 +2109,9 @@ function renderOverview(d) {
 
   document.getElementById('ov-kpis').innerHTML = noDataBanner + [
     kpi('Ads Spend', cur(overviewAdsSpend) + wowDelta(overviewAdsSpend,'spend'), 'Facebook + Google'),
-    kpi('Shopify Revenue', cur(overviewRevenue) + wowDelta(overviewRevenue,'revenue'), 'Shopify total cấp đơn', 'green'),
-    kpi('Product Gross Sales', cur(productGrossSales), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
-    kpi('Shipping Collected', cur(shippingCollected), 'Phí ship thu từ khách', 'blue'),
-    kpi('Order Discounts', '-' + cur(orderDiscounts), 'Discount cấp đơn/store', 'warn'),
+    kpi('Shopify Revenue', cur(overviewRevenue) + wowDelta(overviewRevenue,'revenue'), 'Tổng tiền khách trả (gồm ship, tip; đã trừ giảm giá)', 'green'),
+    kpi('Shipping Collected', cur(shippingCollected), 'Ship theo giá gốc, trước freeship', 'blue'),
+    kpi('Order Discounts', '-' + cur(orderDiscounts), 'Gồm cả giảm ship (freeship)', 'warn'),
     kpi('Tips', cur(orderTips), 'Tip ghi nhận riêng từ Shopify', 'blue'),
     kpi('Shopify Orders', nf(overviewOrders) + wowDelta(overviewOrders,'orders'), 'Đơn hàng thực tế', 'blue'),
     kpi('AOV', cur(overviewAov), 'Shopify Revenue ÷ Shopify Orders', 'blue'),
@@ -2121,7 +2148,7 @@ function renderOverview(d) {
     ];
   });
   document.getElementById('ov-market-tbl').innerHTML = mkTable(
-    ['Market', 'Paid Spend ($)', '% Spend', 'Shopify Order Revenue ($)', '% Revenue', 'Store ROAS', 'Attr.Revenue ($)', 'Attr.ROAS', 'Attr.Order'], mktRows
+    ['Market', 'Paid Spend ($)', '% Spend', 'Shopify Order Revenue ($)', '% Revenue', 'Store ROAS', 'Attr.Revenue FB+GG ($)', 'Attr.ROAS FB+GG', 'Attr.Order FB+GG'], mktRows
   );
 
   var fb = d.fbTotals || {}, gg = d.ggTotals || {};
@@ -2349,7 +2376,7 @@ function renderOverviewDailyChart(d) {
 
     revenues.push(r2(revenue));
     spends.push(r2(adSpend));
-    profits.push(r2(revenue - adSpend - revenue * 0.30 - revenue * 0.07 - aiSpend));
+    profits.push(r2(revenue - adSpend - revenue * COST_RATES.f - revenue * COST_RATES.x - aiSpend));
   });
 
   var labelMarket = selectedMarket === 'all' ? 'Tất cả market' : 'Store ' + selectedMarket;
@@ -4725,7 +4752,7 @@ function submitLock(ev) {
   loadAll(r.from, r.to);
 }
 function refreshLive() {
-  PAYLOAD_MEMO = {};
+  PAYLOAD_MEMO = {}; RATES_MEMO = null;
   FORCE_FRESH = true;
   var r = currentRange();
   loadAll(r.from, r.to).then(function() { FORCE_FRESH = false; }, function() { FORCE_FRESH = false; });
