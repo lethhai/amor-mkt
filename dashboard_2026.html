@@ -52,24 +52,24 @@ a{color:inherit;text-decoration:none}
 /* ── KPI GRID ── */
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px;margin-bottom:18px}
 .kpi{background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;position:relative}
-.kpi .lbl{font-size:10px;color:var(--tx4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.kpi .lbl{font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
 .kpi .val{font-size:21px;font-weight:800;color:var(--tx);line-height:1.1}
-.kpi .sub{font-size:10px;color:var(--tx4);margin-top:3px}
+.kpi .sub{font-size:11px;color:var(--tx4);margin-top:3px}
 .kpi.green{border-color:#14532d;background:#052010}.kpi.green .val{color:#4ade80}
 .kpi.red  {border-color:#7f1d1d;background:#200505}.kpi.red   .val{color:#f87171}
 .kpi.blue {border-color:#1e3a8a;background:#030d1f}.kpi.blue  .val{color:#60a5fa}
 .kpi.warn {border-color:#78350f;background:#1c0e00}.kpi.warn  .val{color:#fb923c}
 .kpi.pink {border-color:#831843;background:#250914}.kpi.pink  .val{color:#f472b6}
-.kpi .na-badge{position:absolute;top:8px;right:8px;font-size:9px;background:#78350f;
+.kpi .na-badge{position:absolute;top:8px;right:8px;font-size:11px;background:#78350f;
                color:#fbbf24;border-radius:4px;padding:1px 5px;font-weight:700}
 /* ── SECTION TITLE ── */
-.st{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+.st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
     color:var(--tx4);margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .st::after{content:'';flex:1;height:1px;background:var(--bd)}
 .section{margin-bottom:20px}
 /* ── CHART BOX ── */
 .cbox{background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:15px;margin-bottom:16px;width:100%}
-.ctitle{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.ctitle{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
 .chart-container{position:relative;height:250px;width:100%}
 .chart-container-sm{position:relative;height:200px;width:100%}
 .chart-container-lg{position:relative;height:350px;width:100%}
@@ -113,8 +113,8 @@ a{color:inherit;text-decoration:none}
 @media (max-width:760px){#ov-kpis.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lk-col{display:flex;flex-direction:column;gap:3px;font-size:11px;white-space:nowrap}
 tr.tr-total td{background:var(--surf2);font-weight:700;color:var(--tx);border-bottom:2px solid var(--bd2)}
-tr.tr-total td .tot-sub{font-weight:500;font-size:10px;color:var(--tx3)}
-.design-code{font-size:10px;color:var(--ac);font-weight:600;letter-spacing:.02em}
+tr.tr-total td .tot-sub{font-weight:500;font-size:11px;color:var(--tx3)}
+.design-code{font-size:11px;color:var(--ac);font-weight:600;letter-spacing:.02em}
 .search-summary{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:10px 14px;margin:0 0 12px;border:1px solid var(--bd2);border-radius:10px;background:var(--surf2);font-size:12px;color:var(--tx2)}
 .search-summary strong{color:var(--tx);font-size:13px}
 .search-summary .ss-codes{width:100%;font-size:11px;color:var(--tx3)}
@@ -122,12 +122,12 @@ tr.tr-total td .tot-sub{font-weight:500;font-size:10px;color:var(--tx3)}
 .twrap{overflow-x:auto;border-radius:10px;border:1px solid var(--bd);margin-bottom:16px;scrollbar-gutter:stable}
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead th{position:static;background:var(--surf);color:var(--tx4);font-weight:700;text-transform:uppercase;
-         font-size:10px;letter-spacing:.4px;padding:8px 8px;text-align:left;
+         font-size:11px;letter-spacing:.4px;padding:8px 8px;text-align:left;
          border-bottom:1px solid var(--bd);white-space:nowrap}
 #sticky-table-header-host{position:fixed;display:none;z-index:250;overflow:hidden;pointer-events:none;background:var(--surf);border-bottom:1px solid var(--bd);box-shadow:0 4px 10px rgba(0,0,0,.24)}
 #sticky-table-header-host table{position:absolute;top:0;border-collapse:collapse;table-layout:fixed;font-size:12px;pointer-events:auto}
 #sticky-table-header-host th{position:static!important;background:var(--surf);color:var(--tx4);font-weight:700;text-transform:uppercase;
-         font-size:10px;letter-spacing:.4px;padding:8px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+         font-size:11px;letter-spacing:.4px;padding:8px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
 tbody tr{border-bottom:1px solid #1a1d2e}
 tbody tr:last-child{border-bottom:none}
 tbody td{padding:7px 8px;color:var(--tx1);vertical-align:middle}
@@ -162,13 +162,13 @@ tbody tr:hover{background:#181b2e}
   .twrap.has-responsive-cards tbody td,.xmas-table-wrap tbody td{display:flex;flex-direction:column;justify-content:center;min-width:0;
     padding:6px 5px;border:0;overflow-wrap:anywhere;word-break:break-word;font-size:11px}
   .twrap.has-responsive-cards tbody td::before,.xmas-table-wrap tbody td::before{content:attr(data-label);display:block;margin-bottom:3px;
-    color:var(--tx3);font-size:8px;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.35px}
+    color:var(--tx3);font-size:11px;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.35px}
   .twrap.has-responsive-cards tbody td[colspan],.xmas-table-wrap tbody td[colspan]{grid-column:1/-1}
   .twrap.has-responsive-cards tbody td .product-thumb-btn,.xmas-table-wrap tbody td .product-thumb-btn{width:36px;height:36px}
   #sticky-table-header-host{display:none!important}
 }
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.product-id-link{font-size:10px;color:#93c5fd;text-decoration:underline;text-underline-offset:2px}
+.product-id-link{font-size:11px;color:#93c5fd;text-decoration:underline;text-underline-offset:2px}
 .product-id-link:hover{color:#bfdbfe}
 .product-thumb-btn{width:42px;height:42px;border:1px solid var(--bd2);border-radius:6px;
                    background:var(--bg);padding:0;overflow:hidden;cursor:pointer;display:inline-flex;
@@ -177,7 +177,7 @@ tbody tr:hover{background:#181b2e}
 .product-thumb{width:100%;height:100%;object-fit:cover;display:block}
 .product-thumb-empty{width:42px;height:42px;border:1px dashed #334155;border-radius:6px;
                      color:var(--tx4);display:inline-flex;align-items:center;justify-content:center;
-                     font-size:10px;background:var(--bg)}
+                     font-size:11px;background:var(--bg)}
 #product-image-modal{display:none;position:fixed;inset:0;background:rgba(13,15,26,.86);
                      z-index:700;align-items:center;justify-content:center;padding:24px}
 #product-image-modal.open{display:flex}
@@ -201,7 +201,7 @@ tbody tr:hover{background:#181b2e}
 .infobox{background:#0d1a2e;border:1px solid #1e3a5f;border-radius:8px;
          padding:9px 13px;margin-bottom:14px;font-size:11px;color:#93c5fd;line-height:1.6}
 /* ── BADGE ── */
-.badge{display:inline-block;padding:2px 6px;border-radius:10px;font-size:10px;font-weight:700}
+.badge{display:inline-block;padding:2px 6px;border-radius:10px;font-size:11px;font-weight:700}
 .b-es{background:#2d1a1a;color:#f87171}.b-it{background:#1a2a1a;color:#4ade80}
 .b-fb{background:#1a2b42;color:#60a5fa}.b-gg{background:#1a2a1a;color:#4ade80}
 .creative-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -211,15 +211,16 @@ tbody tr:hover{background:#181b2e}
 .creative-export{background:var(--ac5);border:1px solid var(--ac2);color:#fff;border-radius:6px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
 .creative-export:hover{background:var(--ac3)}
 .creative-controls select:focus,.creative-controls input:focus{outline:none;border-color:var(--ac2)}
-.creative-status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;white-space:nowrap}
+.creative-status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap}
 .creative-status.scale{background:#052e1c;color:#4ade80}.creative-status.promising{background:#11243d;color:#93c5fd}
 .creative-status.retest{background:#352009;color:#fbbf24}.creative-status.off{background:#3d1117;color:#f87171}
 .creative-status.low-cpc{background:#302516;color:#facc15}.creative-status.insufficient{background:#202638;color:var(--tx2)}
 .creative-status.unclassified{background:#30203e;color:#d8b4fe}
-.creative-ad-status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;white-space:nowrap}
+.creative-status.check-spf{background:#3a1f08;color:#fdba74}.creative-status.keep{background:#11243d;color:#93c5fd}.creative-status.paused{background:#202638;color:var(--tx2)}
+.creative-ad-status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap}
 .creative-ad-status.active{background:#052e1c;color:#4ade80}.creative-ad-status.inactive{background:#302516;color:#fbbf24}
 .creative-ad-status.unknown{background:#202638;color:var(--tx2)}
-.creative-status-freshness{font-size:10px;color:var(--tx2);margin:-4px 0 10px}
+.creative-status-freshness{font-size:11px;color:var(--tx2);margin:-4px 0 10px}
 .creative-group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:0 0 14px}
 .creative-group-card{background:var(--surf);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;
   color:var(--tx1);text-align:left;cursor:pointer;font-size:11px}
@@ -232,16 +233,16 @@ tbody tr:hover{background:#181b2e}
 .creative-pager{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:10px 0 16px;color:var(--tx2);font-size:11px}
 .creative-pager button{background:var(--surf2);border:1px solid var(--bd2);color:var(--tx1);border-radius:6px;padding:5px 9px;cursor:pointer}
 .creative-pager button:disabled{opacity:.35;cursor:default}
-.creative-more{background:var(--surf2);border:1px solid #3b3f64;color:var(--ac4);border-radius:5px;padding:5px 8px;cursor:pointer;font-size:10px;white-space:nowrap}
+.creative-more{background:var(--surf2);border:1px solid #3b3f64;color:var(--ac4);border-radius:5px;padding:5px 8px;cursor:pointer;font-size:11px;white-space:nowrap}
 .creative-more:hover{border-color:var(--ac);background:#241d3d}
 .metric-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:9px 10px;background:var(--surf);border:1px solid var(--bd);border-radius:8px}
-.metric-filter-title{font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.55px;margin-right:3px}
-.metric-filter-field{display:flex;align-items:center;gap:5px;color:var(--tx2);font-size:10px;white-space:nowrap}
+.metric-filter-title{font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.55px;margin-right:3px}
+.metric-filter-field{display:flex;align-items:center;gap:5px;color:var(--tx2);font-size:11px;white-space:nowrap}
 .metric-filter-field input{width:86px;background:var(--surf2);border:1px solid var(--bd2);color:var(--tx);border-radius:5px;padding:6px 7px;font-size:11px}
 .metric-filter-field input:focus{outline:none;border-color:var(--ac2)}
-.metric-filter-clear{background:transparent;border:1px solid #3b3f64;color:var(--ac4);border-radius:5px;padding:5px 8px;font-size:10px;cursor:pointer}
+.metric-filter-clear{background:transparent;border:1px solid #3b3f64;color:var(--ac4);border-radius:5px;padding:5px 8px;font-size:11px;cursor:pointer}
 .metric-filter-clear:hover{border-color:var(--ac)}
-.metric-filter-count{color:var(--tx3);font-size:10px;margin-left:auto}
+.metric-filter-count{color:var(--tx3);font-size:11px;margin-left:auto}
 #creative-detail-modal{display:none;position:fixed;inset:0;background:rgba(7,9,17,.88);z-index:750;align-items:center;justify-content:center;padding:18px}
 #creative-detail-modal.open{display:flex}
 #product-detail-modal{display:none;position:fixed;inset:0;background:rgba(7,9,17,.88);z-index:750;align-items:center;justify-content:center;padding:18px}
@@ -288,21 +289,21 @@ tbody tr:hover{background:#181b2e}
             border-radius:6px;font-size:12px;cursor:pointer}
 /* ── XMAS SALES TARGET & FORECAST ── */
 .xmas-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:0 0 12px}
-.xmas-field{display:flex;flex-direction:column;gap:4px;color:var(--tx2);font-size:10px;font-weight:600}
+.xmas-field{display:flex;flex-direction:column;gap:4px;color:var(--tx2);font-size:11px;font-weight:600}
 .xmas-field input{width:145px;background:var(--surf2);border:1px solid var(--bd2);color:var(--tx);
   border-radius:6px;padding:7px 9px;font-size:12px}
 .xmas-field input:focus{outline:none;border-color:var(--ac2)}
 .xmas-field input::placeholder{color:var(--tx3)}
-.xmas-local-note{font-size:10px;color:var(--tx3);margin-top:-5px;margin-bottom:12px}
+.xmas-local-note{font-size:11px;color:var(--tx3);margin-top:-5px;margin-bottom:12px}
 .xmas-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:12px 0}
 .xmas-scale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0 14px}
-.xmas-scale-card{background:var(--surf);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;color:var(--tx2);font-size:10px;line-height:1.55}
+.xmas-scale-card{background:var(--surf);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;color:var(--tx2);font-size:11px;line-height:1.55}
 .xmas-scale-card strong{display:block;color:var(--tx);font-size:12px;margin-bottom:2px}
 .xmas-scale-card.active{border-color:var(--ac);background:#1d1834}
 .xmas-table-wrap{max-height:560px;overflow:auto;border-radius:10px;border:1px solid var(--bd)}
 .xmas-table-wrap table{min-width:900px}
 .xmas-table-wrap thead th{position:sticky;top:0;z-index:2}
-.xmas-month-btn{padding:5px 11px;border-radius:18px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font-size:10px;font-weight:600;cursor:pointer}
+.xmas-month-btn{padding:5px 11px;border-radius:18px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font-size:11px;font-weight:600;cursor:pointer}
 .xmas-month-btn.active{background:var(--ac3);border-color:var(--ac2);color:#fff}
 
 /* ── Kết thúc style ── */
@@ -323,16 +324,16 @@ tbody tr:hover{background:#181b2e}
 .filter-btn.active{background:var(--ac3);border-color:var(--ac2);color:#fff}
 .pi-filter-stack{display:grid;gap:6px;margin:0 0 12px}
 .pi-filter-group{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;background:var(--surf);border:1px solid var(--bd);border-radius:8px}
-.pi-filter-label{flex:0 0 100px;color:var(--tx2);font-size:10px;font-weight:700;white-space:nowrap}
+.pi-filter-label{flex:0 0 100px;color:var(--tx2);font-size:11px;font-weight:700;white-space:nowrap}
 .pi-filter-options{display:flex;flex:1 1 auto;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap}
-.pi-filter-more{flex:0 0 auto;background:transparent;border:0;color:#a5b4fc;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;padding:4px 3px}
+.pi-filter-more{flex:0 0 auto;background:transparent;border:0;color:#a5b4fc;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;padding:4px 3px}
 .pi-filter-more:hover{color:#fff}
 .pi-filter-extra{display:none;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 .pi-filter-group.expanded{align-items:flex-start;flex-wrap:wrap}
 .pi-filter-group.expanded .pi-filter-options{flex-wrap:wrap;overflow:visible;white-space:normal}
 .pi-filter-group.expanded .pi-filter-extra{display:flex;flex:1 0 100%;padding-left:108px}
-@media(max-width:700px){.pi-filter-group{align-items:flex-start;flex-wrap:wrap;gap:4px}.pi-filter-label{flex-basis:100%;font-size:9px}.pi-filter-options{width:calc(100% - 76px);flex-basis:calc(100% - 76px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.pi-filter-more{margin-left:auto}.pi-filter-group.expanded .pi-filter-extra{padding-left:0;flex-basis:100%}.pi-filter-group.expanded .pi-filter-options{width:100%;flex-basis:100%;overflow:visible}}
-.sort-indicator{font-size:9px;margin-left:3px;color:var(--ac2)}
+@media(max-width:700px){.pi-filter-group{align-items:flex-start;flex-wrap:wrap;gap:4px}.pi-filter-label{flex-basis:100%;font-size:11px}.pi-filter-options{width:calc(100% - 76px);flex-basis:calc(100% - 76px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}.pi-filter-more{margin-left:auto}.pi-filter-group.expanded .pi-filter-extra{padding-left:0;flex-basis:100%}.pi-filter-group.expanded .pi-filter-options{width:100%;flex-basis:100%;overflow:visible}}
+.sort-indicator{font-size:11px;margin-left:3px;color:var(--ac2)}
 thead th.sortable{cursor:pointer;user-select:none}
 thead th.sortable:hover{color:var(--ac)}
 /* ── WoW TOGGLE ── */
@@ -344,18 +345,50 @@ thead th.sortable:hover{color:var(--ac)}
 .wow-toggle .toggle-dot{width:10px;height:10px;border-radius:50%;
   background:var(--bd2);transition:background .15s}
 .wow-toggle.active .toggle-dot{background:var(--ac2)}
+/* ── SO SÁNH KỲ TRƯỚC ── */
+.dl{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:0;vertical-align:middle;white-space:nowrap}
+.kpi .val .dl{display:block;margin:4px 0 0;font-size:12px;line-height:1.2}
+.dl-g{color:#4ade80}.dl-b{color:#f87171}.dl-n{color:var(--tx2)}
+:root[data-theme="light"] .dl-g{color:#15803d}:root[data-theme="light"] .dl-b{color:#b91c1c}
+.cmp-bar{margin:0 0 12px;padding:7px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--surf);color:var(--tx2);font-size:12px;line-height:1.6}
+.cmp-bar .dl{margin-left:0}
+.src-bar{margin:0 0 8px;padding:0 2px;color:var(--tx2);font-size:12px;line-height:1.6}
+.src-bar.warn{padding:9px 12px;border-radius:8px;border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--tx);font-size:13px}
+.cmp-bar.warn{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--tx)}
+/* ── CẦN XEM HÔM NAY ── */
+.kpi-more{margin:-4px 0 14px}
+.kpi-more summary{cursor:pointer;color:var(--tx2);font-size:12px;padding:4px 0 8px}
+.todo-empty{padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--surf);color:var(--tx2);font-size:12px}
+.todo-chips{margin-bottom:8px}
+.todo-list{border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--surf)}
+.bell{position:relative}#todo-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.todo-pop{display:none;position:fixed;z-index:1200;right:16px;top:64px;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow:auto;padding:14px;border:1px solid var(--bd2);border-radius:12px;background:var(--surf0);color:var(--tx);box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.todo-pop.open{display:block}
+.todo-head{display:flex;justify-content:space-between;align-items:center;font-size:15px}.todo-head button{width:36px;height:36px;border:0;background:transparent;color:var(--tx2);font-size:22px;cursor:pointer}
+.todo-note{margin:2px 0 10px;color:var(--tx2);font-size:12px;line-height:1.5}
+.todo-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.todo-row:last-child{border-bottom:0}
+.todo-row:hover,.todo-row:focus-visible{background:var(--surf2)}
+.todo-kind{justify-self:start;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
+.todo-b{background:rgba(248,113,113,.16);color:#f87171}.todo-w{background:rgba(251,146,60,.16);color:#fb923c}.todo-g{background:rgba(74,222,128,.14);color:#4ade80}
+:root[data-theme="light"] .todo-b{color:#b91c1c}:root[data-theme="light"] .todo-w{color:#c2410c}:root[data-theme="light"] .todo-g{color:#15803d}
+.todo-name{min-width:0}.todo-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo-name small{color:var(--tx3);font-size:11px}
+.todo-why{color:var(--tx2)}.todo-spend{font-variant-numeric:tabular-nums;font-weight:600}.todo-go{color:var(--tx3);font-size:16px}
+@media(max-width:760px){.todo-pop{right:12px;left:12px;width:auto}}
+.todo-name,.todo-why{grid-column:1/-1}.todo-kind{grid-row:1}.todo-spend{grid-row:1;grid-column:2}.todo-go{display:none}
 /* ── UNKNOWN BADGE ── */
 .unknown-badge{display:inline-block;padding:1px 5px;border-radius:4px;
-  font-size:9px;font-weight:700;background:#78350f;color:#fbbf24;
+  font-size:11px;font-weight:700;background:#78350f;color:#fbbf24;
   margin-left:4px;vertical-align:middle}
 /* ── ROAS ANOMALY FLAG ── */
-.roas-anomaly{font-size:9px;color:#f59e0b;margin-left:3px}
+.roas-anomaly{font-size:11px;color:#f59e0b;margin-left:3px}
 .gap-over,.gap-under{font-weight:700!important;border-radius:5px}
 span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
 .gap-over{background:rgba(251,146,60,.17)!important;color:#fb923c!important}
 .gap-under{background:rgba(96,165,250,.16)!important;color:#60a5fa!important}
 :root[data-theme="light"] .gap-over{color:#c2410c!important}:root[data-theme="light"] .gap-under{color:#1d4ed8!important}
-.rg{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:9px;font-size:9.5px;font-weight:700;white-space:nowrap;vertical-align:1px;cursor:help}
+.rg{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:9px;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px;cursor:help}
 .rg-over{background:rgba(251,146,60,.14);color:#fb923c;border:1px solid rgba(251,146,60,.4)}
 .rg-under{background:rgba(96,165,250,.14);color:#60a5fa;border:1px solid rgba(96,165,250,.4)}
 :root[data-theme="light"] .rg-over{color:#c2410c}:root[data-theme="light"] .rg-under{color:#1d4ed8}
@@ -363,11 +396,11 @@ span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
 .roas-alert.ok{border-left-color:#4ade80}
 .roas-alert .ra-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .roas-alert .ra-head>strong{color:var(--tx);font-size:12.5px}
-.roas-alert .ra-note{font-size:10.5px;color:var(--tx3);margin-top:4px;line-height:1.45}
+.roas-alert .ra-note{font-size:11px;color:var(--tx3);margin-top:4px;line-height:1.45}
 .roas-alert .ra-list{margin:8px 0 0;display:grid;gap:4px}
 .roas-alert .ra-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:baseline;padding:4px 0;border-top:1px dashed var(--bd)}
 .roas-alert .ra-item .ra-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
-.roas-alert .ra-item .ra-name small{color:var(--tx3);font-size:10px}
+.roas-alert .ra-item .ra-name small{color:var(--tx3);font-size:11px}
 .roas-alert .ra-item .ra-num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .roas-alert details summary{cursor:pointer;margin-top:6px;font-size:11px;color:var(--ac)}
 @media (max-width:760px){.roas-alert .ra-item{grid-template-columns:1fr auto}.roas-alert .ra-item .ra-spend{display:none}}
@@ -398,7 +431,7 @@ body{transition:background .25s,color .25s}
 .theme-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:400;min-width:250px;
   background:var(--surf);border:1px solid var(--bd2);border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .theme-menu.open{display:block}
-.theme-menu .tm-lbl{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;margin:2px 0 6px}
+.theme-menu .tm-lbl{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;margin:2px 0 6px}
 .theme-menu .tm-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
 .theme-menu .tm-row:last-child{margin-bottom:0}
 .theme-menu button{padding:4px 10px;border-radius:16px;border:1px solid var(--bd2);background:transparent;color:var(--tx2);font-size:11px;font-weight:600;cursor:pointer}
@@ -409,7 +442,7 @@ body{transition:background .25s,color .25s}
 .dp-more.active{background:var(--ac3);border-color:var(--ac2);color:#fff}
 .dp-menu{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:400;min-width:330px;background:var(--surf);border:1px solid var(--bd2);border-radius:10px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .dp-menu.open{display:block}
-.dp-menu .tm-lbl{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;margin:2px 0 6px}
+.dp-menu .tm-lbl{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.6px;margin:2px 0 6px}
 .dp-menu .tm-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
 .dp-menu .cr{flex-wrap:wrap}
 .theme-menu button.active{background:var(--ac3);border-color:var(--ac2);color:#fff}
@@ -444,7 +477,8 @@ body{transition:background .25s,color .25s}
 :root[data-theme="light"] .b-fb{background:#e2edff;color:#1d4ed8}
 :root[data-theme="light"] .b-gg{background:#e3f6ea;color:#15803d}
 :root[data-theme="light"] .creative-status.scale,:root[data-theme="light"] .creative-ad-status.active{background:#e3f6ea;color:#15803d}
-:root[data-theme="light"] .creative-status.promising{background:#e2edff;color:#1d4ed8}
+:root[data-theme="light"] .creative-status.check-spf{background:#ffedd5;color:#c2410c}:root[data-theme="light"] .creative-status.paused{background:#eceff6}
+:root[data-theme="light"] .creative-status.keep,:root[data-theme="light"] .creative-status.promising{background:#e2edff;color:#1d4ed8}
 :root[data-theme="light"] .creative-status.low-cpc,:root[data-theme="light"] .creative-ad-status.inactive{background:#fff1d6;color:#a16207}
 :root[data-theme="light"] .creative-status.insufficient,:root[data-theme="light"] .creative-ad-status.unknown{background:#eceff6}
 :root[data-theme="light"] .creative-group-card.active,:root[data-theme="light"] .xmas-scale-card.active{background:#efeafd}
@@ -501,7 +535,11 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
 @media print{#season-fx{display:none}}
 
 /* ═══ v22 · gọn desktop ═══ */
-#nav-btn,#nav-title,#m-range,.nav-head,#nav-tools,#nav-backdrop,.m-filter-btn{display:none}
+#nav-btn,#nav-title,#m-range,.nav-head,#nav-tools,#nav-backdrop{display:none}
+.m-filter-btn{display:inline-block;height:32px;margin:0 0 12px;padding:0 16px;border-radius:8px;border:1px solid var(--bd2);background:var(--surf);color:var(--tx);font-size:12px;font-weight:600;cursor:pointer}
+.m-filter-btn:hover{border-color:var(--ac);color:var(--ac4)}
+.tab-panel:not(.filters-open) :is(.pi-filter-stack,.metric-filter-bar){display:none}
+#tab-products:not(.filters-open)>.section:has(>.pi-filter-stack),#tab-facebook:not(.filters-open)>.section:has(>.pi-filter-stack){display:none}
 .g2>*,.g3>*,.ov-split>*,.pi-filter-stack>*,.kpi-grid>*{min-width:0}
 .pi-filter-stack{grid-template-columns:minmax(0,1fr)}
 @media(min-width:1200px){.pi-filter-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-filter-stack>*:has(.expanded){grid-column:1/-1}}
@@ -511,8 +549,10 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
 #ov-kpis.kpi-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
 #ov-kpis .kpi.hero{grid-column:span 2;padding:15px 18px}
 #ov-kpis .kpi.hero .val{font-size:min(32px,12cqi)}
-#ov-kpis .kpi:not(.hero) .val{font-size:min(18px,12.5cqi)}
-@media(max-width:1280px){#ov-kpis.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ov-kpis .kpi.hero{grid-column:span 1}}
+#ov-kpis .kpi:not(.hero){grid-column:span 2}
+#ov-kpis .kpi:not(.hero) .val{font-size:min(20px,12.5cqi)}
+@media(min-width:1280px){#prev-mode{width:128px}#status-bar{flex:1 1 150px;min-width:0;justify-content:flex-end}#st-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:1280px){#ov-kpis.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ov-kpis .kpi.hero,#ov-kpis .kpi:not(.hero){grid-column:span 1}}
 .twrap,.xmas-table-wrap{background:var(--surf)}
 .gap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center;padding:8px 0 16px}
 .tip-btn{flex:0 0 auto;width:17px;height:17px;border-radius:50%;border:1px solid var(--bd2);background:transparent;color:var(--tx3);
@@ -526,7 +566,10 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
 .disclaimer.min strong{margin:0;font-size:12px}
 .disclaimer.min strong::after{content:' ⓘ';opacity:.7}
 .disclaimer.min .di{font-size:14px;margin:0}
-#pony-svg{width:72px;height:86px}
+#pony-svg{width:46px;height:55px}
+#pony{right:10px;bottom:8px}
+body.no-pony #pony{display:none}
+#main{padding-bottom:76px}
 /* cây campaign Facebook */
 .hc{margin:6px 0;padding:8px 12px;background:var(--surf);border:1px solid var(--bd);border-radius:10px}
 .ha{margin:6px 0 6px 16px;padding:6px 10px;border-left:2px solid var(--bd2)}
@@ -534,7 +577,7 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
 .hc .hn{font-weight:700}.ha .hn{font-weight:600;color:var(--ac4)}
 .hc .hs{color:var(--tx3);font-size:11px}
 .hc .hm{display:flex;flex-wrap:wrap;gap:2px 18px;margin-left:15px;font-variant-numeric:tabular-nums}
-.hc .hi i{font-style:normal;color:var(--tx3);font-size:10px;margin-right:3px}
+.hc .hi i{font-style:normal;color:var(--tx3);font-size:11px;margin-right:3px}
 .hc .twrap{margin:8px 0 4px}
 #cp-fb-hierarchy:not(.hc-all) .hc-extra{display:none}
 .hc-btn{display:block;width:100%;padding:9px;border-radius:9px;border:1px solid var(--bd2);background:var(--surf2);color:var(--ac4);font-size:12px;font-weight:600;cursor:pointer}
@@ -552,14 +595,14 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
   html,body{max-width:100%;overflow-x:clip}
   body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   input,select,textarea{font-size:16px!important}           /* <16px là iPhone tự phóng to trang khi chạm */
-  #topbar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:6px 8px;padding:7px 10px}
+  #topbar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px;align-items:center;gap:6px 8px;padding:7px 10px}
   #topbar .logo,.date-pills>.dp,.dp-more{display:none}
   .date-pills,.dp-more-wrap{display:contents}
   #nav-btn,#refresh-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9px;border:1px solid var(--bd2);background:var(--surf2);color:var(--tx);font-size:18px;padding:0}
-  #nav-btn{order:1}#nav-title{order:2}#refresh-btn{order:3}#m-range{order:4}#status-bar{order:5}
+  #nav-btn{order:1}#nav-title{order:2}#todo-btn{order:3;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;font-size:18px}#refresh-btn{order:3}#m-range{order:4}#status-bar{order:5}
   #nav-title{display:block;font-size:15px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #m-range{display:block;grid-column:1/-1;width:100%;height:40px;border-radius:9px;border:1px solid var(--bd2);background:var(--surf2);color:var(--tx);padding:0 10px;font-weight:600}
-  #status-bar{grid-column:1/-1;margin:0;min-width:0;font-size:10.5px}
+  #status-bar{grid-column:1/-1;margin:0;min-width:0;font-size:11px}
   #st-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dp-menu.open{display:block;position:fixed;left:0;right:0;top:auto;bottom:0;min-width:0;z-index:700;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
   .dp-menu .tm-row,.dp-menu .tm-lbl:not(:last-of-type){display:none}
@@ -594,7 +637,7 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
   #ov-kpis.kpi-grid,.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #ov-kpis .kpi.hero{padding:11px 12px}
   #ov-kpis .kpi.hero .val,.kpi .val,#ov-kpis .kpi:not(.hero) .val{font-size:min(22px,13cqi)}
-  .kpi .sub{font-size:10.5px;line-height:1.35}
+  .kpi .sub{font-size:11px;line-height:1.35}
   .chart-container,.chart-container-lg{height:260px}.chart-container-sm{height:230px}
   .cbox{padding:10px 8px}
   .gap-grid{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -627,7 +670,7 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
   .twrap.has-responsive-cards thead th.sortable,.twrap.has-responsive-cards thead th:has(button){display:block;flex:0 0 auto;border:1px solid var(--bd2);border-radius:18px;padding:7px 11px;font-size:11px;background:var(--surf);text-transform:none;letter-spacing:0;position:static}
   .twrap.has-responsive-cards tbody tr,.xmas-table-wrap tbody tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;padding:9px 10px;margin:0 0 8px;position:relative}
   .twrap.has-responsive-cards tbody td,.xmas-table-wrap tbody td{padding:4px 2px;font-size:13px;justify-content:flex-start;text-align:left}
-  .twrap.has-responsive-cards tbody td::before,.xmas-table-wrap tbody td::before{font-size:10px;text-transform:none;letter-spacing:0;font-weight:500}
+  .twrap.has-responsive-cards tbody td::before,.xmas-table-wrap tbody td::before{font-size:11px;text-transform:none;letter-spacing:0;font-weight:500}
   .has-responsive-cards td .num,.xmas-table-wrap td.num,.has-responsive-cards td.num{text-align:left}
   .has-responsive-cards tbody td.m-title,.xmas-table-wrap tbody td.m-title{grid-column:1/-1;order:-1;padding-right:24px;font-size:13.5px;font-weight:600;line-height:1.35;max-width:none!important}
   .has-responsive-cards tbody tr:has(>td.m-img) td.m-title{grid-column:2/-1;margin-left:-56px}
@@ -651,13 +694,13 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
   .hc .hn{overflow-wrap:anywhere}
   .modal-box{padding:18px}.creative-detail-box{padding:12px;width:100%}
   #creative-detail-modal,#product-detail-modal{padding:8px}
-  #pony-svg{width:50px;height:60px}
+  #pony-svg{width:40px;height:48px}
 }
 
 /* bộ chọn tiền tệ */
 .ccy-wrap{display:flex;align-items:center;gap:6px}
 #ccy-sel{height:30px;border-radius:7px;border:1px solid var(--bd2);background:var(--surf2);color:var(--tx);font-size:12px;font-weight:700;padding:0 6px;cursor:pointer}
-#ccy-note{font-size:10.5px;color:var(--tx3);white-space:nowrap}
+#ccy-note{font-size:11px;color:var(--tx3);white-space:nowrap}
 #ccy-note:empty{display:none}
 @media(min-width:761px) and (max-width:1799px){#ccy-note{display:none}}
 @media(max-width:760px){.ccy-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}#ccy-sel{height:42px;font-size:14px}#ccy-note{font-size:12px}}
@@ -804,9 +847,9 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <button class="dp" data-r="today">Hôm nay</button>
     <button class="dp" data-r="yesterday">Hôm qua</button>
     <button class="dp" data-r="3">3 ngày qua</button>
-    <button class="dp" data-r="7">7 ngày qua</button>
+    <button class="dp active" data-r="7">7 ngày qua</button>
     <button class="dp" data-r="week">Tuần này</button>
-    <button class="dp active" data-r="ytd">Năm nay</button>
+    <button class="dp" data-r="ytd">Năm nay</button>
     <div class="dp-more-wrap">
       <button class="dp-more" id="dp-more" type="button" onclick="toggleDpMenu(event)">Khác ▾</button>
       <div class="dp-menu" id="dp-menu" onclick="event.stopPropagation()">
@@ -855,6 +898,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <span class="dot"></span>
     <span id="st-txt">Chờ...</span>
   </div>
+  <button type="button" class="btn-settings bell" id="todo-btn" onclick="toggleTodo(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="todo-pop" title="Ad cần xem hôm nay">🔔<span id="todo-badge" hidden></span></button>
   <div class="theme-wrap">
     <button class="btn-settings" id="theme-btn" onclick="toggleThemeMenu(event)" title="Giao diện: sáng/tối, mùa">🎨</button>
     <div class="theme-menu" id="theme-menu" onclick="event.stopPropagation()">
@@ -868,6 +912,11 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div class="tm-row" id="tm-fx">
         <button data-fx="1" onclick="setThemeFx(true)">✨ Bật</button>
         <button data-fx="0" onclick="setThemeFx(false)">Tắt</button>
+      </div>
+      <div class="tm-lbl">Ngựa</div>
+      <div class="tm-row" id="tm-pony">
+        <button data-pony="1" onclick="setPony(true)">🐴 Hiện</button>
+        <button data-pony="0" onclick="setPony(false)">Ẩn</button>
       </div>
       <div class="tm-lbl">Mùa</div>
       <div class="tm-row" id="tm-season">
@@ -885,6 +934,12 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
   <button class="btn-settings" id="settings-btn" onclick="openSettings()" title="Cài đặt URL">⚙️</button>
 </div>
 
+<div id="todo-pop" class="todo-pop" role="dialog" aria-label="Ad cần xem hôm nay" onclick="event.stopPropagation()">
+  <div class="todo-head"><b>Cần xem hôm nay</b><button type="button" onclick="toggleTodo(null, false)" aria-label="Đóng">×</button></div>
+  <div class="todo-note">Tính trên 7 ngày đã qua, chỉ gồm ad đang chạy và sản phẩm Google còn chi tiền, spend từ $50. Đây là gợi ý để kiểm tra, hệ thống không tự đổi ngân sách.</div>
+  <div id="todo-box"></div>
+</div>
+
 <div id="tab-bar">
   <div class="nav-head"><b>Amor1970s</b><button type="button" onclick="toggleNav(false)" aria-label="Đóng menu">×</button></div>
   <button class="tab-btn active" data-tab="overview">📈 Marketing Overview</button>
@@ -899,10 +954,27 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 </div>
 
 <div id="main">
+  <div id="src-bar" class="src-bar" style="display:none"></div>
+  <div id="cmp-bar" class="cmp-bar" style="display:none"></div>
 
   <!-- TAB 1 — BUSINESS OVERVIEW -->
   <div class="tab-panel active" id="tab-overview">
     <div id="ov-kpis" class="kpi-grid"></div>
+    <details class="kpi-more"><summary>Chi phí và khoản thu phụ</summary><div id="ov-kpis-more" class="kpi-grid"></div></details>
+    <div class="section">
+      <div class="st">Marketing performance theo ngày</div>
+      <div class="cbox">
+        <div id="ov-market-filter" class="filter-bar" style="margin-bottom:10px">
+          <span style="font-size:11px;color:var(--tx2);font-weight:600">Store market:</span>
+          <button class="filter-btn active" data-overview-market="all" onclick="setOverviewMarket('all')">🌍 Tất cả</button>
+          <button class="filter-btn" data-overview-market="ES" onclick="setOverviewMarket('ES')">🇪🇸 ES</button>
+          <button class="filter-btn" data-overview-market="IT" onclick="setOverviewMarket('IT')">🇮🇹 IT</button>
+        </div>
+        <div class="ctitle" id="ov-daily-title">Revenue · Ads Spend · Profit theo ngày</div>
+        <div class="infobox" style="margin-bottom:10px">Profit ước tính = Shopify Revenue − Ads Spend − <strong id="rt-f">30%</strong> fulfillment − <strong id="rt-x">7%</strong> chi phí cố định − chi phí GPT/Gemini (tỷ lệ chỉnh ở sheet ALL_CONFIG: COST_FULFILLMENT_PCT, COST_FIXED_PCT). Khi chọn riêng ES hoặc IT, chi phí AI được phân bổ theo tỷ trọng Shopify revenue của market đó trong từng ngày.</div>
+        <div class="chart-container-lg"><canvas id="ch-ov-daily"></canvas></div>
+      </div>
+    </div>
     <div class="section">
       <div class="st">Hiệu quả theo Market — ES vs IT</div>
       <div class="infobox">💱 <strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> được tính bằng <code>total_price</code> của đơn chia đều cho từng đơn vị item chính có đơn giá quy đổi trên $10 USD. Phụ kiện vẫn có thể xuất hiện trong thống kê item, nhưng không nhận phần revenue phân bổ. <strong>Attr.*</strong> là tổng Facebook + Google, số platform tự ghi nhận nên có thể trùng attribution giữa hai kênh.</div>
@@ -917,20 +989,6 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div class="st">Spend theo Market × Kênh</div>
       <div class="infobox">Spend lấy từ FB_ADS / GG_ADS trong khoảng ngày đang chọn, nhóm theo market của từng dòng. Attr.ROAS là số nền tảng tự ghi nhận (có thể trùng attribution giữa hai kênh). Phân tích theo Ad Account xem ở tab Facebook.</div>
       <div id="ov-mktchan-tbl" class="twrap"></div>
-    </div>
-    <div class="section">
-      <div class="st">Marketing performance theo ngày</div>
-      <div class="cbox">
-        <div id="ov-market-filter" class="filter-bar" style="margin-bottom:10px">
-          <span style="font-size:11px;color:var(--tx2);font-weight:600">Store market:</span>
-          <button class="filter-btn active" data-overview-market="all" onclick="setOverviewMarket('all')">🌍 Tất cả</button>
-          <button class="filter-btn" data-overview-market="ES" onclick="setOverviewMarket('ES')">🇪🇸 ES</button>
-          <button class="filter-btn" data-overview-market="IT" onclick="setOverviewMarket('IT')">🇮🇹 IT</button>
-        </div>
-        <div class="ctitle" id="ov-daily-title">Revenue · Ads Spend · Profit theo ngày</div>
-        <div class="infobox" style="margin-bottom:10px">Profit ước tính = Shopify Revenue − Ads Spend − <strong id="rt-f">30%</strong> fulfillment − <strong id="rt-x">7%</strong> chi phí cố định − chi phí GPT/Gemini (tỷ lệ chỉnh ở sheet ALL_CONFIG: COST_FULFILLMENT_PCT, COST_FIXED_PCT). Khi chọn riêng ES hoặc IT, chi phí AI được phân bổ theo tỷ trọng Shopify revenue của market đó trong từng ngày.</div>
-        <div class="chart-container-lg"><canvas id="ch-ov-daily"></canvas></div>
-      </div>
     </div>
     <div class="section">
       <div class="st">Phân rã Shopify Revenue</div>
@@ -984,7 +1042,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
           <button type="button" class="xmas-month-btn active" data-xmas-month="all" onclick="setXmasMonthFilter('all')">Toàn mùa</button>
           <button type="button" class="xmas-month-btn" data-xmas-month="11" onclick="setXmasMonthFilter('11')">Tháng 11</button>
           <button type="button" class="xmas-month-btn" data-xmas-month="12" onclick="setXmasMonthFilter('12')">Tháng 12</button>
-          <span id="xmas-daily-summary" style="font-size:10px;color:var(--tx3)"></span>
+          <span id="xmas-daily-summary" style="font-size:11px;color:var(--tx3)"></span>
         </div>
         <div id="xmas-daily-table" class="xmas-table-wrap"></div>
       </div>
@@ -1267,7 +1325,7 @@ function setCurrency(code) {
   var before = ccyRate();
   CCY = code;
   try { localStorage.setItem('amor_ccy_v1', CCY); } catch (e) {}
-  [DATA, WOW_DATA, XMAS_DATA].forEach(applyCurrency);
+  [DATA, WOW_DATA, XMAS_DATA, TODO_DATA].forEach(applyCurrency);
   // Ô lọc "Spend từ" đang nhập theo tiền cũ → quy đổi theo.
   var f = ccyRate() / before;
   Object.keys(METRIC_FILTER_STATE).forEach(function(tab) {
@@ -1353,7 +1411,9 @@ function roasGap(attr, spf, spend, minSpend) {
   if (attr >= spf * ROAS_GAP_OVER)
     return { cls: 'over', rank: 0, diff: diff, short: spf > 0 ? 'Attr +' + nf(diff, 0) + '%' : 'SPF = 0', text: 'Attr.ROAS cao hơn SPF.ROAS: khách có thể mua sản phẩm khác, hoặc nền tảng tính cả lượt xem. Kiểm tra lại trước khi scale. ' + tail };
   if (attr <= spf * ROAS_GAP_UNDER)
-    return { cls: 'under', rank: 1, diff: diff, short: 'Attr ' + nf(diff, 0) + '%', text: 'Attr.ROAS thấp hơn SPF.ROAS: sản phẩm bán tốt hơn nền tảng báo (khách mua muộn, organic, Google). Đừng tắt sớm chỉ vì Attr.ROAS. ' + tail };
+    return { cls: 'under', rank: 1, diff: diff, short: 'Attr ' + nf(diff, 0) + '%', text: (spf >= CREATIVE_THRESHOLDS.retestRoas
+      ? 'Attr.ROAS thấp hơn SPF.ROAS: sản phẩm bán tốt hơn nền tảng báo (khách mua muộn, organic, Google). Đừng tắt sớm chỉ vì Attr.ROAS. '
+      : 'Attr.ROAS thấp hơn SPF.ROAS, nhưng SPF.ROAS của sản phẩm cũng thấp. ') + tail };
   return null;
 }
 // Class tô màu cho cả ô Attr.ROAS và ô SPF.ROAS khi lệch.
@@ -1410,7 +1470,7 @@ function renderMetricFilterBars() {
         + '<label class="metric-filter-field">đến <input type="number" step="any" inputmode="decimal" data-filter-metric="' + f[0] + '-max" aria-label="' + f[1].replace('từ','đến') + '" oninput="metricFilterChanged(\'' + tab + '\')"></label>';
     }).join('') + '<button class="metric-filter-clear" type="button" onclick="clearMetricFilter(\'' + tab + '\')">Xóa lọc</button>'
       + '<span class="metric-filter-count" id="metric-filter-count-' + tab + '"></span>'
-      + '<span style="width:100%;font-size:10px;color:var(--tx3)">' + cfg.note + ' KPI, biểu đồ và bảng sẽ tính lại theo các đối tượng còn lại sau lọc.</span>';
+      + '<span style="width:100%;font-size:11px;color:var(--tx3)">' + cfg.note + ' KPI, biểu đồ và bảng sẽ tính lại theo các đối tượng còn lại sau lọc.</span>';
     host.setAttribute('data-ready','1');
   });
   updateStickyTableOffset();
@@ -1871,10 +1931,13 @@ var CREATIVE_VIEW = {
 };
 var CH      = {};
 var TAB_RENDERED = {};
-var WOW_ON  = false;   // Week-over-Week toggle state
+var WOW_ON  = true;    // bật/tắt so sánh kỳ trước (nhớ theo trình duyệt)
+try { WOW_ON = localStorage.getItem('amor_wow_on') !== '0'; } catch (e) {}
+var WOW_STATE = '';    // '' | 'loading' | 'ok' | 'fail'
+var LOAD_SEQ = 0;      // bỏ kết quả của lượt tải cũ khi người dùng đổi khung liên tục
 var WOW_DATA= null;    // previous period data
 var WOW_RANGE = null;  // {from,to} của kỳ so sánh đang dùng
-var CUR_PRESET = 'ytd';  // preset đang chọn (hoặc 'custom')
+var CUR_PRESET = '7';    // preset đang chọn (hoặc 'custom')
 var PREV_MODE = 'auto';
 try { PREV_MODE = localStorage.getItem('amor_prev_mode') || 'auto'; } catch (e) {}
 var DATA_START = '2026-01-01'; // dữ liệu Shopify bắt đầu từ ngày này
@@ -1941,7 +2004,8 @@ function isFullMonths(from, to, months) {
 function computePrevRange(from, to, preset) {
   var mode = PREV_MODE;
   if (mode === 'auto') {
-    mode = (preset === 'mtd' || preset === 'lastmonth') ? 'month'
+    mode = (preset === 'week' || preset === 'lastweek') ? 'week'
+         : (preset === 'mtd' || preset === 'lastmonth') ? 'month'
          : (preset === 'qtd' || preset === 'lastquarter') ? 'quarter' : 'period';
     if (preset === 'ytd') mode = 'period';
   }
@@ -1971,7 +2035,76 @@ function currentRange() {
 function setPrevMode(v) {
   PREV_MODE = v || 'auto';
   try { localStorage.setItem('amor_prev_mode', PREV_MODE); } catch (e) {}
-  if (WOW_ON) { var r = currentRange(); loadAll(r.from, r.to); }
+  // Chọn kỳ so sánh nghĩa là muốn xem so sánh: tự bật nếu đang tắt.
+  setWow(true);
+  var r = currentRange(); loadAll(r.from, r.to);
+}
+function setWow(on) {
+  WOW_ON = !!on;
+  try { localStorage.setItem('amor_wow_on', WOW_ON ? '1' : '0'); } catch (e) {}
+  document.getElementById('wow-btn').classList.toggle('active', WOW_ON);
+}
+// Dữ liệu kỳ trước đang dùng để so; null khi tắt, chưa tải xong hoặc không có.
+function prevData() { return WOW_ON && WOW_STATE === 'ok' && WOW_DATA ? WOW_DATA : null; }
+// Mũi tên tăng/giảm. good: 'up' = tăng là tốt, 'down' = giảm là tốt, bỏ trống = trung tính.
+function delta(curr, prev, good) {
+  if (!prevData()) return '';
+  curr = Number(curr) || 0; prev = Number(prev) || 0;
+  if (Math.abs(prev) < 1e-9) return Math.abs(curr) < 1e-9 ? '' : '<span class="dl dl-n" title="Kỳ trước bằng 0">mới</span>';
+  var d = (curr - prev) / Math.abs(prev) * 100, flat = Math.abs(d) < 0.05;
+  var cls = flat || !good ? 'n' : ((d > 0) === (good === 'up') ? 'g' : 'b');
+  return '<span class="dl dl-' + cls + '">' + (flat ? '=' : d > 0 ? '▲' : '▼') + ' ' + nf(Math.abs(d), Math.abs(d) >= 100 ? 0 : 1) + '%</span>';
+}
+// Giờ cập nhật của từng nguồn (WebApp trả kèm ?rates=1). WebApp bản cũ không có thì ẩn dòng này.
+// Độ trễ tính tại lúc tải, để trang mở lâu không bị báo nhầm là nguồn trễ.
+var SOURCES = null;
+function setSources(list) {
+  var now = Date.now();
+  SOURCES = Array.isArray(list) && list.length ? list.map(function(s) {
+    var at = s.at ? new Date(s.at).getTime() : NaN;
+    var hours = isNaN(at) ? null : (now - at) / 3600000;
+    return { id: s.id, name: s.name, at: at, hours: hours, late: hours === null || hours > Number(s.hours) };
+  }) : null;
+}
+function sourceTime(ms) {
+  var d = new Date(ms), t = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? t : t + ' ngày ' + d.getDate() + '/' + (d.getMonth() + 1);
+}
+// Mỗi tab chỉ hiện nguồn của chính nó.
+var TAB_SOURCES = { overview: ['fb', 'gg', 'shopify'], store: ['shopify'], products: ['shopify'], facebook: ['fb'], creative: ['fb'], google: ['gg'] };
+function renderSourceBar(tab) {
+  var el = document.getElementById('src-bar'); if (!el) return;
+  var ids = TAB_SOURCES[tab] || [];
+  var list = (SOURCES || []).filter(function(s) { return ids.indexOf(s.id) >= 0 || (s.id === 'catalog' && s.late && tab === 'products'); });
+  if (!list.length) { el.style.display = 'none'; return; }
+  var late = list.filter(function(s) { return s.late; });
+  el.innerHTML = (late.length ? '⚠️ ' : '') + 'Cập nhật gần nhất: ' + list.map(function(s) {
+    var text = '<b>' + escHtml(s.name) + '</b> ' + (s.hours === null ? 'không đọc được giờ' : sourceTime(s.at));
+    return s.late && s.hours !== null ? text + ' (đã ' + (s.hours >= 48 ? Math.floor(s.hours / 24) + ' ngày' : Math.floor(s.hours) + ' giờ') + ' chưa có số mới)' : text;
+  }).join(' · ') + (late.length ? '. Số đang cũ, khoan tăng giảm ngân sách theo số này.' : '');
+  el.className = 'src-bar' + (late.length ? ' warn' : ''); el.style.display = '';
+}
+
+function renderCompareBar() {
+  var el = document.getElementById('cmp-bar'); if (!el) return;
+  var tab = document.querySelector('.tab-btn.active');
+  renderSourceBar(tab ? tab.dataset.tab : 'overview');
+  if (!WOW_ON || !DATA || (tab && (tab.dataset.tab === 'forecast' || tab.dataset.tab === 'creative'))) { el.style.display = 'none'; return; }
+  var html, cls = '';
+  if (!WOW_RANGE) {
+    cls = 'warn';
+    html = 'Không có kỳ trước để so: dữ liệu bắt đầu từ ' + fdFull(DATA_START) + '. Hãy chọn khung ngắn hơn, như 7 ngày qua hoặc Tháng này.';
+  } else {
+    var span = fdFull(WOW_RANGE.from) + (WOW_RANGE.from === WOW_RANGE.to ? '' : ' → ' + fdFull(WOW_RANGE.to));
+    if (WOW_STATE === 'loading') html = 'Đang tải ' + WOW_RANGE.label + ' (' + span + ') để so sánh…';
+    else if (WOW_STATE === 'fail') { cls = 'warn'; html = 'Không tải được ' + WOW_RANGE.label + ' (' + span + '). <button type="button" class="filter-btn" onclick="retryDashboard()">Thử lại</button>'; }
+    else {
+      html = 'So với <b>' + WOW_RANGE.label + '</b>: ' + span + ' · <span class="dl dl-g">xanh</span> tốt hơn · <span class="dl dl-b">đỏ</span> kém hơn';
+      if (DATA.toDate >= today()) html += ' · Hôm nay chưa hết ngày nên số thường thấp hơn';
+      if (metricFilterActive(tab ? tab.dataset.tab : '')) html += ' · Mũi tên tạm ẩn khi đang lọc theo spend hoặc ROAS';
+    }
+  }
+  el.className = 'cmp-bar ' + cls; el.innerHTML = html; el.style.display = '';
 }
 function agoText(iso) {
   var ms = Date.now() - new Date(iso).getTime();
@@ -2099,7 +2232,7 @@ function schedulePrefetch() {
   try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) {}
   PREFETCH_STARTED = true;
   setTimeout(async function() {
-    var presets = ['7', 'yesterday', 'today', '3', 'week', 'mtd', '30'];
+    var presets = ['yesterday', 'today', '3', 'week', 'mtd', '30'];
     for (var i = 0; i < presets.length; i++) {
       try {
         var r = rangeFrom(presets[i]);
@@ -2115,36 +2248,40 @@ async function loadAll(from, to) {
   closeCreativeDetail();
   ov(true, 'Đang tải dữ liệu...');
 
-  var main, prev, prevFrom, prevTo;
+  var seq = ++LOAD_SEQ, main, prevP, rt;
   try {
     var fromDate = new Date(from + 'T12:00:00Z');
     var toDate_  = new Date(to   + 'T12:00:00Z');
     var pr = computePrevRange(from, to, CUR_PRESET);
     WOW_RANGE = pr;
-    prevFrom = pr ? pr.from : ''; prevTo = pr ? pr.to : '';
 
     // Chỉ gọi một payload chính và tùy chọn một kỳ so sánh; tránh fetch thừa.
     var ratesP = fetchRates();
     var mainP = fetchGAS(from, to);
-    var prevP = (WOW_ON && pr) ? fetchGAS(prevFrom, prevTo).catch(function() { return null; }) : Promise.resolve(null);
+    // Kỳ so sánh tải song song nhưng không bắt trang chờ: có số chính là hiện ngay, mũi tên hiện sau.
+    prevP = (WOW_ON && pr) ? fetchGAS(pr.from, pr.to).catch(function(e) { console.warn('[kỳ so sánh]', e); return null; }) : null;
     main = await mainP;
-    prev = await prevP;
+    if (seq !== LOAD_SEQ) return;
 
     if (!main || !main.ok) throw new Error(
       (main && main.error) ? main.error : 'GAS không trả về dữ liệu hợp lệ'
     );
 
-    var rt = await ratesP;
+    rt = await ratesP;
+    if (seq !== LOAD_SEQ) return;
     if (rt) { COST_RATES.f = Number(rt.fulfillmentPct); COST_RATES.x = Number(rt.fixedPct); }
     else if (main.marketingOverview && main.marketingOverview.fulfillmentPct != null) { COST_RATES.f = Number(main.marketingOverview.fulfillmentPct); COST_RATES.x = Number(main.marketingOverview.fixedPct); }
-    applyCostRates(main, rt); applyCostRates(prev, rt);
+    applyCostRates(main, rt);
     if (rt) { FX_INFO.usdVnd = Number(rt.usdVnd) || 0; FX_INFO.usdPerEurFallback = Number(rt.usdPerEurFallback) || 0; }
     if (CCY === 'VND' && !(FX_INFO.usdVnd || (main.fx && main.fx.usdVnd))) { CCY = 'USD'; }
-    applyCurrency(main); applyCurrency(prev);
+    applyCurrency(main);
     DATA     = main;
-    WOW_DATA = prev;
+    CREATIVE_ROWS = []; // dựng lại theo khung ngày mới
+    WOW_DATA = null;
+    WOW_STATE = prevP ? 'loading' : '';
 
   } catch(e) {
+    if (seq !== LOAD_SEQ) return;
     if (e && e.code === 'AUTH') { ov(false); showLock(getViewKey() ? 'Sai mật khẩu, thử lại' : '', !!getViewKey()); return; }
     document.getElementById('st-txt').textContent = 'Lỗi tải dữ liệu';
     console.error('[loadAll] fetch error:', e);
@@ -2162,12 +2299,11 @@ async function loadAll(from, to) {
     renderAll();
     syncRateLabels();
     syncCcyUi();
+    document.getElementById('st-txt').title = 'Giờ tạo báo cáo';
     document.getElementById('st-txt').textContent =
       fdFull(main.fromDate) + ' → ' + fdFull(main.toDate)
       + '  ·  ' + new Date(main.generatedAt).toLocaleTimeString('vi-VN')
-      + '  (Spain time)'
-      + agoText(main.generatedAt)
-      + (WOW_ON ? (pr ? '  |  vs ' + pr.label + ' ' + fdFull(prevFrom) + '→' + fdFull(prevTo) : '  |  không có dữ liệu kỳ so sánh (trước ' + fdFull(DATA_START) + ')') : '');
+      + agoText(main.generatedAt);
   } catch(renderErr) {
     console.error('[renderAll] crash:', renderErr);
   }
@@ -2176,6 +2312,13 @@ async function loadAll(from, to) {
   if (document.querySelector('.tab-btn.active')?.dataset.tab === 'forecast') {
     loadXmasForecastHistory(today());
   }
+  loadTodo();
+  if (prevP) prevP.then(function(prev) {
+    if (seq !== LOAD_SEQ) return;
+    if (prev && prev.ok) { applyCostRates(prev, rt); applyCurrency(prev); WOW_DATA = prev; WOW_STATE = 'ok'; }
+    else WOW_STATE = 'fail';
+    renderAll();
+  });
 }
 
 async function loadXmasForecastHistory(todayStr) {
@@ -2203,9 +2346,7 @@ async function loadXmasForecastHistory(todayStr) {
 }
 
 function toggleWoW() {
-  WOW_ON = !WOW_ON;
-  var btn = document.getElementById('wow-btn');
-  btn.classList.toggle('active', WOW_ON);
+  setWow(!WOW_ON);
   var range = currentRange();
   loadAll(range.from, range.to);
 }
@@ -2216,6 +2357,7 @@ function renderAll() {
 }
 function renderActiveTab() {
   if (!DATA) return;
+  renderCompareBar();
   var active = document.querySelector('.tab-btn.active');
   var name = active ? active.dataset.tab : 'overview';
   if (TAB_RENDERED[name]) return;
@@ -2598,7 +2740,7 @@ function fetchRates() {
   var k = getViewKey();
   return fetch(getGasUrl() + '?rates=1' + (k ? '&key=' + encodeURIComponent(k) : ''))
     .then(function(r) { return r.json(); })
-    .then(function(j) { if (j && j.ok && j.rates) { RATES_MEMO = { t: Date.now(), v: j.rates }; return j.rates; } return null; })
+    .then(function(j) { if (j && j.ok && j.rates) { setSources(j.sources); RATES_MEMO = { t: Date.now(), v: j.rates }; return j.rates; } return null; })
     .catch(function() { return null; });
 }
 function applyCostRates(d, rt) {
@@ -2619,6 +2761,129 @@ function syncRateLabels() {
   if (ex) ex.textContent = nf(COST_RATES.x * 100, 1).replace(/\.0$/, '') + '%';
 }
 
+// ═══════════════════════════════════════
+// CẦN XEM HÔM NAY · luôn dùng 7 ngày đã qua, độc lập với khung ngày đang chọn
+// ═══════════════════════════════════════
+var TODO_DATA = null, TODO_KEY = '', TODO_STATE = '', TODO_KIND = 'all', TODO_ALL = false, TODO_ITEMS = [];
+var TODO_KINDS = [
+  { key: 'waste', label: 'Chi tiền, chưa có đơn', cls: 'b' },
+  { key: 'weak', label: 'ROAS thấp', cls: 'b' },
+  { key: 'drop', label: 'ROAS đang giảm', cls: 'w' },
+  { key: 'scale', label: 'Có thể tăng ngân sách', cls: 'g' }
+];
+function loadTodo() {
+  var r = rangeFrom('7'), key = r.from + '_' + r.to;
+  if (DATA && DATA.fromDate === r.from && DATA.toDate === r.to) { TODO_DATA = DATA; TODO_KEY = key; TODO_STATE = 'ok'; renderTodo(); return; }
+  if (TODO_DATA && TODO_KEY === key && !FORCE_FRESH) { renderTodo(); return; }
+  TODO_STATE = 'loading'; TODO_DATA = null; renderTodo();
+  fetchGAS(r.from, r.to).then(function(d) {
+    if (!d || !d.ok) throw new Error('payload');
+    applyCurrency(d); TODO_DATA = d; TODO_KEY = key; TODO_STATE = 'ok'; renderTodo();
+  }).catch(function(e) { console.warn('[cần xem hôm nay]', e); TODO_STATE = 'fail'; renderTodo(); });
+}
+// Một lý do cho mỗi ad, xét theo thứ tự ưu tiên. x: { spend, purchases, roas, spf, recent, before }
+function todoReason(x) {
+  var T = CREATIVE_THRESHOLDS, f = ccyRate(), low = T.retestRoas, high = T.strongRoas;
+  if (x.spend < T.matureSpend * f) return null;
+  var spfText = x.spf == null ? 'chưa khớp được sản phẩm' : 'SPF.ROAS ' + nf(x.spf, 2) + 'x';
+  var weakSpf = x.spf == null || x.spf < low;
+  if (x.purchases < 1 && weakSpf) return { kind: 'waste', text: 'Đã chi ' + cur(x.spend) + ' mà chưa có đơn, ' + spfText };
+  if (x.roas < low && weakSpf) return { kind: 'weak', text: 'Attr.ROAS ' + nf(x.roas, 2) + 'x, ' + spfText };
+  var a = x.recent, b = x.before, ra = a.spend > 0 ? a.revenue / a.spend : 0, rb = b.spend > 0 ? b.revenue / b.spend : 0;
+  if (a.spend >= 30 * f && b.spend >= 30 * f && b.purchases >= 2 && ra < high && ra <= rb * 0.7)
+    return { kind: 'drop', text: 'Attr.ROAS 3 ngày gần nhất ' + nf(ra, 2) + 'x, 4 ngày trước đó ' + nf(rb, 2) + 'x' };
+  if (x.spend >= T.scaleSpend * f && x.roas >= T.scaleRoas && x.spf != null && x.spf >= high && ra >= high && !roasGapOver(x))
+    return { kind: 'scale', text: 'Attr.ROAS ' + nf(x.roas, 2) + 'x, ' + spfText + ', 3 ngày gần nhất vẫn ' + nf(ra, 2) + 'x' };
+  return null;
+}
+function roasGapOver(x) { var g = roasGap(x.roas, x.spf, x.spend); return !!g && g.cls === 'over'; }
+function buildTodo(d) {
+  var from3 = addDays(d.toDate, -2), from2 = addDays(d.toDate, -1), parts = {}, items = [];
+  var spfById = productSpfMap(d).byId, codes = d.designCodes || {};
+  function split(key, r) {
+    var p = parts[key] || (parts[key] = { recent: { spend: 0, revenue: 0, purchases: 0 }, before: { spend: 0, revenue: 0, purchases: 0 }, last: 0 });
+    var t = r.date >= from3 ? p.recent : p.before;
+    t.spend += Number(r.spend) || 0; t.revenue += Number(r.revenue) || 0; t.purchases += Number(r.purchases) || 0;
+    if (r.date >= from2) p.last += Number(r.spend) || 0;
+    return p;
+  }
+  var gg = {};
+  (d.adsRows || []).forEach(function(r) {
+    if (r.source === 'FB') {
+      split([String(r.country || 'Unknown').toUpperCase(), String(r.accountId || r.account || 'Unknown'), String(r.adId || (r.creativeId ? 'creative:' + r.creativeId : r.ad || r.landingUrl || 'Unknown'))].join('|'), r);
+    } else if (r.source === 'GG' && r.productId && r.title) {
+      var k = 'GG|' + r.productId, g = gg[k] || (gg[k] = { key: k, id: String(r.productId), title: r.title, mkt: r.country || '', spend: 0, revenue: 0, purchases: 0 });
+      g.spend += Number(r.spend) || 0; g.revenue += Number(r.revenue) || 0; g.purchases += Number(r.purchases) || 0; split(k, r);
+    }
+  });
+  function push(x, base) { var why = todoReason(x); if (why) items.push(Object.assign(base, { spend: x.spend, kind: why.kind, text: why.text })); }
+  buildFacebookCreativeRows(d).forEach(function(c) {
+    var p = parts[c.key]; if (!p || c.statusGroup === 'inactive' || p.last <= 0) return;
+    push({ spend: c.spend, purchases: c.purchases, roas: c.roas, spf: c.spfRoas, recent: p.recent, before: p.before },
+      { ch: 'FB', id: c.adId || c.ad, name: c.ad || c.adId, sub: [c.designCode, c.account].filter(Boolean).join(' · '), mkt: c.market, img: c.thumbnailUrl });
+  });
+  Object.keys(gg).forEach(function(k) {
+    var g = gg[k], p = parts[k], sp = spfById[g.id]; if (p.last <= 0) return;
+    push({ spend: g.spend, purchases: g.purchases, roas: g.spend > 0 ? g.revenue / g.spend : 0, spf: sp ? sp.spfRoas : null, recent: p.recent, before: p.before },
+      { ch: 'GG', id: g.id, name: g.title, sub: codes[g.id] || '', mkt: String(g.mkt).toUpperCase(), img: '' });
+  });
+  var rank = {}; TODO_KINDS.forEach(function(k, i) { rank[k.key] = i; });
+  return items.sort(function(a, b) { return rank[a.kind] - rank[b.kind] || b.spend - a.spend; });
+}
+function renderTodo() {
+  var box = document.getElementById('todo-box'), badge = document.getElementById('todo-badge'); if (!box) return;
+  badge.hidden = true;
+  if (TODO_STATE !== 'ok' || !TODO_DATA) {
+    box.innerHTML = '<div class="todo-empty">' + (TODO_STATE === 'fail' ? 'Không tải được dữ liệu 7 ngày qua. <button type="button" class="filter-btn" onclick="loadTodo()">Thử lại</button>' : 'Đang tải dữ liệu 7 ngày qua…') + '</div>';
+    return;
+  }
+  TODO_ITEMS = buildTodo(TODO_DATA);
+  badge.textContent = TODO_ITEMS.length > 99 ? '99+' : TODO_ITEMS.length; badge.hidden = !TODO_ITEMS.length;
+  if (!TODO_ITEMS.length) { box.innerHTML = '<div class="todo-empty">✓ Không có ad nào chạm ngưỡng cần xem trong 7 ngày qua.</div>'; return; }
+  if (TODO_KIND !== 'all' && !TODO_ITEMS.some(function(x) { return x.kind === TODO_KIND; })) TODO_KIND = 'all';
+  var chips = [{ key: 'all', label: 'Tất cả' }].concat(TODO_KINDS).map(function(k) {
+    var n = k.key === 'all' ? TODO_ITEMS.length : TODO_ITEMS.filter(function(x) { return x.kind === k.key; }).length;
+    return n ? '<button type="button" class="filter-btn' + (TODO_KIND === k.key ? ' active' : '') + '" onclick="setTodoKind(\'' + k.key + '\')">' + k.label + ' (' + n + ')</button>' : '';
+  }).join('');
+  var list = TODO_ITEMS.map(function(x, i) { return { x: x, i: i }; }).filter(function(o) { return TODO_KIND === 'all' || o.x.kind === TODO_KIND; });
+  // Ở "Tất cả", mỗi loại góp tối đa 3 dòng để việc tốt và việc xấu đều thấy được.
+  var seen = {}, shown = TODO_ALL ? list : TODO_KIND === 'all' ? list.filter(function(o) { return (seen[o.x.kind] = (seen[o.x.kind] || 0) + 1) <= 3; }) : list.slice(0, 8);
+  box.innerHTML = '<div class="filter-bar todo-chips">' + chips + '</div><div class="todo-list">' + shown.map(function(o) {
+    var x = o.x, k = TODO_KINDS.filter(function(t) { return t.key === x.kind; })[0];
+    return '<button type="button" class="todo-row" onclick="openTodo(' + o.i + ')" title="Mở trong tab ' + (x.ch === 'FB' ? 'Facebook Ads' : 'Google Ads') + '">'
+      + '<span class="todo-kind todo-' + k.cls + '">' + k.label + '</span>'
+      + '<span class="todo-name"><b>' + escHtml(x.name) + '</b><small>' + (x.ch === 'FB' ? 'Facebook' : 'Google') + (x.mkt ? ' · ' + escHtml(x.mkt) : '') + (x.sub ? ' · ' + escHtml(x.sub) : '') + '</small></span>'
+      + '<span class="todo-why">' + escHtml(x.text) + '</span><span class="todo-spend">' + cur(x.spend) + '</span><span class="todo-go">›</span></button>';
+  }).join('') + '</div>' + (list.length > shown.length || TODO_ALL ? '<button type="button" class="hc-btn" onclick="TODO_ALL=!TODO_ALL;renderTodo()">' + (TODO_ALL ? 'Thu gọn' : 'Xem đủ ' + list.length + ' mục') + '</button>' : '');
+}
+function toggleTodo(ev, open) {
+  if (ev) ev.stopPropagation();
+  var pop = document.getElementById('todo-pop'), btn = document.getElementById('todo-btn');
+  open = open == null ? !pop.classList.contains('open') : open;
+  if (open) pop.style.top = Math.max(8, btn.getBoundingClientRect().bottom + 8) + 'px';
+  if (open) pop.style.maxHeight = 'calc(100vh - ' + (parseFloat(pop.style.top) + 12) + 'px)';
+  pop.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('click', function() { toggleTodo(null, false); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleTodo(null, false); });
+function setTodoKind(k) { TODO_KIND = k; TODO_ALL = false; renderTodo(); }
+function openTodo(i) {
+  var x = TODO_ITEMS[i]; if (!x) return;
+  toggleTodo(null, false);
+  // Mở đúng khung 7 ngày để số trong tab khớp với số ở danh sách.
+  if (x.ch === 'FB') {
+    AD_PRODUCT_FOCUS = '';
+    Object.keys(FB_FILTER).forEach(function(k) { FB_FILTER[k] = []; });
+    if (x.mkt) FB_FILTER.market = [x.mkt];
+    FB_SEARCH = String(x.id).toLowerCase(); document.getElementById('fb-search').value = x.id;
+    document.getElementById('tab-facebook').classList.add('filters-open');
+  } else AD_PRODUCT_FOCUS = x.id;
+  TAB_RENDERED.facebook = TAB_RENDERED.google = false;
+  document.querySelector('.tab-btn[data-tab="' + (x.ch === 'FB' ? 'facebook' : 'google') + '"]').click();
+  window.scrollTo(0, 0);
+  if (CUR_PRESET !== '7') document.querySelector('.dp[data-r="7"]').click();
+}
+
 function renderOverview(d) {
   var b  = d.blended            || {};
   var o  = d.shopifyOrderTotals || {};
@@ -2631,22 +2896,9 @@ function renderOverview(d) {
   var trueROAS     = totalSpend > 0 ? r2(totalRevInp / totalSpend) : 0;
   var gap          = r2(totalRevInp - (b.revenue || 0));
 
-  // WoW delta helper
-  function wowDelta(curr, prevKey) {
-    if (!WOW_ON || !WOW_DATA) return '';
-    var pw = WOW_DATA;
-    var prevVal = 0;
-    if (prevKey === 'spend')    prevVal = (pw.blended || {}).spend || 0;
-    if (prevKey === 'revenue')  prevVal = (pw.shopifyOrderTotals || {}).totalRevenue || 0;
-    if (prevKey === 'roas')     { var ps = (pw.blended||{}).spend||0; prevVal = ps>0?r2(((pw.shopifyOrderTotals||{}).totalRevenue||0)/ps):0; }
-    if (prevKey === 'profit')   prevVal = (pw.marketingOverview || {}).profit || 0;
-    if (prevKey === 'orders')   prevVal = (pw.shopifyOrderTotals || {}).orders || 0;
-    if (!prevVal) return '';
-    var delta = r2((curr - prevVal) / Math.abs(prevVal) * 100);
-    var color = delta >= 0 ? '#4ade80' : '#f87171';
-    return '<br><span style="font-size:10px;color:' + color + '">'
-      + (delta >= 0 ? '▲' : '▼') + Math.abs(delta) + '% vs ' + wowLabel() + '</span>';
-  }
+  var P = prevData() || {}, pmo = P.marketingOverview || {}, po = P.shopifyOrderTotals || {}, pb = P.blended || {};
+  var pSpend = pmo.adsSpend !== undefined ? pmo.adsSpend : pb.spend, pRev = pmo.shopifyRevenue !== undefined ? pmo.shopifyRevenue : po.totalRevenue;
+  var pOrders = pmo.shopifyOrders !== undefined ? pmo.shopifyOrders : po.orders;
 
   var noDataBanner = '';
   if (totalSpend === 0 && totalRevInp === 0 && (o.orders || 0) === 0) {
@@ -2674,21 +2926,25 @@ function renderOverview(d) {
   var apiCostPct = overviewRevenue > 0 ? aiSpend / overviewRevenue * 100 : 0;
 
   document.getElementById('ov-kpis').innerHTML = noDataBanner + [
-    kpi('Shopify Revenue', cur(overviewRevenue) + wowDelta(overviewRevenue,'revenue'), 'Tổng tiền khách trả (gồm ship, tip; đã trừ giảm giá)', 'hero green'),
-    kpi('Ads Spend', cur(overviewAdsSpend) + wowDelta(overviewAdsSpend,'spend'), 'Facebook + Google · ' + pct(overviewSpendPct) + ' Shopify Revenue', 'hero'),
-    kpi('ROAS', nf(overviewRoas, 2) + 'x' + wowDelta(overviewRoas,'roas'), 'Shopify Revenue ÷ Ads Spend', 'hero'),
-    kpi('Profit', cur(overviewProfit) + wowDelta(overviewProfit,'profit'), 'Fulfillment ' + cur(fulfillmentCost) + ' · Fixed ' + cur(fixedCost) + ' · AI ' + cur(aiSpend), 'hero ' + (overviewProfit >= 0 ? 'green' : 'red')),
-    kpi('Shopify Orders', nf(overviewOrders) + wowDelta(overviewOrders,'orders'), 'Đơn hàng thực tế', 'blue'),
-    kpi('AOV', cur(overviewAov), 'Revenue ÷ Orders', 'blue'),
-    kpi('% Spend Ads', pct(overviewSpendPct), 'Ads Spend ÷ Revenue'),
-    kpi('API Cost', cur(aiSpend), 'GPT + Gemini · ' + nf(apiCostPct, 2) + '% revenue', 'blue'),
+    kpi('Shopify Revenue', cur(overviewRevenue) + delta(overviewRevenue, pRev, 'up'), 'Tổng tiền khách trả (gồm ship, tip; đã trừ giảm giá)', 'hero green'),
+    kpi('Ads Spend', cur(overviewAdsSpend) + delta(overviewAdsSpend, pSpend), 'Facebook + Google · ' + pct(overviewSpendPct) + ' Shopify Revenue', 'hero'),
+    kpi('ROAS', nf(overviewRoas, 2) + 'x' + delta(overviewRoas, pSpend > 0 ? pRev / pSpend : 0, 'up'), 'Shopify Revenue ÷ Ads Spend', 'hero'),
+    kpi('Profit', cur(overviewProfit) + delta(overviewProfit, pmo.profit, 'up'), 'Fulfillment ' + cur(fulfillmentCost) + ' · Fixed ' + cur(fixedCost) + ' · AI ' + cur(aiSpend), 'hero ' + (overviewProfit >= 0 ? 'green' : 'red')),
+    kpi('Shopify Orders', nf(overviewOrders) + delta(overviewOrders, pOrders, 'up'), 'Đơn hàng thực tế', 'blue'),
+    kpi('AOV', cur(overviewAov) + delta(overviewAov, pmo.aov !== undefined ? pmo.aov : po.aov, 'up'), 'Revenue ÷ Orders', 'blue'),
+    kpi('% Spend Ads', pct(overviewSpendPct) + delta(overviewSpendPct, pRev > 0 ? pSpend / pRev * 100 : 0, 'down'), 'Ads Spend ÷ Revenue'),
+    kpi('CPA thực', cur(overviewOrders > 0 ? overviewAdsSpend / overviewOrders : 0) + delta(overviewOrders > 0 ? overviewAdsSpend / overviewOrders : 0, pOrders > 0 ? pSpend / pOrders : 0, 'down'), 'Ads Spend ÷ Shopify Orders')
+  ].join('');
+  document.getElementById('ov-kpis-more').innerHTML = [
+    kpi('API Cost', cur(aiSpend) + delta(aiSpend, pmo.aiToolSpend, 'down'), 'GPT + Gemini · ' + nf(apiCostPct, 2) + '% revenue', 'blue'),
     kpi('API Cost / Order', cur(apiCostPerOrder), 'API Cost ÷ Orders'),
-    kpi('Shipping Collected', cur(shippingCollected), 'Giá gốc, trước freeship', 'blue'),
-    kpi('Order Discounts', '-' + cur(orderDiscounts), 'Gồm cả giảm ship (freeship)', 'warn'),
-    kpi('Tips', cur(orderTips), 'Ghi nhận riêng từ Shopify', 'blue'),
+    kpi('Shipping Collected', cur(shippingCollected) + delta(shippingCollected, po.shipping), 'Giá gốc, trước freeship', 'blue'),
+    kpi('Order Discounts', '-' + cur(orderDiscounts) + delta(orderDiscounts, po.discount), 'Gồm cả giảm ship (freeship)', 'warn'),
+    kpi('Tips', cur(orderTips) + delta(orderTips, po.tip), 'Ghi nhận riêng từ Shopify', 'blue')
   ].join('');
 
   // Market table: chỉ tách ES và IT, các nước lẻ gộp vào "Khác"
+  var pbc = {}, psm = {};
   (function() {
     var bc2 = {}, sm2 = {};
     function key(m) { return m === 'ES' || m === 'IT' ? m : 'Khác'; }
@@ -2696,6 +2952,8 @@ function renderOverview(d) {
       ['spend', 'revenue', 'purchases'].forEach(function(f) { t[f] += Number(bc[m][f]) || 0; }); });
     Object.keys(sm).forEach(function(m) { if (m.toLowerCase() === 'unknown') return; var t = sm2[key(m)] = sm2[key(m)] || { totalRevenue: 0 }; t.totalRevenue += Number(sm[m].totalRevenue) || 0; });
     bc = bc2; sm = sm2;
+    Object.keys(P.blendedByCountry || {}).forEach(function(m) { if (m.toLowerCase() === 'unknown') return; var t = pbc[key(m)] = pbc[key(m)] || { spend: 0 }; t.spend += Number(P.blendedByCountry[m].spend) || 0; });
+    Object.keys(P.shopifyOrderByCountry || {}).forEach(function(m) { if (m.toLowerCase() === 'unknown') return; var t = psm[key(m)] = psm[key(m)] || { totalRevenue: 0 }; t.totalRevenue += Number(P.shopifyOrderByCountry[m].totalRevenue) || 0; });
   })();
   var allMkts = []; var mktSet = {};
   Object.keys(bc).concat(Object.keys(sm)).forEach(function(m) {
@@ -2711,13 +2969,14 @@ function renderOverview(d) {
     var adsRevM = bc[mkt] ? (bc[mkt].revenue  || 0) : 0;
     var attrRoasM = spendM > 0 ? r2(adsRevM / spendM) : 0;
     var purch   = bc[mkt] ? (bc[mkt].purchases || 0) : 0;
+    var pS = (pbc[mkt] || {}).spend || 0, pR = (psm[mkt] || {}).totalRevenue || 0;
     return [
       '<span class="badge b-' + mkt.toLowerCase() + '">' + mkt + '</span>',
-      '<span class="num">' + cur(spendM)  + '</span>',
+      '<span class="num">' + cur(spendM) + delta(spendM, pS) + '</span>',
       '<span class="num">' + pct(marketSpendTotal > 0 ? spendM / marketSpendTotal * 100 : 0) + '</span>',
-      '<span class="num">' + cur(revM)    + '</span>',
+      '<span class="num">' + cur(revM) + delta(revM, pR, 'up') + '</span>',
       '<span class="num">' + pct(marketRevenueTotal > 0 ? revM / marketRevenueTotal * 100 : 0) + '</span>',
-      spendM > 0 ? '<span class="num">' + nf(trueR, 2) + 'x</span>' : '<span class="num" title="Không có spend">–</span>',
+      spendM > 0 ? '<span class="num">' + nf(trueR, 2) + 'x' + delta(trueR, pS > 0 ? pR / pS : 0, 'up') + '</span>' : '<span class="num" title="Không có spend">–</span>',
       '<span class="num" style="color:var(--tx4)">' + cur(adsRevM) + '</span>',
       '<span class="num" style="color:var(--tx4)">' + (spendM > 0 ? nf(attrRoasM, 2) + 'x' : '–') + '</span>',
       '<span class="num" style="color:var(--tx4)">' + nf0(purch) + '</span>'
@@ -2730,19 +2989,19 @@ function renderOverview(d) {
   var fb = d.fbTotals || {}, gg = d.ggTotals || {};
   var channelRevenueTotal = (fb.revenue || 0) + (gg.revenue || 0);
   var channelRows = [
-    ['Facebook Ads', fb], ['Google Ads', gg]
+    ['Facebook Ads', fb, P.fbTotals || {}], ['Google Ads', gg, P.ggTotals || {}]
   ].map(function(item) {
-    var name = item[0], m = item[1] || {};
+    var name = item[0], m = item[1] || {}, pm = item[2];
     var spend = m.spend || 0;
     return [
       '<strong>' + name + '</strong>',
-      '<span class="num">' + cur(spend) + '</span>',
+      '<span class="num">' + cur(spend) + delta(spend, pm.spend) + '</span>',
       '<span class="num">' + pct(totalSpend > 0 ? spend / totalSpend * 100 : 0) + '</span>',
-      '<span class="num">' + cur(m.revenue || 0) + '</span>',
+      '<span class="num">' + cur(m.revenue || 0) + delta(m.revenue, pm.revenue, 'up') + '</span>',
       '<span class="num">' + pct(channelRevenueTotal > 0 ? (m.revenue || 0) / channelRevenueTotal * 100 : 0) + '</span>',
-      '<span class="num">' + nf0(m.purchases) + '</span>',
-      '<span class="num">' + nf(m.roas || 0, 2) + 'x</span>',
-      '<span class="num">' + cur(m.cpa || 0) + '</span>'
+      '<span class="num">' + nf0(m.purchases) + delta(m.purchases, pm.purchases, 'up') + '</span>',
+      '<span class="num">' + nf(m.roas || 0, 2) + 'x' + delta(m.roas, pm.roas, 'up') + '</span>',
+      '<span class="num">' + cur(m.cpa || 0) + delta(m.cpa, pm.cpa, 'down') + '</span>'
     ];
   });
   document.getElementById('ov-channel-tbl').innerHTML = mkTable(
@@ -2751,6 +3010,7 @@ function renderOverview(d) {
 
   try { renderOverviewSpendSplit(d); } catch (splitErr) { console.error('[overview spend split]', splitErr); }
   renderOverviewDailyChart(d);
+  if (TODO_STATE) renderTodo();
 
   // Revenue allocation: profit is the remainder after ads, fulfillment,
   // API and fixed costs. A loss cannot be represented as a positive donut slice.
@@ -2858,13 +3118,13 @@ function renderOverview(d) {
 
   document.getElementById('ov-gap').innerHTML =
     '<div class="gap-grid">'
-    + '<div><div style="font-size:9px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Shopify Order Revenue</div>'
+    + '<div><div style="font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Shopify Order Revenue</div>'
     + '<div style="font-size:24px;font-weight:800;color:#4ade80">' + cur(totalRevInp) + '</div></div>'
-    + '<div><div style="font-size:9px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Combined Attr.Revenue (FB+GG)</div>'
+    + '<div><div style="font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Combined Attr.Revenue (FB+GG)</div>'
     + '<div style="font-size:24px;font-weight:800;color:#a78bfa">' + cur(b.revenue || 0) + '</div></div>'
-    + '<div><div style="font-size:9px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Gap ($)</div>'
+    + '<div><div style="font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Gap ($)</div>'
     + '<div style="font-size:24px;font-weight:800;color:' + gapColor + '">' + (gap > 0 ? '+' : '') + cur(gap) + '</div>'
-    + '<div style="font-size:10px;color:' + gapColor + ';margin-top:2px">' + gapLabel + '</div></div>'
+    + '<div style="font-size:11px;color:' + gapColor + ';margin-top:2px">' + gapLabel + '</div></div>'
     + '</div>'
     + '<div style="border-top:1px solid var(--bd);padding-top:10px;font-size:11px;color:var(--tx4)">' + gapNote + '</div>';
 }
@@ -3049,8 +3309,7 @@ function renderStore(d) {
       totalRevenue:  r2(typeRev),
       shipping:      o.shipping || 0,
       aov:           typeOrd > 0 ? r2(typeRev / typeOrd) : 0,
-      aoq:           typeOrd > 0 ? r2(typeUnits / typeOrd) : 0,
-      retentionRate: 0
+      aoq:           typeOrd > 0 ? r2(typeUnits / typeOrd) : 0
     };
     st = stType;
   }   
@@ -3079,8 +3338,7 @@ function renderStore(d) {
       totalRevenue:  mktData.totalRevenue                                 || 0,
       shipping:      mktData.shipping                                     || 0,
       aov:           mktData.aov                                          || 0,
-      aoq:           0,
-      retentionRate: 0
+      aoq:           0
     };
 
     // Override daily — dùng data thực theo country
@@ -3127,16 +3385,19 @@ function renderStore(d) {
   var displayUnits = mkt !== 'all'
     ? (o.items || 0)  // đã trừ service trong market filter block
     : Math.max(0, (t.unitsSold || 0) - serviceUnits);
+  // Lọc theo product type dùng số ước tính nên không so sánh ở nhánh này.
+  var pD = ST_TYPES.length ? null : prevData();
+  var pT = pD ? (mkt !== 'all' ? (pD.shopifyOrderByCountry || {})[mkt] : pD.shopifyOrderTotals) || {} : {};
+  function sd(c, pv, good) { return pD ? delta(c, pv, good) : ''; }
 
   document.getElementById('st-kpis').innerHTML = [
-    kpi('True Revenue',    cur(o.totalRevenue || t.revenue || 0), 'Shopify order total · USD', 'green'),
-    kpi('Order Discounts', '-' + cur(orderLevelDiscount), 'Cấp đơn/store · không phân bổ vào sản phẩm', 'warn'),
-    kpi('Tips',            cur(orderLevelTip), 'Cấp đơn/store · không tính là doanh thu sản phẩm', 'blue'),
-    kpi('True Orders',      nf(o.orders || 0),                     'Số đơn thực tế', 'blue'),
-    kpi('True Items Sold',  nf(displayUnits),                       'Excl. Shipping Protection'),
-    kpi('AOV',              cur(o.aov || 0),                       'Giá trị TB đơn', 'blue'),
-    kpi('AOQ',              nf(o.aoq || 0, 1) + ' items',          'Số sản phẩm / đơn', 'blue'),
-    kpi('Retention',        pct(o.retentionRate || 0),             'Tỷ lệ khách quay lại', (o.retentionRate > 15 ? 'green' : 'warn')),
+    kpi('Shopify Revenue', cur(o.totalRevenue || t.revenue || 0) + sd(o.totalRevenue, pT.totalRevenue, 'up'), 'Tổng đơn Shopify', 'green'),
+    kpi('Orders',          nf(o.orders || 0) + sd(o.orders, pT.orders, 'up'), 'Số đơn thực tế', 'blue'),
+    kpi('AOV',             cur(o.aov || 0) + sd(o.aov, pT.aov, 'up'), 'Giá trị TB đơn', 'blue'),
+    kpi('Items Sold',      nf(displayUnits), 'Không tính Shipping Protection'),
+    kpi('AOQ',             nf(o.aoq || 0, 1) + ' items', 'Số sản phẩm / đơn', 'blue'),
+    kpi('Order Discounts', '-' + cur(orderLevelDiscount) + sd(orderLevelDiscount, pT.discount), 'Cấp đơn/store · không phân bổ vào sản phẩm', 'warn'),
+    kpi('Tips',            cur(orderLevelTip) + sd(orderLevelTip, pT.tip), 'Cấp đơn/store · không tính là doanh thu sản phẩm', 'blue')
   ].join('');
 
   // FIX #6: Revenue chart → LINE
@@ -3308,7 +3569,7 @@ function renderStore(d) {
     var idCell = finalUrl
       ? '<a class="product-id-link" href="' + escHtml(finalUrl) + '" target="_blank" rel="noopener" title="Mở sản phẩm">'
           + escHtml(p.productId || '–') + '</a>'
-      : '<span style="font-size:10px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
+      : '<span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
     var previewCell = p.imageUrl
       ? '<button class="product-thumb-btn" onclick="openProductPreviewFromEl(this)" '
           + 'data-img="' + escHtml(p.imageUrl) + '" '
@@ -3325,9 +3586,9 @@ function renderStore(d) {
       + '<td><span style="color:var(--tx4)">' + (i+1) + '</span></td>'
       + '<td>' + idCell + '</td>'
       + '<td>' + previewCell + '</td>'
-      + '<td><span style="font-size:10px;color:var(--tx2)">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
+      + '<td><span style="font-size:11px;color:var(--tx2)">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
       + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml(title) + '</span></td>'
-      + '<td><span style="font-size:10px;color:#a78bfa">' + escHtml(p.type||'–') + '</span></td>'
+      + '<td><span style="font-size:11px;color:#a78bfa">' + escHtml(p.type||'–') + '</span></td>'
       + '<td>' + markets + '</td>'
       + '<td class="num">' + nf(p.unitsSold) + '</td>'
       + '<td class="num">' + pct(storeItemsTotal > 0 ? (p.unitsSold || 0) / storeItemsTotal * 100 : 0) + '</td>'
@@ -3427,13 +3688,19 @@ function renderStoreFromRows(d) {
   var orderLevelDiscount = ST_MARKET !== 'all' ? (countryTotals.discount || 0) : (orderTotals.discount || 0);
   var orderLevelTip = ST_MARKET !== 'all' ? (countryTotals.tip || 0) : (orderTotals.tip || 0);
 
+  var pt = { revenue: 0, unitsSold: 0, orderLines: 0 }, delta = metricFilterActive('store') ? function() { return ''; } : window.delta;
+  ((prevData() || {}).shopifyRows || []).forEach(function(r) {
+    if (!rowMatchesFilters(r, { market: ST_MARKET, types: ST_TYPES, occasions: ST_OCCASIONS, interests: ST_INTERESTS })) return;
+    pt.revenue += r.revenue || 0; pt.unitsSold += r.unitsSold || 0; pt.orderLines += r.orderLines || 0;
+  });
+
   document.getElementById('st-kpis').innerHTML = [
-    kpi('Product Gross Sales', cur(totals.revenue), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
+    kpi('Product Gross Sales', cur(totals.revenue) + delta(totals.revenue, pt.revenue, 'up'), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
     kpi('Order Discounts', '-' + cur(orderLevelDiscount), 'Cấp đơn/store · không phân bổ vào sản phẩm', 'warn'),
     kpi('Tips', cur(orderLevelTip), 'Cấp đơn/store · không tính là doanh thu sản phẩm', 'blue'),
-    kpi('True Orders', nf(totals.orderLines), 'Order lines theo filter', 'blue'),
-    kpi('True Items Sold', nf(totals.unitsSold), 'Filtered items'),
-    kpi('AOV', cur(aov), 'True Rev / Order Lines', 'blue'),
+    kpi('Orders', nf(totals.orderLines) + delta(totals.orderLines, pt.orderLines, 'up'), 'Order lines theo filter', 'blue'),
+    kpi('Items Sold', nf(totals.unitsSold) + delta(totals.unitsSold, pt.unitsSold, 'up'), 'Filtered items'),
+    kpi('AOV', cur(aov) + delta(aov, pt.orderLines > 0 ? pt.revenue / pt.orderLines : 0, 'up'), 'True Rev / Order Lines', 'blue'),
     kpi('AOQ', nf(aoq, 1) + ' items', 'Items / Order Lines', 'blue')
   ].join('');
 
@@ -3497,7 +3764,7 @@ function renderStoreFromRows(d) {
     var idCell = finalUrl
       ? '<a class="product-id-link" href="' + escHtml(finalUrl) + '" target="_blank" rel="noopener" title="Mở sản phẩm">'
           + escHtml(p.productId || '–') + '</a>'
-      : '<span style="font-size:10px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
+      : '<span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
     var previewCell = p.imageUrl
       ? '<button class="product-thumb-btn" onclick="openProductPreviewFromEl(this)" '
           + 'data-img="' + escHtml(p.imageUrl) + '" '
@@ -3514,9 +3781,9 @@ function renderStoreFromRows(d) {
       + '<td><span style="color:var(--tx4)">' + (i + 1) + '</span></td>'
       + '<td>' + idCell + '</td>'
       + '<td>' + previewCell + '</td>'
-      + '<td><span style="font-size:10px;color:var(--tx2)">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
+      + '<td><span style="font-size:11px;color:var(--tx2)">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
       + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml(title) + '</span></td>'
-      + '<td><span style="font-size:10px;color:#a78bfa">' + escHtml(p.type || '–') + '</span></td>'
+      + '<td><span style="font-size:11px;color:#a78bfa">' + escHtml(p.type || '–') + '</span></td>'
       + '<td>' + markets + '</td>'
       + '<td class="num">' + nf(p.orderLines) + '</td>'
       + '<td class="num">' + cur(p.revenue) + '</td>'
@@ -3686,15 +3953,19 @@ function renderFacebookAds(d) {
   var cpc = totals.clicks > 0 ? totals.spend / totals.clicks : 0;
 
   renderAdsRoasAlert('fb-roas-alert', rows, 'Attr.ROAS Facebook theo sản phẩm');
+  var pv = {}, delta = metricFilterActive('facebook') ? function() { return ''; } : window.delta;
+  ((prevData() || {}).adsRows || []).forEach(function(r) {
+    if (r.source === 'FB' && (!AD_PRODUCT_FOCUS || String(r.productId) === AD_PRODUCT_FOCUS) && (!fbFiltersActive() || fbMatch(r))) addMetric(pv, r);
+  });
   document.getElementById('fb-kpis').innerHTML = rows.length ? [
-    kpi('Facebook Spend', cur(totals.spend), 'All active accounts'),
-    kpi('Attr.Revenue', cur(totals.revenue), 'Meta-reported purchase value', 'blue'),
-    kpi('Attr.Order', nf0(totals.purchases), 'Meta-reported purchases', 'blue'),
-    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x', 'Attr.Revenue ÷ Facebook Spend'),
-    kpi('Attr.CPA', cur(totals.cpa), 'Spend ÷ Attr.Order'),
-    kpi('Impressions', nf(totals.impressions, 0), 'CTR ' + pct(ctr)),
-    kpi('Clicks', nf(totals.clicks, 0), 'CPC ' + cur(cpc)),
-    kpi('CPM', cur(cpm), 'Spend ÷ impressions × 1,000')
+    kpi('Facebook Spend', cur(totals.spend) + delta(totals.spend, pv.spend), 'All active accounts'),
+    kpi('Attr.Revenue', cur(totals.revenue) + delta(totals.revenue, pv.revenue, 'up'), 'Meta-reported purchase value', 'blue'),
+    kpi('Attr.Order', nf0(totals.purchases) + delta(totals.purchases, pv.purchases, 'up'), 'Meta-reported purchases', 'blue'),
+    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x' + delta(totals.roas, pv.roas, 'up'), 'Attr.Revenue ÷ Facebook Spend'),
+    kpi('Attr.CPA', cur(totals.cpa) + delta(totals.cpa, pv.cpa, 'down'), 'Spend ÷ Attr.Order'),
+    kpi('Impressions', nf(totals.impressions, 0) + delta(totals.impressions, pv.impressions), 'CTR ' + pct(ctr)),
+    kpi('Clicks', nf(totals.clicks, 0) + delta(totals.clicks, pv.clicks, 'up'), 'CPC ' + cur(cpc)),
+    kpi('CPM', cur(cpm) + delta(cpm, pv.impressions > 0 ? pv.spend / pv.impressions * 1000 : 0, 'down'), 'Spend ÷ impressions × 1,000')
   ].join('') : '<div class="placeholder"><div class="ph-title">Không có Facebook delivery trong khoảng ngày này</div></div>';
 
   var dates = Object.keys(daily).sort();
@@ -3753,14 +4024,18 @@ function renderGoogleAds(d) {
 
   var ctr = totals.impressions > 0 ? totals.clicks / totals.impressions * 100 : 0;
   var cpc = totals.clicks > 0 ? totals.spend / totals.clicks : 0;
+  var pv = {}, delta = metricFilterActive('google') ? function() { return ''; } : window.delta;
+  ((prevData() || {}).adsRows || []).forEach(function(r) {
+    if (r.source === 'GG' && (!AD_PRODUCT_FOCUS || String(r.productId) === AD_PRODUCT_FOCUS)) addMetric(pv, r);
+  });
   document.getElementById('gg-kpis').innerHTML = rows.length ? [
-    kpi('Google Spend', cur(totals.spend), 'Shopping / PMax rows in selected period'),
-    kpi('Attr.Revenue', cur(totals.revenue), 'Google conversion value', 'blue'),
-    kpi('Attr.Order', nf0(totals.purchases), 'Google conversions', 'blue'),
-    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x', 'Attr.Revenue ÷ Google Spend'),
-    kpi('Attr.CPA', cur(totals.cpa), 'Spend ÷ Attr.Order'),
-    kpi('Impressions', nf(totals.impressions, 0), 'CTR ' + pct(ctr)),
-    kpi('Clicks', nf(totals.clicks, 0), 'CPC ' + cur(cpc))
+    kpi('Google Spend', cur(totals.spend) + delta(totals.spend, pv.spend), 'Shopping / PMax rows in selected period'),
+    kpi('Attr.Revenue', cur(totals.revenue) + delta(totals.revenue, pv.revenue, 'up'), 'Google conversion value', 'blue'),
+    kpi('Attr.Order', nf0(totals.purchases) + delta(totals.purchases, pv.purchases, 'up'), 'Google conversions', 'blue'),
+    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x' + delta(totals.roas, pv.roas, 'up'), 'Attr.Revenue ÷ Google Spend'),
+    kpi('Attr.CPA', cur(totals.cpa) + delta(totals.cpa, pv.cpa, 'down'), 'Spend ÷ Attr.Order'),
+    kpi('Impressions', nf(totals.impressions, 0) + delta(totals.impressions, pv.impressions), 'CTR ' + pct(ctr)),
+    kpi('Clicks', nf(totals.clicks, 0) + delta(totals.clicks, pv.clicks, 'up'), 'CPC ' + cur(cpc))
   ].join('') : '<div class="placeholder"><div class="ph-title">Không có Google Ads delivery trong khoảng ngày này</div><div class="ph-note">Kiểm tra date range hoặc dữ liệu GG_ADS.</div></div>';
 
   var dates = Object.keys(daily).sort();
@@ -3780,7 +4055,7 @@ function renderGoogleAds(d) {
   var googleCampaignRevenue = googleCampaigns.reduce(function(s,m) { return s+(m.revenue||0); },0);
   var campaignRows = googleCampaigns.sort(function(a, b) { return b.spend - a.spend; }).map(function(m) {
     var rowCtr = m.impressions > 0 ? m.clicks / m.impressions * 100 : 0;
-    return ['<strong>' + escHtml(m.name) + '</strong><br><span style="font-size:10px;color:var(--tx3)">' + escHtml(m.account) + '</span>', '<span class="num">' + cur(m.spend) + '</span>',
+    return ['<strong>' + escHtml(m.name) + '</strong><br><span style="font-size:11px;color:var(--tx3)">' + escHtml(m.account) + '</span>', '<span class="num">' + cur(m.spend) + '</span>',
       '<span class="num">' + pct(googleCampaignSpend>0?m.spend/googleCampaignSpend*100:0) + '</span>',
       '<span class="num">' + cur(m.revenue) + '</span>', '<span class="num">' + pct(googleCampaignRevenue>0?m.revenue/googleCampaignRevenue*100:0) + '</span>', '<span class="num">' + nf0(m.purchases) + '</span>',
       '<span class="num">' + nf(m.roas, 2) + 'x</span>', '<span class="num">' + cur(m.cpa) + '</span>',
@@ -3824,7 +4099,7 @@ function renderGoogleProductTable() {
     var sp = p.productId ? productSpfMap(DATA).byId[p.productId] : null, gGap = sp ? roasGap(p.roas, sp.spfRoas, p.spend) : null;
     var product = p.title ? escHtml(p.title) : '<span style="color:#fbbf24">Chưa map sản phẩm Shopify</span>';
     if (productUrl && p.title) product = '<a href="' + escHtml(productUrl) + '" target="_blank" rel="noopener">' + product + '</a>';
-    return [thumb, product + '<br><span style="font-size:10px;color:var(--tx3)">' + escHtml(p.sku || p.productId || 'Unmapped') + '</span>',
+    return [thumb, product + '<br><span style="font-size:11px;color:var(--tx3)">' + escHtml(p.sku || p.productId || 'Unmapped') + '</span>',
       '<span class="num">' + cur(p.spend) + '</span>', '<span class="num">' + pct(googleProductSpend>0?p.spend/googleProductSpend*100:0) + '</span>', '<span class="num">' + cur(p.revenue) + '</span>', '<span class="num">' + pct(googleProductRevenue>0?p.revenue/googleProductRevenue*100:0) + '</span>',
       '<span class="num">' + nf0(p.purchases) + '</span>',
       '<span class="num' + gapCls(gGap) + '" title="' + escHtml(gGap ? gGap.text : '') + '">' + nf(p.roas, 2) + 'x</span>',
@@ -3846,30 +4121,44 @@ function fbAdManagerUrl(accountId, adId) {
 }
 
 var CREATIVE_GROUPS = [
-  { key: 'scale', label: 'Win · ứng viên scale', hint: 'Spend ≥$50 · ≥2 purchase · Attr.ROAS ≥1.8',
-    detail: 'Đã chi ít nhất $50, Meta ghi nhận từ 2 purchase và Attr.ROAS từ 1.8. Ưu tiên xem xét tăng ngân sách.' },
-  { key: 'promising', label: 'Có tín hiệu tốt · theo dõi thêm', hint: 'Có purchase · Attr.ROAS ≥1.8 · chưa đủ điều kiện Win',
-    detail: 'Meta đã ghi nhận purchase và Attr.ROAS từ 1.8, nhưng spend hoặc số purchase chưa đạt ngưỡng Win. Theo dõi thêm trước khi scale.' },
-  { key: 'retest', label: 'Cần testing lại · phân tích thêm', hint: 'Có purchase · 1.4 ≤ Attr.ROAS <1.8',
-    detail: 'Đã có purchase, Attr.ROAS từ 1.4 đến dưới 1.8. Kiểm tra creative, đối tượng mua và trang sản phẩm để xác định phần cần test lại.' },
-  { key: 'off', label: 'ROAS thấp · CPC cao · ưu tiên off', hint: 'Spend ≥$10 · Attr.ROAS <1.4 · outbound CPC > CPC trung bình',
-    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.4 và outbound CPC cao hơn trung bình cùng tài khoản + market trong khoảng ngày chọn. Ưu tiên kiểm tra và tắt ad trong Ads Manager.' },
-  { key: 'low-cpc', label: 'ROAS thấp · CPC ổn · kiểm tra sau click', hint: 'Spend ≥$10 · Attr.ROAS <1.4 · outbound CPC ≤ CPC trung bình',
-    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.4 nhưng outbound CPC không cao hơn trung bình cùng tài khoản + market. Kiểm tra lượt vào trang, ATC, đối tượng mua và bước thanh toán.' },
+  { key: 'scale', label: 'Win · ứng viên scale', hint: 'Spend ≥$100 · Attr.ROAS ≥2.0 · có sale Shopify',
+    detail: 'Đã chi từ $100, Attr.ROAS từ 2.0 và sản phẩm có sale thật trên Shopify. Ưu tiên xem xét tăng ngân sách.' },
+  { key: 'promising', label: 'Có tín hiệu tốt · theo dõi thêm', hint: 'Có sale Shopify · Attr.ROAS ≥1.8 · chưa đủ điều kiện Win',
+    detail: 'Sản phẩm có sale thật trên Shopify và Attr.ROAS từ 1.8, nhưng spend chưa tới $100 hoặc Attr.ROAS chưa tới 2.0. Theo dõi thêm trước khi scale.' },
+  { key: 'retest', label: 'Cần testing lại · phân tích thêm', hint: 'Có purchase · 1.5 ≤ Attr.ROAS <1.8',
+    detail: 'Đã có purchase, Attr.ROAS từ 1.5 đến dưới 1.8. Kiểm tra creative, đối tượng mua và trang sản phẩm để xác định phần cần test lại.' },
+  { key: 'check-spf', label: 'Attr tốt · sale Shopify chưa khớp · kiểm tra trước', hint: 'Attr.ROAS ≥1.8 · không thấy sale Shopify, hoặc Attr cao hơn SPF từ 30% khi spend ≥$100',
+    detail: 'Meta báo ROAS tốt nhưng Shopify chưa xác nhận: sản phẩm chưa có sale, link ad không khớp được sản phẩm nào, hoặc SPF.ROAS thấp hơn hẳn. Kiểm tra khách có mua sản phẩm khác không trước khi tăng ngân sách.' },
+  { key: 'keep', label: 'Attr thấp · sản phẩm bán tốt · chưa vội tắt', hint: 'Attr.ROAS <1.5 · SPF.ROAS ≥1.5 và cao hơn Attr nhiều, hoặc SPF.ROAS ≥1.8',
+    detail: 'Meta ghi nhận ít nhưng sản phẩm vẫn bán tốt trên Shopify (khách mua muộn, organic hoặc Google). Chưa nên tắt chỉ vì Attr.ROAS; so với creative khác của cùng sản phẩm.' },
+  { key: 'off', label: 'ROAS thấp · CPC cao · ưu tiên off', hint: 'Spend ≥$10 · Attr.ROAS <1.5 · outbound CPC > CPC trung bình',
+    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.5 và outbound CPC cao hơn trung bình cùng tài khoản + market trong khoảng ngày chọn. Ưu tiên kiểm tra và tắt ad trong Ads Manager.' },
+  { key: 'low-cpc', label: 'ROAS thấp · CPC ổn · kiểm tra sau click', hint: 'Spend ≥$10 · Attr.ROAS <1.5 · outbound CPC ≤ CPC trung bình',
+    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.5 nhưng outbound CPC không cao hơn trung bình cùng tài khoản + market. Kiểm tra lượt vào trang, ATC, đối tượng mua và bước thanh toán.' },
+  { key: 'paused', label: 'Ad đã tắt · chỉ tham khảo', hint: 'Trạng thái Meta không còn Active',
+    detail: 'Ad không còn chạy nên không cần thao tác. Số liệu giữ lại để tham khảo, ví dụ tìm creative từng tốt để chạy lại.' },
   { key: 'insufficient', label: 'Chưa đủ dữ liệu', hint: 'Spend <$10',
     detail: 'Spend dưới $10 trong khoảng ngày chọn. Chưa dùng ROAS hoặc CPC để quyết định.' },
   { key: 'unclassified', label: 'Chưa phân loại', hint: 'Thiếu chỉ số cần thiết hoặc không khớp điều kiện trên',
     detail: 'Creative không khớp quy tắc nào, chẳng hạn ROAS thấp nhưng không có outbound click để tính CPC, hoặc doanh thu và purchase Meta không khớp. Mở từng dòng để rà dữ liệu.' }
 ];
 
-var CREATIVE_THRESHOLDS = { minimumSpend: 10, matureSpend: 50, strongRoas: 1.8, retestRoas: 1.4 };
+var CREATIVE_THRESHOLDS = { minimumSpend: 10, matureSpend: 50, scaleSpend: 100, scaleRoas: 2, strongRoas: 1.8, retestRoas: 1.5 };
 
 function creativeGroup(c) {
-  if (c.spend < CREATIVE_THRESHOLDS.minimumSpend * ccyRate()) return 'insufficient';
-  if (c.spend >= CREATIVE_THRESHOLDS.matureSpend * ccyRate() && c.purchases >= 2 && c.roas >= CREATIVE_THRESHOLDS.strongRoas) return 'scale';
-  if (c.purchases > 0 && c.roas >= CREATIVE_THRESHOLDS.strongRoas) return 'promising';
-  if (c.purchases > 0 && c.roas >= CREATIVE_THRESHOLDS.retestRoas) return 'retest';
-  if (c.roas < CREATIVE_THRESHOLDS.retestRoas && c.cpcValid) return c.cpcHigh ? 'off' : 'low-cpc';
+  var T = CREATIVE_THRESHOLDS, spf = c.spfRoas, gap = creativeGap(c), f = ccyRate();
+  // So theo số đã làm tròn như trên bảng: ad hiện 2.00x thì phải được tính là đạt 2.0.
+  var roas = Math.round(c.roas * 100) / 100, spend = Math.round(c.spend / f * 100) / 100;
+  if (c.statusGroup === 'inactive') return 'paused';
+  if (spend < T.minimumSpend) return 'insufficient';
+  if (roas >= T.strongRoas) {
+    // Sale thật = sản phẩm của ad có doanh thu Shopify. Gap "over" là cảnh báo cam, dùng chung để không khuyên trái nhau.
+    if (!(spf > 0) || (gap && gap.cls === 'over')) return 'check-spf';
+    return spend >= T.scaleSpend && roas >= T.scaleRoas ? 'scale' : 'promising';
+  }
+  if (roas >= T.retestRoas) return c.purchases > 0 ? 'retest' : 'unclassified';
+  if (spf != null && spf >= T.retestRoas && (spf >= T.strongRoas || (gap && gap.cls === 'under'))) return 'keep';
+  if (c.cpcValid) return c.cpcHigh ? 'off' : 'low-cpc';
   return 'unclassified';
 }
 
@@ -4034,7 +4323,7 @@ function creativeTableMarkup(rows, scope) {
     var cGap = creativeGap(c);
     var adName = escHtml(c.ad || c.adId || 'Creative');
     if (openUrl) adName = '<a href="' + escHtml(openUrl) + '" target="_blank" rel="noopener">' + adName + '</a>';
-    var title = '<strong>' + adName + '</strong><br><span style="font-size:10px;color:var(--tx3)">Ad ' + escHtml(c.adId || '–')
+    var title = '<strong>' + adName + '</strong><br><span style="font-size:11px;color:var(--tx3)">Ad ' + escHtml(c.adId || '–')
       + ' · Creative ' + escHtml(c.creativeId || '–') + '</span>'
       + (c.designCode ? '<br><span class="design-code" title="Mã thiết kế (Vendor Shopify)">Mã TK ' + escHtml(c.designCode) + '</span>' : '');
     var info = CREATIVE_GROUPS.filter(function(g) { return g.key === c.group; })[0] || CREATIVE_GROUPS[CREATIVE_GROUPS.length - 1];
@@ -4408,7 +4697,7 @@ function fbHierOpen(el, ci, si) {
     var assetSummary = (a.assets || []).slice(0, 4).map(function(x) {
       return x.previewUrl ? '<a href="' + escHtml(x.previewUrl) + '" target="_blank" rel="noopener">' + escHtml(x.type || x.label || 'Asset') + '</a>' : escHtml(x.type || x.label || 'Asset');
     }).join(', ');
-    return [img, adName + '<br><span style="font-size:9px;color:var(--tx3)">Creative ' + escHtml(a.creativeId || '–') + '</span>',
+    return [img, adName + '<br><span style="font-size:11px;color:var(--tx3)">Creative ' + escHtml(a.creativeId || '–') + '</span>',
       '<span class="num">' + cur(m.spend) + '</span>', '<span class="num">' + pct(hierarchySpend>0?m.spend/hierarchySpend*100:0) + '</span>', '<span class="num">' + cur(m.revenue) + '</span>', '<span class="num">' + pct(hierarchyRevenue>0?m.revenue/hierarchyRevenue*100:0) + '</span>',
       '<span class="num">' + nf(m.roas, 2) + 'x</span>', '<span class="num">' + cur(m.cpa) + '</span>',
       '<span class="num">' + nf0(m.purchases) + '</span>', '<span class="num">' + nf(m.impressions) + '</span>',
@@ -4817,11 +5106,16 @@ function renderProducts(d) {
   filteredSpend = r2(filteredSpend);
   filteredRevenue = r2(filteredRevenue);
   var filteredRoas = filteredSpend > 0 ? r2(filteredRevenue / filteredSpend) : 0;
+  var pp = { spend: 0, rev: 0 }, delta = metricFilterActive('products') ? function() { return ''; } : window.delta, pd = prevData();
+  if (pd) {
+    (pd.shopifyRows || []).forEach(function(r) { if (!isServiceType(r.type) && rowMatchesFilters(r, filter)) pp.rev += Number(r.revenue) || 0; });
+    (pd.adsRows || []).forEach(function(r) { if (rowMatchesFilters(r, filter) && (r.productId || (r.title && r.type !== 'Unknown'))) pp.spend += Number(r.spend) || 0; });
+  }
   document.getElementById('pi-kpis').innerHTML = [
     kpi('Filtered Products', soldProductKeys.length, 'Sản phẩm có item sales trong date range'),
-    kpi('Paid Spend', cur(filteredSpend), 'FB + Google · spend map được sản phẩm theo bộ lọc', 'blue'),
-    kpi('Shopify Product Gross Sales', cur(filteredRevenue), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
-    kpi('SPF.ROAS', nf(filteredRoas, 2) + 'x', 'Shopify Product Gross Sales ÷ mapped paid spend'),
+    kpi('Paid Spend', cur(filteredSpend) + delta(filteredSpend, pp.spend), 'FB + Google · spend map được sản phẩm theo bộ lọc', 'blue'),
+    kpi('Shopify Product Gross Sales', cur(filteredRevenue) + delta(filteredRevenue, pp.rev, 'up'), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
+    kpi('SPF.ROAS', nf(filteredRoas, 2) + 'x' + delta(filteredRoas, pp.spend > 0 ? pp.rev / pp.spend : 0, 'up'), 'Shopify Product Gross Sales ÷ mapped paid spend'),
     best ? kpi('Highest ROAS: ' + best[0], nf(best[1].true_roas, 2) + 'x', 'Spend ' + cur(best[1].spend)) : '',
     worst && worst !== best ? kpi('Lowest ROAS: ' + worst[0], nf(worst[1].true_roas, 2) + 'x', 'Spend ' + cur(worst[1].spend)) : ''
   ].join('');
@@ -4916,7 +5210,7 @@ function renderPITable() {
     + '<td class="num">' + nf0(pt.items) + '</td><td class="num" style="color:#4ade80">' + cur(piRevenueTotal) + '</td><td class="num">' + pct(100) + '</td>'
     + '<td class="num">' + nf(piSpendTotal > 0 ? piRevenueTotal/piSpendTotal : 0, 2) + 'x</td>'
     + '<td class="num">' + cur(pt.attr) + '</td><td class="num">' + nf(piSpendTotal > 0 ? pt.attr/piSpendTotal : 0, 2) + 'x</td>'
-    + '<td style="font-size:10px"><span style="color:#60a5fa">' + cur(pt.fb) + '</span>/<span style="color:#4ade80">' + cur(pt.gg) + '</span></td>'
+    + '<td style="font-size:11px"><span style="color:#60a5fa">' + cur(pt.fb) + '</span>/<span style="color:#4ade80">' + cur(pt.gg) + '</span></td>'
     + '<td></td><td></td><td></td></tr>' : '';
   var bodyHtml = '<tbody>' + piTotalHtml + pageRows.map(function(p, i) {
     var mkts     = p.markets.map(function(m) {
@@ -4930,7 +5224,7 @@ function renderPITable() {
     var idCell = productUrl
       ? '<a class="product-id-link" href="' + escHtml(productUrl) + '" target="_blank" rel="noopener" title="Mở sản phẩm">'
           + escHtml(p.productId || '–') + '</a>'
-      : '<span style="font-size:10px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
+      : '<span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
     var previewCell = p.imageUrl
       ? '<button class="product-thumb-btn" onclick="openProductPreviewFromEl(this)" '
           + 'data-img="' + escHtml(p.imageUrl) + '" '
@@ -4947,7 +5241,7 @@ function renderPITable() {
       + '<td>' + previewCell + '</td>'
       + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml((p.title || p.productId || '').slice(0, 42)) + '</span>'
         + (p.designCode ? '<br><span class="design-code" title="Mã thiết kế (Vendor Shopify)">' + escHtml(p.designCode) + '</span>' : '') + '</td>'
-      + '<td><span style="font-size:10px;color:#a78bfa">' + escHtml(p.type) + '</span></td>'
+      + '<td><span style="font-size:11px;color:#a78bfa">' + escHtml(p.type) + '</span></td>'
       + '<td>' + mkts + '</td>'
       + '<td class="num">' + cur(p.spend) + '</td>'
       + '<td class="num">' + pct(piSpendTotal > 0 ? p.spend / piSpendTotal * 100 : 0) + '</td>'
@@ -4957,12 +5251,12 @@ function renderPITable() {
       + '<td class="num' + gapCls(pGap) + '" title="' + escHtml(pGap ? pGap.text : '') + '">' + nf(p.trueRoas, 2) + 'x' + roasAnomaly + '</td>'
       + '<td class="num" style="color:var(--tx2)">' + cur(p.attrRev) + '</td>'
       + '<td class="num' + gapCls(pGap) + '" style="color:var(--tx2)" title="' + escHtml(pGap ? pGap.text : '') + '">' + nf(p.attrRoas, 2) + 'x</td>'
-      + '<td style="font-size:10px"><span style="color:#60a5fa">' + cur(p.fbSpend) + '</span>'
+      + '<td style="font-size:11px"><span style="color:#60a5fa">' + cur(p.fbSpend) + '</span>'
         + '/<span style="color:#4ade80">' + cur(p.ggSpend) + '</span></td>'
       + '<td>' + (p.productId ? '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'facebook\')" data-product-id="' + escHtml(p.productId) + '">FB</button> '
         + '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'google\')" data-product-id="' + escHtml(p.productId) + '">GG</button>' : '–') + '</td>'
       + '<td>' + idCell + '</td>'
-      + '<td><span style="font-size:10px;color:var(--tx2)">' + escHtml(p.productCreatedAt || '–') + '</span></td>'
+      + '<td><span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productCreatedAt || '–') + '</span></td>'
       + '</tr>';
   }).join('') + '</tbody>';
 
@@ -5189,7 +5483,7 @@ function renderPITypesTable() {
     + '<td class="num">' + nf(tt.spend > 0 ? tt.rev/tt.spend : 0, 2) + 'x</td>'
     + '<td class="num">' + cur(tt.attr) + '</td><td class="num">' + nf(tt.spend > 0 ? tt.attr/tt.spend : 0, 2) + 'x</td>'
     + '<td class="num">' + nf0(tt.items) + '</td><td class="num">' + cur(tt.items > 0 ? tt.spend/tt.items : 0) + '</td>'
-    + '<td style="font-size:10px"><span style="color:#60a5fa">FB ' + cur(tt.fb) + '</span>/<span style="color:#4ade80">GG ' + cur(tt.gg) + '</span></td>'
+    + '<td style="font-size:11px"><span style="color:#60a5fa">FB ' + cur(tt.fb) + '</span>/<span style="color:#4ade80">GG ' + cur(tt.gg) + '</span></td>'
     + '</tr>' : '';
   var bodyHtml = '<tbody>' + totalHtml + sorted.map(function(item) {
     var type = item.key, m = item.m;
@@ -5198,7 +5492,7 @@ function renderPITypesTable() {
     var typeCell = isUnk
       ? '<strong style="color:var(--tx2)">' + type + '</strong>'
         + '<span class="unknown-badge">⚠️ Review</span>'
-        + '<div style="font-size:10px;color:#78350f;margin-top:2px">Ads chưa map được URL sản phẩm</div>'
+        + '<div style="font-size:11px;color:#78350f;margin-top:2px">Ads chưa map được URL sản phẩm</div>'
       : '<strong>' + type + '</strong>';
     return '<tr>'
       + '<td>' + typeCell + '</td>'
@@ -5213,7 +5507,7 @@ function renderPITypesTable() {
       + '<td class="num' + gapCls(tGap) + '" style="color:var(--tx2)" title="' + escHtml(tGap ? tGap.text : '') + '">' + nf(m.roas || 0,2) + 'x</td>'
       + '<td class="num">' + nf0(m.true_purchases) + '</td>'
       + '<td class="num">' + cur(m.true_cpa) + '</td>'
-      + '<td style="font-size:10px"><span style="color:#60a5fa">FB ' + cur(m.fb_spend||0) + '</span>'
+      + '<td style="font-size:11px"><span style="color:#60a5fa">FB ' + cur(m.fb_spend||0) + '</span>'
         + '/<span style="color:#4ade80">GG ' + cur(m.gg_spend||0) + '</span></td>'
       + '</tr>';
   }).join('') + '</tbody>';
@@ -5516,6 +5810,12 @@ try {
     });
   } });
 } catch (e) {}
+function setPony(on) { try { localStorage.setItem('amor_pony', on ? '1' : '0'); } catch (e) {} syncPony(); }
+function syncPony() {
+  var on = true; try { on = localStorage.getItem('amor_pony') !== '0'; } catch (e) {}
+  document.body.classList.toggle('no-pony', !on);
+  document.querySelectorAll('#tm-pony button').forEach(function(b) { b.classList.toggle('active', (b.dataset.pony === '1') === on); });
+}
 function setThemeFx(on) { THEME.fx = !!on; themeSave(); applyTheme(false); }
 
 function applyTheme(initial) {
@@ -5627,7 +5927,7 @@ document.getElementById('m-range').addEventListener('click', function(e) { e.sto
   title();
   document.querySelectorAll('.tab-btn').forEach(function(b) { b.addEventListener('click', function() { title(); if (mq.matches) { toggleNav(false); window.scrollTo(0, 0); } }); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleNav(false); });
-  // Bộ lọc thu gọn trên điện thoại
+  // Bộ lọc thu gọn, bấm nút để mở
   document.querySelectorAll('.tab-panel').forEach(function(p) {
     if (!p.querySelector('.pi-filter-stack, .metric-filter-bar, .creative-controls')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'm-filter-btn'; b.textContent = 'Bộ lọc';
@@ -5653,10 +5953,11 @@ document.getElementById('m-range').addEventListener('click', function(e) { e.sto
 // INIT
 // ═══════════════════════════════════════
 (function() {
-  themeLoad(); applyTheme(true);
+  themeLoad(); applyTheme(true); syncPony();
   var pm = document.getElementById('prev-mode'); if (pm) pm.value = PREV_MODE;
   syncMoreLabel();
-  var range = rangeFrom('ytd'); // mặc định: Năm nay
+  document.getElementById('wow-btn').classList.toggle('active', WOW_ON);
+  var range = rangeFrom('7'); // mặc định: 7 ngày đã qua
   document.getElementById('cf').value = range.from;
   document.getElementById('ct').value = range.to;
   loadAll(range.from, range.to);
