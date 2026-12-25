@@ -350,17 +350,15 @@ thead th.sortable:hover{color:var(--ac)}
   margin-left:4px;vertical-align:middle}
 /* ── ROAS ANOMALY FLAG ── */
 .roas-anomaly{font-size:9px;color:#f59e0b;margin-left:3px}
-.gap-risk,.gap-over,.gap-under{font-weight:700!important;border-radius:5px}
-span.gap-risk,span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
-.gap-risk{background:rgba(248,113,113,.18)!important;color:#f87171!important}
+.gap-over,.gap-under{font-weight:700!important;border-radius:5px}
+span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
 .gap-over{background:rgba(251,146,60,.17)!important;color:#fb923c!important}
 .gap-under{background:rgba(96,165,250,.16)!important;color:#60a5fa!important}
-:root[data-theme="light"] .gap-risk{color:#b91c1c!important}:root[data-theme="light"] .gap-over{color:#c2410c!important}:root[data-theme="light"] .gap-under{color:#1d4ed8!important}
+:root[data-theme="light"] .gap-over{color:#c2410c!important}:root[data-theme="light"] .gap-under{color:#1d4ed8!important}
 .rg{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:9px;font-size:9.5px;font-weight:700;white-space:nowrap;vertical-align:1px;cursor:help}
-.rg-risk{background:rgba(248,113,113,.16);color:#f87171;border:1px solid rgba(248,113,113,.45)}
 .rg-over{background:rgba(251,146,60,.14);color:#fb923c;border:1px solid rgba(251,146,60,.4)}
 .rg-under{background:rgba(96,165,250,.14);color:#60a5fa;border:1px solid rgba(96,165,250,.4)}
-:root[data-theme="light"] .rg-risk{color:#b91c1c}:root[data-theme="light"] .rg-over{color:#c2410c}:root[data-theme="light"] .rg-under{color:#1d4ed8}
+:root[data-theme="light"] .rg-over{color:#c2410c}:root[data-theme="light"] .rg-under{color:#1d4ed8}
 .roas-alert{border:1px solid var(--bd2);border-left:3px solid #fb923c;border-radius:10px;background:var(--surf2);padding:10px 14px;margin:0 0 14px;font-size:12px;color:var(--tx2)}
 .roas-alert.ok{border-left-color:#4ade80}
 .roas-alert .ra-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
@@ -1133,8 +1131,8 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div class="cbox"><div class="chart-container-lg"><canvas id="ch-pi-daily"></canvas></div></div>
     </div>
     <div class="section">
-      <div class="st">Product Types — Allocated Shopify ROAS vs BE ROAS (provisional)</div>
-      <div class="infobox">SPF.ROAS = Shopify order total_price được phân bổ cho item chính ÷ mapped FB/Google spend. Các item phụ kiện vẫn được giữ trong thống kê số lượng ở những phần khác. BE ROAS hiện là ngưỡng tạm thời; cấu hình <code>BE_ROAS</code> đang chờ cập nhật, nên chưa dùng để kết luận đạt/chưa đạt.</div>
+      <div class="st">Product Types — Allocated Shopify ROAS</div>
+      <div class="infobox">SPF.ROAS = Shopify order total_price được phân bổ cho item chính ÷ mapped FB/Google spend. Các item phụ kiện vẫn được giữ trong thống kê số lượng ở những phần khác.</div>
       <div id="pi-types-tbl" class="twrap tscroll"></div>
     </div>
     <div class="section">
@@ -1288,18 +1286,6 @@ function setCurrency(code) {
 var curEur = cur; // Shopify data đã convert EUR×1.1→USD trong sync script
 var pct    = function(v) { return nf(v, 1) + '%'; };
 
-function roasStyle(r, be) {
-  var b = be || 1.63;
-  if (r >= b * 1.15) return 'color:#4ade80;font-weight:700';
-  if (r >= b)        return 'color:#fbbf24;font-weight:700';
-  return 'color:#f87171;font-weight:700';
-}
-function roasCls(r, be) {
-  var b = be || 1.63;
-  if (r >= b * 1.15) return 'green';
-  if (r >= b)        return '';
-  return 'red';
-}
 function kpi(lbl, val, sub, cls, na) {
   return '<div class="kpi ' + (cls || '') + '">'
     + (na ? '<span class="na-badge">⚠️ N/A</span>' : '')
@@ -1337,11 +1323,10 @@ function productSpfMap(d) {
   var key = String(d._ccyRate || 1);
   if (d._spfMap && d._spfMap.key === key) return d._spfMap;
   var byId = {}, byCode = {}, codes = d.designCodes || {};
-  function get(map, k) { return map[k] || (map[k] = { spend: 0, attr: 0, spf: 0, be: 0 }); }
+  function get(map, k) { return map[k] || (map[k] = { spend: 0, attr: 0, spf: 0 }); }
   (d.adsRows || []).forEach(function(r) {
     if ((r.source !== 'FB' && r.source !== 'GG') || !r.productId) return;
     var p = get(byId, r.productId); p.spend += Number(r.spend) || 0; p.attr += Number(r.revenue) || 0;
-    if (r.beRoas) p.be = Number(r.beRoas);
   });
   (d.shopifyRows || []).forEach(function(r) {
     if (!r.productId || isServiceType(r.type) || !byId[r.productId]) return;
@@ -1350,7 +1335,7 @@ function productSpfMap(d) {
   Object.keys(byId).forEach(function(id) {
     var p = byId[id]; p.spfRoas = p.spend > 0 ? p.spf / p.spend : 0; p.attrRoas = p.spend > 0 ? p.attr / p.spend : 0;
     String(codes[id] || '').split(/,\s*/).forEach(function(c) {
-      if (!c) return; var g = get(byCode, c); g.spend += p.spend; g.attr += p.attr; g.spf += p.spf; g.be = g.be || p.be;
+      if (!c) return; var g = get(byCode, c); g.spend += p.spend; g.attr += p.attr; g.spf += p.spf;
     });
   });
   Object.keys(byCode).forEach(function(c) { var g = byCode[c]; g.spfRoas = g.spend > 0 ? g.spf / g.spend : 0; g.attrRoas = g.spend > 0 ? g.attr / g.spend : 0; });
@@ -1359,18 +1344,16 @@ function productSpfMap(d) {
   return d._spfMap;
 }
 // Trả về { cls, short, text } khi lệch đáng kể; null khi không lệch hoặc spend quá nhỏ để kết luận.
-function roasGap(attr, spf, be, spend, minSpend) {
-  attr = Number(attr) || 0; spf = Number(spf) || 0; be = Number(be) || 0;
+function roasGap(attr, spf, spend, minSpend) {
+  attr = Number(attr) || 0; spf = Number(spf) || 0;
   if ((Number(spend) || 0) < (minSpend != null ? minSpend : ROAS_GAP_MIN_SPEND * ccyRate())) return null;
   if (attr <= 0 && spf <= 0) return null;
   var diff = spf > 0 ? (attr / spf - 1) * 100 : 999;
-  var tail = 'Attr.ROAS ' + nf(attr, 2) + 'x · SPF.ROAS ' + nf(spf, 2) + 'x' + (be ? ' · BE ' + nf(be, 2) + 'x' : '');
-  if (be && attr >= be && spf < be)
-    return { cls: 'risk', rank: 0, diff: diff, short: 'SPF < BE', text: 'Rủi ro lỗ: Attr.ROAS đạt BE nhưng doanh thu Shopify thật của sản phẩm dưới BE. Không nên tăng budget chỉ dựa trên Attr.ROAS. ' + tail };
+  var tail = 'Attr.ROAS ' + nf(attr, 2) + 'x · SPF.ROAS ' + nf(spf, 2) + 'x';
   if (attr >= spf * ROAS_GAP_OVER)
-    return { cls: 'over', rank: 1, diff: diff, short: spf > 0 ? 'Attr +' + nf(diff, 0) + '%' : 'SPF = 0', text: 'Attr.ROAS cao hơn SPF.ROAS: khách có thể mua sản phẩm khác, hoặc nền tảng tính cả lượt xem. Kiểm tra lại trước khi scale. ' + tail };
+    return { cls: 'over', rank: 0, diff: diff, short: spf > 0 ? 'Attr +' + nf(diff, 0) + '%' : 'SPF = 0', text: 'Attr.ROAS cao hơn SPF.ROAS: khách có thể mua sản phẩm khác, hoặc nền tảng tính cả lượt xem. Kiểm tra lại trước khi scale. ' + tail };
   if (attr <= spf * ROAS_GAP_UNDER)
-    return { cls: 'under', rank: 2, diff: diff, short: 'Attr ' + nf(diff, 0) + '%', text: 'Attr.ROAS thấp hơn SPF.ROAS: sản phẩm bán tốt hơn nền tảng báo (khách mua muộn, organic, Google). Đừng tắt sớm chỉ vì Attr.ROAS. ' + tail };
+    return { cls: 'under', rank: 1, diff: diff, short: 'Attr ' + nf(diff, 0) + '%', text: 'Attr.ROAS thấp hơn SPF.ROAS: sản phẩm bán tốt hơn nền tảng báo (khách mua muộn, organic, Google). Đừng tắt sớm chỉ vì Attr.ROAS. ' + tail };
   return null;
 }
 // Class tô màu cho cả ô Attr.ROAS và ô SPF.ROAS khi lệch.
@@ -1378,15 +1361,15 @@ function gapCls(g) { return g ? ' gap-' + g.cls : ''; }
 function roasGapBadge(g) {
   return g ? '<span class="rg rg-' + g.cls + '" title="' + escHtml(g.text) + '">' + escHtml(g.short) + '</span>' : '';
 }
-// Khung cảnh báo đầu tab. items: [{ name, sub, spend, attr, spf, be, gap }]
+// Khung cảnh báo đầu tab. items: [{ name, sub, spend, attr, spf, gap }]
 function renderRoasAlert(hostId, items, scopeText) {
   var host = document.getElementById(hostId);
   if (!host) return;
   var flagged = items.filter(function(x) { return x.gap; }).sort(function(a, b) { return a.gap.rank - b.gap.rank || b.spend - a.spend; });
-  var cnt = { risk: 0, over: 0, under: 0 }, spendAt = { risk: 0, over: 0, under: 0 };
+  var cnt = { over: 0, under: 0 }, spendAt = { over: 0, under: 0 };
   flagged.forEach(function(x) { cnt[x.gap.cls]++; spendAt[x.gap.cls] += x.spend; });
   var note = '<div class="ra-note">So ' + escHtml(scopeText) + ' với <b>SPF.ROAS</b> = doanh thu Shopify thật của sản phẩm ÷ toàn bộ spend FB + Google của sản phẩm. '
-    + 'Tô màu khi lệch ≥30% và spend từ ' + cur(ROAS_GAP_MIN_SPEND * ccyRate()) + '. Đỏ: Attr đạt BE nhưng SPF dưới BE · Cam: Attr cao hơn SPF · Xanh: Attr thấp hơn SPF.</div>';
+    + 'Tô màu khi lệch ≥30% và spend từ ' + cur(ROAS_GAP_MIN_SPEND * ccyRate()) + '. Cam: Attr cao hơn SPF · Xanh: Attr thấp hơn SPF.</div>';
   if (!flagged.length) {
     host.innerHTML = '<div class="roas-alert ok"><div class="ra-head"><strong>✓ Attr.ROAS và SPF.ROAS không lệch lớn</strong></div></div>';
     return;
@@ -1401,7 +1384,7 @@ function renderRoasAlert(hostId, items, scopeText) {
   if (!top.length) top = flagged.slice(0, 4);
   var rest = flagged.filter(function(x) { return top.indexOf(x) < 0; }).slice(0, 40);
   host.innerHTML = '<div class="roas-alert"><div class="ra-head"><strong>⚠ Cảnh báo ROAS · Attr vs SPF</strong>'
-    + chip('risk', 'rủi ro lỗ') + chip('over', 'Attr cao hơn SPF') + chip('under', 'Attr thấp hơn SPF') + '</div>'
+    + chip('over', 'Attr cao hơn SPF') + chip('under', 'Attr thấp hơn SPF') + '</div>'
     + '<details><summary>Xem danh sách (' + nf0(flagged.length) + ')</summary>' + note
     + '<div class="ra-list">' + top.concat(rest).map(line).join('') + '</div></details></div>';
 }
@@ -1562,10 +1545,10 @@ function phoneColumnRoles(labels) {
   if (title < 0) title = img === 0 ? 1 : 0;
   roles[title] = 'm-title';
   var keys = 0;
-  [/^((Paid|Google|FB|GG) )?(Spend|Cost)/i, /(Revenue|Sales|Attr\.Rev)(?!.*%)/i, /ROAS/i, /^(Orders|Items|Attr\.Ord|Đơn|Items Sold|Units)/i, /^(Mkt|Market)$/i, /^(Status|Nhóm|vs BE)/i, /^(CPA|Attr\.CPA|AOV)/i, /^(Type|Tín hiệu)$/i].forEach(function(re) {
+  [/^((Paid|Google|FB|GG) )?(Spend|Cost)/i, /(Revenue|Sales|Attr\.Rev)(?!.*%)/i, /ROAS/i, /^(Orders|Items|Attr\.Ord|Đơn|Items Sold|Units)/i, /^(Mkt|Market)$/i, /^(Status|Nhóm)/i, /^(CPA|Attr\.CPA|AOV)/i, /^(Type|Tín hiệu)$/i].forEach(function(re) {
     if (keys >= 6) return;
     var i = -1;
-    for (var c = 0; c < clean.length; c++) if (!roles[c] && re.test(clean[c]) && !/^%|BE\*?$/.test(clean[c].replace(/^vs BE.*/, 'vs'))) { i = c; break; }
+    for (var c = 0; c < clean.length; c++) if (!roles[c] && re.test(clean[c]) && !/^%/.test(clean[c])) { i = c; break; }
     if (i > -1) { roles[i] = 'm-key'; keys++; }
   });
   clean.forEach(function(l, i) { if (!roles[i]) roles[i] = keys < 3 ? 'm-key' : 'm-x'; });
@@ -1875,7 +1858,7 @@ var PI_COLS = [
 ];
 var PI_SORT = { col: 8, dir: -1 };
 var PI_TYPES_DATA = [];
-var PI_TYPES_SORT = { col: 2, dir: -1 };
+var PI_TYPES_SORT = { col: 1, dir: -1 };
 var GG_PRODUCT_ROWS = [];
 var AD_PRODUCT_FOCUS = '';
 var CREATIVE_ROWS = [];
@@ -2554,7 +2537,7 @@ function renderOverviewSpendSplit(d) {
       '<span class="num">' + cur(a.IT) + '</span>',
       '<span class="num">' + cur(a['Khác']) + '</span>',
       '<span class="num">' + cur(a.revenue) + '</span>',
-      '<span class="num" style="' + roasStyle(roas, 1.65) + '">' + nf(roas, 2) + 'x</span>',
+      '<span class="num">' + nf(roas, 2) + 'x</span>',
       '<span class="num">' + nf0(a.purchases) + '</span>'
     ];
   });
@@ -2693,7 +2676,7 @@ function renderOverview(d) {
   document.getElementById('ov-kpis').innerHTML = noDataBanner + [
     kpi('Shopify Revenue', cur(overviewRevenue) + wowDelta(overviewRevenue,'revenue'), 'Tổng tiền khách trả (gồm ship, tip; đã trừ giảm giá)', 'hero green'),
     kpi('Ads Spend', cur(overviewAdsSpend) + wowDelta(overviewAdsSpend,'spend'), 'Facebook + Google · ' + pct(overviewSpendPct) + ' Shopify Revenue', 'hero'),
-    kpi('ROAS', nf(overviewRoas, 2) + 'x' + wowDelta(overviewRoas,'roas'), 'Shopify Revenue ÷ Ads Spend', 'hero ' + roasCls(overviewRoas, 1.65)),
+    kpi('ROAS', nf(overviewRoas, 2) + 'x' + wowDelta(overviewRoas,'roas'), 'Shopify Revenue ÷ Ads Spend', 'hero'),
     kpi('Profit', cur(overviewProfit) + wowDelta(overviewProfit,'profit'), 'Fulfillment ' + cur(fulfillmentCost) + ' · Fixed ' + cur(fixedCost) + ' · AI ' + cur(aiSpend), 'hero ' + (overviewProfit >= 0 ? 'green' : 'red')),
     kpi('Shopify Orders', nf(overviewOrders) + wowDelta(overviewOrders,'orders'), 'Đơn hàng thực tế', 'blue'),
     kpi('AOV', cur(overviewAov), 'Revenue ÷ Orders', 'blue'),
@@ -2734,7 +2717,7 @@ function renderOverview(d) {
       '<span class="num">' + pct(marketSpendTotal > 0 ? spendM / marketSpendTotal * 100 : 0) + '</span>',
       '<span class="num">' + cur(revM)    + '</span>',
       '<span class="num">' + pct(marketRevenueTotal > 0 ? revM / marketRevenueTotal * 100 : 0) + '</span>',
-      spendM > 0 ? '<span class="num" style="' + roasStyle(trueR, 1.65) + '">' + nf(trueR, 2) + 'x</span>' : '<span class="num" title="Không có spend">–</span>',
+      spendM > 0 ? '<span class="num">' + nf(trueR, 2) + 'x</span>' : '<span class="num" title="Không có spend">–</span>',
       '<span class="num" style="color:var(--tx4)">' + cur(adsRevM) + '</span>',
       '<span class="num" style="color:var(--tx4)">' + (spendM > 0 ? nf(attrRoasM, 2) + 'x' : '–') + '</span>',
       '<span class="num" style="color:var(--tx4)">' + nf0(purch) + '</span>'
@@ -3707,7 +3690,7 @@ function renderFacebookAds(d) {
     kpi('Facebook Spend', cur(totals.spend), 'All active accounts'),
     kpi('Attr.Revenue', cur(totals.revenue), 'Meta-reported purchase value', 'blue'),
     kpi('Attr.Order', nf0(totals.purchases), 'Meta-reported purchases', 'blue'),
-    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x', 'Attr.Revenue ÷ Facebook Spend', roasCls(totals.roas, 1.65)),
+    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x', 'Attr.Revenue ÷ Facebook Spend'),
     kpi('Attr.CPA', cur(totals.cpa), 'Spend ÷ Attr.Order'),
     kpi('Impressions', nf(totals.impressions, 0), 'CTR ' + pct(ctr)),
     kpi('Clicks', nf(totals.clicks, 0), 'CPC ' + cur(cpc)),
@@ -3774,7 +3757,7 @@ function renderGoogleAds(d) {
     kpi('Google Spend', cur(totals.spend), 'Shopping / PMax rows in selected period'),
     kpi('Attr.Revenue', cur(totals.revenue), 'Google conversion value', 'blue'),
     kpi('Attr.Order', nf0(totals.purchases), 'Google conversions', 'blue'),
-    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x', 'Attr.Revenue ÷ Google Spend', roasCls(totals.roas, 1.65)),
+    kpi('Attr.ROAS', nf(totals.roas, 2) + 'x', 'Attr.Revenue ÷ Google Spend'),
     kpi('Attr.CPA', cur(totals.cpa), 'Spend ÷ Attr.Order'),
     kpi('Impressions', nf(totals.impressions, 0), 'CTR ' + pct(ctr)),
     kpi('Clicks', nf(totals.clicks, 0), 'CPC ' + cur(cpc))
@@ -3824,7 +3807,7 @@ function renderAdsRoasAlert(hostId, rows, scopeText) {
   renderRoasAlert(hostId, Object.keys(byP).map(function(id) {
     var p = byP[id], s = spfById[id] || {}, attr = p.spend > 0 ? p.rev / p.spend : 0;
     return { name: p.title, sub: [p.mkt, codes[id]].filter(Boolean).join(' · '), spend: p.spend, attr: attr,
-      spf: s.spfRoas || 0, be: s.be || 0, gap: roasGap(attr, s.spfRoas || 0, s.be || 0, p.spend) };
+      spf: s.spfRoas || 0, gap: roasGap(attr, s.spfRoas || 0, p.spend) };
   }), scopeText);
 }
 
@@ -3838,7 +3821,7 @@ function renderGoogleProductTable() {
   var shown = rows.slice(0, 100).map(function(p) {
     var productUrl = p.fullUrl || (p.productId ? productUrlFromFullUrl('', p.productId) : '');
     var thumb = p.imageUrl ? '<img src="' + escHtml(p.imageUrl) + '" alt="" loading="lazy" style="width:42px;height:42px;object-fit:cover;border-radius:5px">' : '–';
-    var sp = p.productId ? productSpfMap(DATA).byId[p.productId] : null, gGap = sp ? roasGap(p.roas, sp.spfRoas, sp.be, p.spend) : null;
+    var sp = p.productId ? productSpfMap(DATA).byId[p.productId] : null, gGap = sp ? roasGap(p.roas, sp.spfRoas, p.spend) : null;
     var product = p.title ? escHtml(p.title) : '<span style="color:#fbbf24">Chưa map sản phẩm Shopify</span>';
     if (productUrl && p.title) product = '<a href="' + escHtml(productUrl) + '" target="_blank" rel="noopener">' + product + '</a>';
     return [thumb, product + '<br><span style="font-size:10px;color:var(--tx3)">' + escHtml(p.sku || p.productId || 'Unmapped') + '</span>',
@@ -3945,7 +3928,7 @@ function buildFacebookCreativeRows(d) {
     var c = grouped[key];
     c.roas = c.spend > 0 ? c.revenue / c.spend : 0;
     var sp = c.productId ? spfById[c.productId] : null;
-    c.spfRoas = sp ? sp.spfRoas : null; c.spfBe = sp ? sp.be : 0;
+    c.spfRoas = sp ? sp.spfRoas : null;
     c.ctr = c.impressions > 0 ? c.outboundClicks / c.impressions * 100 : 0;
     c.cpc = c.outboundClicks > 0 ? c.spend / c.outboundClicks : 0;
     c.lpvRate = c.outboundClicks > 0 ? c.landingPageViews / c.outboundClicks * 100 : 0;
@@ -4087,7 +4070,7 @@ function creativeTableMarkup(rows, scope) {
 }
 
 function creativeGap(c) {
-  return c.spfRoas != null ? roasGap(c.roas, c.spfRoas, c.spfBe, c.spend) : null;
+  return c.spfRoas != null ? roasGap(c.roas, c.spfRoas, c.spend) : null;
 }
 
 function renderTopCreatives(d, filteredFbRows) {
@@ -4150,7 +4133,7 @@ function renderCreativePerformance(d) {
   renderRoasAlert('creative-roas-alert', base.map(function(c) {
     var p = c.productId ? spfById[c.productId] : null;
     return { name: c.ad || c.adId, sub: [c.market, c.designCode || c.productTitle].filter(Boolean).join(' · '), spend: c.spend,
-      attr: c.roas, spf: p ? p.spfRoas : 0, be: p ? p.be : 0, gap: creativeGap(c) };
+      attr: c.roas, spf: p ? p.spfRoas : 0, gap: creativeGap(c) };
   }), 'Attr.ROAS của từng creative (Facebook báo)');
   var groups = [{ key: 'all', label: 'Tất cả', hint: 'Toàn bộ creative theo bộ lọc' }].concat(CREATIVE_GROUPS);
   document.getElementById('creative-groups').innerHTML = groups.map(function(g) {
@@ -4186,10 +4169,10 @@ function renderCreativeSearchSummary(query, rows, rawQuery) {
   var roas = t.spend > 0 ? t.revenue / t.spend : 0;
   var codeList = Object.keys(codes).sort();
   // SPF.ROAS của các sản phẩm khớp: doanh thu Shopify ÷ toàn bộ spend FB + Google của các sản phẩm đó.
-  var spfById = productSpfMap(DATA).byId, ps = { spend: 0, spf: 0, be: 0 };
-  Object.keys(prods).forEach(function(id) { var p = spfById[id]; if (p) { ps.spend += p.spend; ps.spf += p.spf; ps.be = ps.be || p.be; } });
+  var spfById = productSpfMap(DATA).byId, ps = { spend: 0, spf: 0 };
+  Object.keys(prods).forEach(function(id) { var p = spfById[id]; if (p) { ps.spend += p.spend; ps.spf += p.spf; } });
   var spfRoas = ps.spend > 0 ? ps.spf / ps.spend : 0;
-  var sumGap = roasGap(roas, spfRoas, ps.be, t.spend);
+  var sumGap = roasGap(roas, spfRoas, t.spend);
   var mktText = Object.keys(mkts).sort().map(function(m) { return m + ' ' + mkts[m]; }).join(' · ');
   box.style.display = '';
   box.innerHTML = rows.length
@@ -4764,7 +4747,7 @@ function renderProducts(d) {
   function typeMetrics(type) {
     type = type || 'Unknown';
     if (!byType[type]) byType[type] = { spend: 0, revenue: 0, purchases: 0, fb_spend: 0, gg_spend: 0,
-      true_revenue: 0, true_purchases: 0, beRoas: 1.63 };
+      true_revenue: 0, true_purchases: 0 };
     return byType[type];
   }
   shopRows.forEach(function(r) {
@@ -4782,16 +4765,14 @@ function renderProducts(d) {
   mappedAdRows.forEach(function(r) {
     var key = r.productId || r.title;
     if (key) {
-      if (!adByProduct[key]) adByProduct[key] = { spend: 0, revenue: 0, purchases: 0, fb_spend: 0, gg_spend: 0, beRoas: r.beRoas || 1.63 };
+      if (!adByProduct[key]) adByProduct[key] = { spend: 0, revenue: 0, purchases: 0, fb_spend: 0, gg_spend: 0 };
       var ap = adByProduct[key]; ap.spend += Number(r.spend || 0); ap.revenue += Number(r.revenue || 0); ap.purchases += Number(r.purchases || 0);
       if (r.source === 'FB') ap.fb_spend += Number(r.spend || 0);
       if (r.source === 'GG') ap.gg_spend += Number(r.spend || 0);
-      if (r.beRoas) ap.beRoas = r.beRoas;
     }
     var tm = typeMetrics(r.type); tm.spend += Number(r.spend || 0); tm.revenue += Number(r.revenue || 0); tm.purchases += Number(r.purchases || 0);
     if (r.source === 'FB') tm.fb_spend += Number(r.spend || 0);
     if (r.source === 'GG') tm.gg_spend += Number(r.spend || 0);
-    if (r.beRoas) tm.beRoas = r.beRoas;
   });
   Object.keys(byType).forEach(function(type) {
     var m = byType[type]; m.true_revenue = r2(m.true_revenue); m.true_purchases = r2(m.true_purchases);
@@ -4873,7 +4854,7 @@ function renderProducts(d) {
       interests: p.interests, recipients: p.recipients, spend: spend, trueRev: trueRev,
       trueRoas: spend > 0 ? r2(trueRev / spend) : 0, attrRev: r2(ad.revenue || 0),
       attrRoas: ad.spend > 0 ? r2(ad.revenue / ad.spend) : 0, truePurch: r2(p.mainUnits || 0),
-      fbSpend: r2(ad.fb_spend || 0), ggSpend: r2(ad.gg_spend || 0), beRoas: ad.beRoas || 1.63,
+      fbSpend: r2(ad.fb_spend || 0), ggSpend: r2(ad.gg_spend || 0),
       designCode: (d.designCodes || {})[p.productId] || '' };
   });
   renderPITable();
@@ -4900,7 +4881,7 @@ function renderPITable() {
 
   renderRoasAlert('pi-roas-alert', filtered.map(function(p) {
     return { name: p.title || p.productId, sub: [(p.markets || []).join('/'), p.designCode].filter(Boolean).join(' · '),
-      spend: p.spend, attr: p.attrRoas, spf: p.trueRoas, be: p.beRoas, gap: roasGap(p.attrRoas, p.trueRoas, p.beRoas, p.spend) };
+      spend: p.spend, attr: p.attrRoas, spf: p.trueRoas, gap: roasGap(p.attrRoas, p.trueRoas, p.spend) };
   }), 'Attr.ROAS (FB + Google báo) của từng sản phẩm');
   var countEl = document.getElementById('pi-count');
   var totalPages = Math.max(1, Math.ceil(filtered.length / PI_PAGE_SIZE));
@@ -4938,11 +4919,10 @@ function renderPITable() {
     + '<td style="font-size:10px"><span style="color:#60a5fa">' + cur(pt.fb) + '</span>/<span style="color:#4ade80">' + cur(pt.gg) + '</span></td>'
     + '<td></td><td></td><td></td></tr>' : '';
   var bodyHtml = '<tbody>' + piTotalHtml + pageRows.map(function(p, i) {
-    var be       = p.beRoas;
     var mkts     = p.markets.map(function(m) {
       return '<span class="badge b-' + escHtml(m).toLowerCase() + '">' + escHtml(m) + '</span>';
     }).join(' ') || '–';
-    var pGap = roasGap(p.attrRoas, p.trueRoas, p.beRoas, p.spend);
+    var pGap = roasGap(p.attrRoas, p.trueRoas, p.spend);
     var roasAnomaly = p.trueRoas > 10 && p.spend < 50
       ? '<span class="roas-anomaly" title="ROAS cao bất thường — spend thấp, cần verify">⚠️</span>'
       : '';
@@ -5178,23 +5158,20 @@ function renderPITypesTable() {
     var col = PI_TYPES_SORT.col, dir = PI_TYPES_SORT.dir;
     var av, bv;
     if (col === 0) { av = a.key; bv = b.key; return dir * av.localeCompare(bv); }
-    if (col === 1) { av = a.m.beRoas||1.63; bv = b.m.beRoas||1.63; }
-    if (col === 2 || col === 3) { av = a.m.spend||0; bv = b.m.spend||0; }
-    if (col === 4 || col === 5) { av = a.m.true_revenue||0; bv = b.m.true_revenue||0; }
-    if (col === 6) { av = a.m.true_roas||0; bv = b.m.true_roas||0; }
-    if (col === 7) { av = a.m.revenue||0; bv = b.m.revenue||0; }
-    if (col === 8) { av = a.m.roas||0; bv = b.m.roas||0; }
-    if (col === 9) { av = a.m.spend>0?(a.m.true_roas-(a.m.beRoas||1.63))/(a.m.beRoas||1.63)*100:0;
-                     bv = b.m.spend>0?(b.m.true_roas-(b.m.beRoas||1.63))/(b.m.beRoas||1.63)*100:0; }
-    if (col === 10) { av = a.m.true_purchases||0; bv = b.m.true_purchases||0; }
-    if (col === 11) { av = a.m.true_cpa||0; bv = b.m.true_cpa||0; }
+    if (col === 1 || col === 2) { av = a.m.spend||0; bv = b.m.spend||0; }
+    if (col === 3 || col === 4) { av = a.m.true_revenue||0; bv = b.m.true_revenue||0; }
+    if (col === 5) { av = a.m.true_roas||0; bv = b.m.true_roas||0; }
+    if (col === 6) { av = a.m.revenue||0; bv = b.m.revenue||0; }
+    if (col === 7) { av = a.m.roas||0; bv = b.m.roas||0; }
+    if (col === 8) { av = a.m.true_purchases||0; bv = b.m.true_purchases||0; }
+    if (col === 9) { av = a.m.true_cpa||0; bv = b.m.true_cpa||0; }
     return dir * ((av||0) - (bv||0));
   });
 
   var typeSpendTotal = sorted.reduce(function(s,x) { return s+(Number(x.m.spend)||0); },0);
   var typeSalesTotal = sorted.reduce(function(s,x) { return s+(Number(x.m.true_revenue)||0); },0);
-  var heads = ['Type','BE*','Spend','% Spend','Revenue ($)','% Sales','SPF.ROAS','Attr.Rev ($)','Attr.ROAS','vs BE*','Items','Spend/Item','FB / GG'];
-  var sortableCols = [2,4,6,7,8,9,10,11];
+  var heads = ['Type','Spend','% Spend','Revenue ($)','% Sales','SPF.ROAS','Attr.Rev ($)','Attr.ROAS','Items','Spend/Item','FB / GG'];
+  var sortableCols = [1,3,5,6,7,8,9];
   var headerHtml = '<thead><tr>' + heads.map(function(h, i) {
     if (sortableCols.indexOf(i) === -1) return '<th>' + h + '</th>';
     var ind = PI_TYPES_SORT.col === i ? (PI_TYPES_SORT.dir === 1 ? ' ▲' : ' ▼') : '';
@@ -5206,19 +5183,18 @@ function renderPITypesTable() {
   sorted.forEach(function(x) { var m = x.m; tt.spend += m.spend||0; tt.rev += m.true_revenue||0; tt.attr += m.revenue||0;
     tt.items += m.true_purchases||0; tt.fb += m.fb_spend||0; tt.gg += m.gg_spend||0; });
   var totalHtml = sorted.length ? '<tr class="tr-total">'
-    + '<td>' + totalLabel('Tổng', nf0(sorted.length) + ' type') + '</td><td></td>'
+    + '<td>' + totalLabel('Tổng', nf0(sorted.length) + ' type') + '</td>'
     + '<td class="num">' + cur(tt.spend) + '</td><td class="num">' + pct(100) + '</td>'
     + '<td class="num" style="color:#4ade80">' + cur(tt.rev) + '</td><td class="num">' + pct(100) + '</td>'
     + '<td class="num">' + nf(tt.spend > 0 ? tt.rev/tt.spend : 0, 2) + 'x</td>'
     + '<td class="num">' + cur(tt.attr) + '</td><td class="num">' + nf(tt.spend > 0 ? tt.attr/tt.spend : 0, 2) + 'x</td>'
-    + '<td class="num">–</td><td class="num">' + nf0(tt.items) + '</td><td class="num">' + cur(tt.items > 0 ? tt.spend/tt.items : 0) + '</td>'
+    + '<td class="num">' + nf0(tt.items) + '</td><td class="num">' + cur(tt.items > 0 ? tt.spend/tt.items : 0) + '</td>'
     + '<td style="font-size:10px"><span style="color:#60a5fa">FB ' + cur(tt.fb) + '</span>/<span style="color:#4ade80">GG ' + cur(tt.gg) + '</span></td>'
     + '</tr>' : '';
   var bodyHtml = '<tbody>' + totalHtml + sorted.map(function(item) {
-    var type = item.key, m = item.m, be = m.beRoas || 1.63;
-    var gap  = m.spend > 0 ? (m.true_roas - be) / be * 100 : 0;
+    var type = item.key, m = item.m;
     var isUnk = type === 'Unknown';
-    var tGap = isUnk ? null : roasGap(m.roas, m.true_roas, be, m.spend);
+    var tGap = isUnk ? null : roasGap(m.roas, m.true_roas, m.spend);
     var typeCell = isUnk
       ? '<strong style="color:var(--tx2)">' + type + '</strong>'
         + '<span class="unknown-badge">⚠️ Review</span>'
@@ -5226,7 +5202,6 @@ function renderPITypesTable() {
       : '<strong>' + type + '</strong>';
     return '<tr>'
       + '<td>' + typeCell + '</td>'
-      + '<td><span style="font-size:10px;color:var(--tx4)">BE ' + nf(be,2) + 'x</span></td>'
       + '<td class="num">' + cur(m.spend) + '</td>'
       + '<td class="num">' + pct(typeSpendTotal>0?m.spend/typeSpendTotal*100:0) + '</td>'
       + '<td class="num" style="color:#4ade80">' + cur(m.true_revenue) + '</td>'
@@ -5236,8 +5211,6 @@ function renderPITypesTable() {
         + '</td>'
       + '<td class="num" style="color:var(--tx2)">' + cur(m.revenue || 0) + '</td>'
       + '<td class="num' + gapCls(tGap) + '" style="color:var(--tx2)" title="' + escHtml(tGap ? tGap.text : '') + '">' + nf(m.roas || 0,2) + 'x</td>'
-      + '<td class="num">'
-        + (gap>=0?'+':'') + nf(gap,1) + '%</td>'
       + '<td class="num">' + nf0(m.true_purchases) + '</td>'
       + '<td class="num">' + cur(m.true_cpa) + '</td>'
       + '<td style="font-size:10px"><span style="color:#60a5fa">FB ' + cur(m.fb_spend||0) + '</span>'
