@@ -350,6 +350,29 @@ thead th.sortable:hover{color:var(--ac)}
   margin-left:4px;vertical-align:middle}
 /* ── ROAS ANOMALY FLAG ── */
 .roas-anomaly{font-size:9px;color:#f59e0b;margin-left:3px}
+.gap-risk,.gap-over,.gap-under{font-weight:700!important;border-radius:5px}
+span.gap-risk,span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
+.gap-risk{background:rgba(248,113,113,.18)!important;color:#f87171!important}
+.gap-over{background:rgba(251,146,60,.17)!important;color:#fb923c!important}
+.gap-under{background:rgba(96,165,250,.16)!important;color:#60a5fa!important}
+:root[data-theme="light"] .gap-risk{color:#b91c1c!important}:root[data-theme="light"] .gap-over{color:#c2410c!important}:root[data-theme="light"] .gap-under{color:#1d4ed8!important}
+.rg{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:9px;font-size:9.5px;font-weight:700;white-space:nowrap;vertical-align:1px;cursor:help}
+.rg-risk{background:rgba(248,113,113,.16);color:#f87171;border:1px solid rgba(248,113,113,.45)}
+.rg-over{background:rgba(251,146,60,.14);color:#fb923c;border:1px solid rgba(251,146,60,.4)}
+.rg-under{background:rgba(96,165,250,.14);color:#60a5fa;border:1px solid rgba(96,165,250,.4)}
+:root[data-theme="light"] .rg-risk{color:#b91c1c}:root[data-theme="light"] .rg-over{color:#c2410c}:root[data-theme="light"] .rg-under{color:#1d4ed8}
+.roas-alert{border:1px solid var(--bd2);border-left:3px solid #fb923c;border-radius:10px;background:var(--surf2);padding:10px 14px;margin:0 0 14px;font-size:12px;color:var(--tx2)}
+.roas-alert.ok{border-left-color:#4ade80}
+.roas-alert .ra-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.roas-alert .ra-head>strong{color:var(--tx);font-size:12.5px}
+.roas-alert .ra-note{font-size:10.5px;color:var(--tx3);margin-top:4px;line-height:1.45}
+.roas-alert .ra-list{margin:8px 0 0;display:grid;gap:4px}
+.roas-alert .ra-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:baseline;padding:4px 0;border-top:1px dashed var(--bd)}
+.roas-alert .ra-item .ra-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+.roas-alert .ra-item .ra-name small{color:var(--tx3);font-size:10px}
+.roas-alert .ra-item .ra-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.roas-alert details summary{cursor:pointer;margin-top:6px;font-size:11px;color:var(--ac)}
+@media (max-width:760px){.roas-alert .ra-item{grid-template-columns:1fr auto}.roas-alert .ra-item .ra-spend{display:none}}
 /* ── AI CHAT ── */
 
 /* ── THEME TOKENS (dark = giao diện gốc) ── */
@@ -1036,6 +1059,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       </div>
     </div>
     <div id="fb-kpis" class="kpi-grid"></div>
+    <div id="fb-roas-alert"></div>
     <div id="metric-filter-facebook" class="metric-filter-bar" data-metric-filter="facebook"></div>
     <div class="g2">
       <div><div class="st">Attr.Revenue và Spend theo ngày</div><div class="cbox"><div class="chart-container"><canvas id="ch-fb-daily"></canvas></div></div></div>
@@ -1067,6 +1091,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       </div>
       <div id="metric-filter-creative" class="metric-filter-bar" data-metric-filter="creative"></div>
       <div id="creative-search-summary" class="search-summary" style="display:none"></div>
+      <div id="creative-roas-alert"></div>
       <div id="creative-groups" class="creative-group-grid"></div>
       <div id="creative-filter-note" class="infobox" style="display:none"></div>
       <div id="creative-count" style="color:var(--tx2);font-size:11px;margin-bottom:8px"></div>
@@ -1080,6 +1105,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <div class="disclaimer"><div class="di">ⓘ</div><p><strong>Google Ads · Conversion attribution</strong> “Attr.*” là conversions và conversion value Google ghi nhận. Các chỉ số trong tab này chỉ phản ánh attribution của Google.</p></div>
     <div id="gg-focus" class="infobox" style="display:none"></div>
     <div id="gg-kpis" class="kpi-grid"></div>
+    <div id="gg-roas-alert"></div>
     <div id="metric-filter-google" class="metric-filter-bar" data-metric-filter="google"></div>
     <div class="section"><div class="st">Google Ads theo ngày</div><div class="cbox"><div class="chart-container"><canvas id="ch-gg-daily"></canvas></div></div></div>
     <div class="section"><div class="st">Hiệu quả theo Campaign</div><div id="gg-campaigns-tbl" class="twrap"></div></div>
@@ -1102,13 +1128,13 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <div id="metric-filter-products" class="metric-filter-bar" data-metric-filter="products"></div>
     <div id="pi-kpis" class="kpi-grid"></div>
     <div class="section">
-      <div class="st">Shopify Product Gross Sales · Paid Spend · Product Gross ROAS theo ngày</div>
-      <div class="infobox">Product Revenue được phân bổ từ Shopify <code>total_price</code>: tổng tiền đơn chia đều cho số lượng item chính trong đơn (đơn giá item quy đổi trên $10 USD). Item phụ kiện không nhận revenue phân bổ. Paid Spend = chi tiêu FB + Google đã map sản phẩm; Product Gross ROAS = Product Revenue phân bổ ÷ paid spend.</div>
+      <div class="st">Shopify Product Gross Sales · Paid Spend · SPF.ROAS theo ngày</div>
+      <div class="infobox">Product Revenue được phân bổ từ Shopify <code>total_price</code>: tổng tiền đơn chia đều cho số lượng item chính trong đơn (đơn giá item quy đổi trên $10 USD). Item phụ kiện không nhận revenue phân bổ. Paid Spend = chi tiêu FB + Google đã map sản phẩm; SPF.ROAS = Product Revenue phân bổ ÷ paid spend.</div>
       <div class="cbox"><div class="chart-container-lg"><canvas id="ch-pi-daily"></canvas></div></div>
     </div>
     <div class="section">
       <div class="st">Product Types — Allocated Shopify ROAS vs BE ROAS (provisional)</div>
-      <div class="infobox">Product Gross ROAS = Shopify order total_price được phân bổ cho item chính ÷ mapped FB/Google spend. Các item phụ kiện vẫn được giữ trong thống kê số lượng ở những phần khác. BE ROAS hiện là ngưỡng tạm thời; cấu hình <code>BE_ROAS</code> đang chờ cập nhật, nên chưa dùng để kết luận đạt/chưa đạt.</div>
+      <div class="infobox">SPF.ROAS = Shopify order total_price được phân bổ cho item chính ÷ mapped FB/Google spend. Các item phụ kiện vẫn được giữ trong thống kê số lượng ở những phần khác. BE ROAS hiện là ngưỡng tạm thời; cấu hình <code>BE_ROAS</code> đang chờ cập nhật, nên chưa dùng để kết luận đạt/chưa đạt.</div>
       <div id="pi-types-tbl" class="twrap tscroll"></div>
     </div>
     <div class="section">
@@ -1123,10 +1149,11 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
         <button class="filter-btn" onclick="clearProductCreatedFilter()">Tất cả ngày tạo</button>
         <span style="font-size:11px;color:var(--tx4);margin-left:4px" id="pi-count"></span>
       </div>
+      <div id="pi-roas-alert"></div>
       <div id="pi-top-tbl" class="twrap"></div>
       <div id="pi-pager" class="filter-bar" style="justify-content:flex-end;margin-top:-6px"></div>
     </div>
-    <div class="section"><div class="st">Spend trỏ tới Shopify collection — chưa phân bổ vào Product Type hoặc sản phẩm</div><div class="infobox">Sheet <code>SPF_COLLECTIONS</code> hiện chỉ có thông tin collection (tên, handle, URL, sort order, ngày xuất bản), không có danh sách sản phẩm thuộc từng collection. Vì vậy dashboard giữ khoản spend này riêng, không gán ước lượng vào Product Type/sản phẩm và không đưa vào Product Gross ROAS.</div><div id="pi-collection-spend" class="twrap tscroll"></div></div>
+    <div class="section"><div class="st">Spend trỏ tới Shopify collection — chưa phân bổ vào Product Type hoặc sản phẩm</div><div class="infobox">Sheet <code>SPF_COLLECTIONS</code> hiện chỉ có thông tin collection (tên, handle, URL, sort order, ngày xuất bản), không có danh sách sản phẩm thuộc từng collection. Vì vậy dashboard giữ khoản spend này riêng, không gán ước lượng vào Product Type/sản phẩm và không đưa vào SPF.ROAS.</div><div id="pi-collection-spend" class="twrap tscroll"></div></div>
     <div class="section"><div class="st">Shopify sales chưa có spend map theo sản phẩm</div><div class="infobox">Đây là doanh thu sản phẩm chính không tìm thấy FB/Google spend được ghép trực tiếp với sản phẩm trong khoảng ngày đã chọn; có thể là đơn organic hoặc quảng cáo chưa map. Revenue được chia từ Shopify <code>total_price</code> theo số lượng item chính trong đơn. Spend trỏ tới URL collection được theo dõi riêng ở trên, không chia cho sản phẩm.</div><div id="pi-unmatched" class="twrap"></div></div>
   </div>
 
@@ -1253,6 +1280,7 @@ function setCurrency(code) {
     });
   });
   syncCcyUi();
+  CREATIVE_ROWS = []; // bảng creative được dựng sẵn theo tiền cũ → dựng lại
   if (DATA) renderAll();
   var ft = document.querySelector('.tab-btn.active');
   if (ft && ft.dataset.tab === 'forecast') renderXmasForecast(XMAS_DATA);
@@ -1280,7 +1308,7 @@ function kpi(lbl, val, sub, cls, na) {
     + (sub ? '<div class="sub">' + sub + '</div>' : '')
     + '</div>';
 }
-var HEAD_SHORT = {'Ad / Creative ID':'Ad','Market':'Mkt','Product Type':'Type','Attr.Revenue':'Attr.Rev','Purchase':'Orders','Outbound CTR':'Out.CTR','LPV / click':'LPV/Clk','Outbound CPC':'Out.CPC','Nhóm hiệu quả':'Nhóm','ATC / LPV':'ATC/LPV','Impressions':'Impr.','Creative Assets':'Assets','Ad Status':'Status','Attr.Order':'Attr.Ord','Attr.CPA':'Attr.CPA','Paid Spend':'Spend','% All Paid Spend':'% Spend','Ad-day rows':'Ad-days','Campaigns':'Camp.','Collection URL':'Collection'};
+var HEAD_SHORT = {'SPF.ROAS (sản phẩm)':'SPF.ROAS','Attr.Orders (Facebook báo)':'Attr.Orders','Ad / Creative ID':'Ad','Market':'Mkt','Product Type':'Type','Attr.Revenue':'Attr.Rev','Purchase':'Orders','Outbound CTR':'Out.CTR','LPV / click':'LPV/Clk','Outbound CPC':'Out.CPC','Nhóm hiệu quả':'Nhóm','ATC / LPV':'ATC/LPV','Impressions':'Impr.','Creative Assets':'Assets','Ad Status':'Status','Attr.Order':'Attr.Ord','Attr.CPA':'Attr.CPA','Paid Spend':'Spend','% All Paid Spend':'% Spend','Ad-day rows':'Ad-days','Campaigns':'Camp.','Collection URL':'Collection'};
 function shortHead(h) { var k = HEAD_SHORT[h]; return k ? '<span title="' + String(h).replace(/"/g,'&quot;') + '">' + k + '</span>' : h; }
 function mkTable(heads, rows, extraCls) {
   return '<table class="' + (extraCls || '') + '">'
@@ -1300,11 +1328,89 @@ function totalLabel(text, sub) {
   return '<strong>' + text + '</strong>' + (sub ? '<br><span class="tot-sub">' + sub + '</span>' : '');
 }
 
+// ── So sánh Attr.ROAS (nền tảng báo) với SPF.ROAS (doanh thu Shopify thật của sản phẩm) ──
+// SPF.ROAS của 1 sản phẩm = doanh thu Shopify phân bổ cho sản phẩm ÷ toàn bộ spend FB + Google map vào sản phẩm,
+// trong khoảng ngày đang xem. Không đo được khách click ad A rồi mua B, nên chỉ dùng làm cảnh báo.
+var ROAS_GAP_OVER = 1.3, ROAS_GAP_UNDER = 0.7, ROAS_GAP_MIN_SPEND = 100; // spend dưới $100 không tô màu
+function productSpfMap(d) {
+  d = d || DATA || {};
+  var key = String(d._ccyRate || 1);
+  if (d._spfMap && d._spfMap.key === key) return d._spfMap;
+  var byId = {}, byCode = {}, codes = d.designCodes || {};
+  function get(map, k) { return map[k] || (map[k] = { spend: 0, attr: 0, spf: 0, be: 0 }); }
+  (d.adsRows || []).forEach(function(r) {
+    if ((r.source !== 'FB' && r.source !== 'GG') || !r.productId) return;
+    var p = get(byId, r.productId); p.spend += Number(r.spend) || 0; p.attr += Number(r.revenue) || 0;
+    if (r.beRoas) p.be = Number(r.beRoas);
+  });
+  (d.shopifyRows || []).forEach(function(r) {
+    if (!r.productId || isServiceType(r.type) || !byId[r.productId]) return;
+    byId[r.productId].spf += Number(r.revenue) || 0;
+  });
+  Object.keys(byId).forEach(function(id) {
+    var p = byId[id]; p.spfRoas = p.spend > 0 ? p.spf / p.spend : 0; p.attrRoas = p.spend > 0 ? p.attr / p.spend : 0;
+    String(codes[id] || '').split(/,\s*/).forEach(function(c) {
+      if (!c) return; var g = get(byCode, c); g.spend += p.spend; g.attr += p.attr; g.spf += p.spf; g.be = g.be || p.be;
+    });
+  });
+  Object.keys(byCode).forEach(function(c) { var g = byCode[c]; g.spfRoas = g.spend > 0 ? g.spf / g.spend : 0; g.attrRoas = g.spend > 0 ? g.attr / g.spend : 0; });
+  d._spfMap = { key: key, byId: byId, byCode: byCode };
+  try { Object.defineProperty(d, '_spfMap', { enumerable: false, writable: true, value: d._spfMap }); } catch (e) {}
+  return d._spfMap;
+}
+// Trả về { cls, short, text } khi lệch đáng kể; null khi không lệch hoặc spend quá nhỏ để kết luận.
+function roasGap(attr, spf, be, spend, minSpend) {
+  attr = Number(attr) || 0; spf = Number(spf) || 0; be = Number(be) || 0;
+  if ((Number(spend) || 0) < (minSpend != null ? minSpend : ROAS_GAP_MIN_SPEND * ccyRate())) return null;
+  if (attr <= 0 && spf <= 0) return null;
+  var diff = spf > 0 ? (attr / spf - 1) * 100 : 999;
+  var tail = 'Attr.ROAS ' + nf(attr, 2) + 'x · SPF.ROAS ' + nf(spf, 2) + 'x' + (be ? ' · BE ' + nf(be, 2) + 'x' : '');
+  if (be && attr >= be && spf < be)
+    return { cls: 'risk', rank: 0, diff: diff, short: 'SPF < BE', text: 'Rủi ro lỗ: Attr.ROAS đạt BE nhưng doanh thu Shopify thật của sản phẩm dưới BE. Không nên tăng budget chỉ dựa trên Attr.ROAS. ' + tail };
+  if (attr >= spf * ROAS_GAP_OVER)
+    return { cls: 'over', rank: 1, diff: diff, short: spf > 0 ? 'Attr +' + nf(diff, 0) + '%' : 'SPF = 0', text: 'Attr.ROAS cao hơn SPF.ROAS: khách có thể mua sản phẩm khác, hoặc nền tảng tính cả lượt xem. Kiểm tra lại trước khi scale. ' + tail };
+  if (attr <= spf * ROAS_GAP_UNDER)
+    return { cls: 'under', rank: 2, diff: diff, short: 'Attr ' + nf(diff, 0) + '%', text: 'Attr.ROAS thấp hơn SPF.ROAS: sản phẩm bán tốt hơn nền tảng báo (khách mua muộn, organic, Google). Đừng tắt sớm chỉ vì Attr.ROAS. ' + tail };
+  return null;
+}
+// Class tô màu cho cả ô Attr.ROAS và ô SPF.ROAS khi lệch.
+function gapCls(g) { return g ? ' gap-' + g.cls : ''; }
+function roasGapBadge(g) {
+  return g ? '<span class="rg rg-' + g.cls + '" title="' + escHtml(g.text) + '">' + escHtml(g.short) + '</span>' : '';
+}
+// Khung cảnh báo đầu tab. items: [{ name, sub, spend, attr, spf, be, gap }]
+function renderRoasAlert(hostId, items, scopeText) {
+  var host = document.getElementById(hostId);
+  if (!host) return;
+  var flagged = items.filter(function(x) { return x.gap; }).sort(function(a, b) { return a.gap.rank - b.gap.rank || b.spend - a.spend; });
+  var cnt = { risk: 0, over: 0, under: 0 }, spendAt = { risk: 0, over: 0, under: 0 };
+  flagged.forEach(function(x) { cnt[x.gap.cls]++; spendAt[x.gap.cls] += x.spend; });
+  var note = '<div class="ra-note">So ' + escHtml(scopeText) + ' với <b>SPF.ROAS</b> = doanh thu Shopify thật của sản phẩm ÷ toàn bộ spend FB + Google của sản phẩm. '
+    + 'Tô màu khi lệch ≥30% và spend từ ' + cur(ROAS_GAP_MIN_SPEND * ccyRate()) + '. Đỏ: Attr đạt BE nhưng SPF dưới BE · Cam: Attr cao hơn SPF · Xanh: Attr thấp hơn SPF.</div>';
+  if (!flagged.length) {
+    host.innerHTML = '<div class="roas-alert ok"><div class="ra-head"><strong>✓ Attr.ROAS và SPF.ROAS không lệch lớn</strong></div></div>';
+    return;
+  }
+  function chip(k, label) { return cnt[k] ? '<span class="rg rg-' + k + '" style="cursor:default">' + nf0(cnt[k]) + ' ' + label + ' · ' + cur(spendAt[k]) + '</span>' : ''; }
+  function line(x) {
+    return '<div class="ra-item"><span class="ra-name" title="' + escHtml(x.name) + '">' + escHtml(x.name) + (x.sub ? ' <small>' + escHtml(x.sub) + '</small>' : '') + '</span>'
+      + '<span class="ra-num ra-spend">' + cur(x.spend) + '</span>'
+      + '<span class="ra-num">Attr ' + nf(x.attr, 2) + 'x → SPF ' + nf(x.spf, 2) + 'x' + roasGapBadge(x.gap) + '</span></div>';
+  }
+  var top = flagged.filter(function(x) { return x.gap.cls !== 'under'; }).slice(0, 6);
+  if (!top.length) top = flagged.slice(0, 4);
+  var rest = flagged.filter(function(x) { return top.indexOf(x) < 0; }).slice(0, 40);
+  host.innerHTML = '<div class="roas-alert"><div class="ra-head"><strong>⚠ Cảnh báo ROAS · Attr vs SPF</strong>'
+    + chip('risk', 'rủi ro lỗ') + chip('over', 'Attr cao hơn SPF') + chip('under', 'Attr thấp hơn SPF') + '</div>'
+    + '<details><summary>Xem danh sách (' + nf0(flagged.length) + ')</summary>' + note
+    + '<div class="ra-list">' + top.concat(rest).map(line).join('') + '</div></details></div>';
+}
+
 // Numeric table filters are scoped to the active tab. Shopify-only Store data
 // uses revenue and orders/items; ad tabs use spend and the ROAS shown in each table.
 var METRIC_FILTER_CONFIG = {
-  store: { fields: [['spend','Spend từ ($)'],['roas','Product Gross ROAS từ (x)']], note: 'Lọc sản phẩm theo Shopify Product Gross Sales ÷ FB + Google spend đã map.' },
-  products: { fields: [['spend','Spend từ ($)'],['roas','ROAS từ (x)']], note: 'Lọc theo Product Gross ROAS trên sản phẩm đã match spend.' },
+  store: { fields: [['spend','Spend từ ($)'],['roas','SPF.ROAS từ (x)']], note: 'Lọc sản phẩm theo Shopify Product Gross Sales ÷ FB + Google spend đã map.' },
+  products: { fields: [['spend','Spend từ ($)'],['roas','SPF.ROAS từ (x)']], note: 'Lọc theo SPF.ROAS trên sản phẩm đã match spend.' },
   facebook: { fields: [['spend','Spend từ ($)'],['roas','Attr.ROAS từ (x)']], note: 'Lọc theo spend và Attr.ROAS của sản phẩm/ad trong khoảng ngày.' },
   google: { fields: [['spend','Spend từ ($)'],['roas','Attr.ROAS từ (x)']], note: 'Lọc theo spend và Attr.ROAS của sản phẩm/campaign trong khoảng ngày.' },
   creative: { fields: [['spend','Spend từ ($)'],['roas','Attr.ROAS từ (x)']], note: 'Lọc theo spend và Attr.ROAS của creative trong khoảng ngày.' }
@@ -1759,7 +1865,7 @@ var PI_COLS = [
   ['Items', 'Shopify Main Items Sold (số item chính bán ra)', 'truePurch'],
   ['Revenue', 'Allocated Shopify Revenue ($) — doanh thu đơn phân bổ cho item chính', 'trueRev'],
   ['%Sales', '% trên tổng doanh thu phân bổ', ''],
-  ['G.ROAS', 'Product Gross ROAS = Allocated Revenue ÷ Paid Spend', 'trueRoas'],
+  ['SPF.ROAS', 'SPF.ROAS = doanh thu Shopify phân bổ cho sản phẩm ÷ Paid Spend (FB + Google) map vào sản phẩm', 'trueRoas'],
   ['Attr.Rev', 'Attr.Revenue ($) — doanh thu nền tảng ghi nhận', 'attrRev'],
   ['Attr.ROAS', 'Attr.ROAS — nền tảng ghi nhận', 'attrRoas'],
   ['FB/GG', 'Spend Facebook / Google', 'fbSpend'],
@@ -3438,7 +3544,7 @@ function renderStoreFromRows(d) {
       + '</tr>';
   }).join('') + '</tbody>';
   document.getElementById('st-products').innerHTML =
-    '<table><thead><tr><th>#</th><th>ID</th><th>Preview</th><th>Product Created At</th><th>Product</th><th>Type</th><th>Market</th><th>True Orders</th><th>Allocated Shopify Revenue ($)</th><th>% Sales</th><th>Paid Spend ($)</th><th>% Spend</th><th>Product Gross ROAS</th></tr></thead>' + bodyHtml + '</table>';
+    '<table><thead><tr><th>#</th><th>ID</th><th>Preview</th><th>Product Created At</th><th>Product</th><th>Type</th><th>Market</th><th>True Orders</th><th>Allocated Shopify Revenue ($)</th><th>% Sales</th><th>Paid Spend ($)</th><th>% Spend</th><th>SPF.ROAS</th></tr></thead>' + bodyHtml + '</table>';
 }
 
 function sortStProd(colIdx) {
@@ -3596,6 +3702,7 @@ function renderFacebookAds(d) {
   var cpm = totals.impressions > 0 ? totals.spend / totals.impressions * 1000 : 0;
   var cpc = totals.clicks > 0 ? totals.spend / totals.clicks : 0;
 
+  renderAdsRoasAlert('fb-roas-alert', rows, 'Attr.ROAS Facebook theo sản phẩm');
   document.getElementById('fb-kpis').innerHTML = rows.length ? [
     kpi('Facebook Spend', cur(totals.spend), 'All active accounts'),
     kpi('Attr.Revenue', cur(totals.revenue), 'Meta-reported purchase value', 'blue'),
@@ -3701,8 +3808,24 @@ function renderGoogleAds(d) {
     ['Campaign / Account', 'Spend ($)', '% Spend', 'Attr.Revenue ($)', '% Revenue', 'Attr.Order', 'Attr.ROAS', 'Attr.CPA', 'Impressions', 'Clicks', 'CTR'], campaignRows
   );
 
+  renderAdsRoasAlert('gg-roas-alert', rows, 'Attr.ROAS Google theo sản phẩm');
   GG_PRODUCT_ROWS = Object.values(products).sort(function(a, b) { return b.spend - a.spend; });
   renderGoogleProductTable();
+}
+
+// Gom dòng ads theo sản phẩm, so Attr.ROAS của nền tảng với SPF.ROAS của sản phẩm.
+function renderAdsRoasAlert(hostId, rows, scopeText) {
+  var byP = {}, spfById = productSpfMap(DATA).byId, codes = (DATA && DATA.designCodes) || {};
+  rows.forEach(function(r) {
+    if (!r.productId) return;
+    var p = byP[r.productId] || (byP[r.productId] = { id: r.productId, title: r.title || r.productId, mkt: (r.markets || []).join('/'), spend: 0, rev: 0 });
+    p.spend += Number(r.spend) || 0; p.rev += Number(r.revenue) || 0;
+  });
+  renderRoasAlert(hostId, Object.keys(byP).map(function(id) {
+    var p = byP[id], s = spfById[id] || {}, attr = p.spend > 0 ? p.rev / p.spend : 0;
+    return { name: p.title, sub: [p.mkt, codes[id]].filter(Boolean).join(' · '), spend: p.spend, attr: attr,
+      spf: s.spfRoas || 0, be: s.be || 0, gap: roasGap(attr, s.spfRoas || 0, s.be || 0, p.spend) };
+  }), scopeText);
 }
 
 function renderGoogleProductTable() {
@@ -3715,14 +3838,17 @@ function renderGoogleProductTable() {
   var shown = rows.slice(0, 100).map(function(p) {
     var productUrl = p.fullUrl || (p.productId ? productUrlFromFullUrl('', p.productId) : '');
     var thumb = p.imageUrl ? '<img src="' + escHtml(p.imageUrl) + '" alt="" loading="lazy" style="width:42px;height:42px;object-fit:cover;border-radius:5px">' : '–';
+    var sp = p.productId ? productSpfMap(DATA).byId[p.productId] : null, gGap = sp ? roasGap(p.roas, sp.spfRoas, sp.be, p.spend) : null;
     var product = p.title ? escHtml(p.title) : '<span style="color:#fbbf24">Chưa map sản phẩm Shopify</span>';
     if (productUrl && p.title) product = '<a href="' + escHtml(productUrl) + '" target="_blank" rel="noopener">' + product + '</a>';
     return [thumb, product + '<br><span style="font-size:10px;color:var(--tx3)">' + escHtml(p.sku || p.productId || 'Unmapped') + '</span>',
       '<span class="num">' + cur(p.spend) + '</span>', '<span class="num">' + pct(googleProductSpend>0?p.spend/googleProductSpend*100:0) + '</span>', '<span class="num">' + cur(p.revenue) + '</span>', '<span class="num">' + pct(googleProductRevenue>0?p.revenue/googleProductRevenue*100:0) + '</span>',
-      '<span class="num">' + nf0(p.purchases) + '</span>', '<span class="num">' + nf(p.roas, 2) + 'x</span>'];
+      '<span class="num">' + nf0(p.purchases) + '</span>',
+      '<span class="num' + gapCls(gGap) + '" title="' + escHtml(gGap ? gGap.text : '') + '">' + nf(p.roas, 2) + 'x</span>',
+      '<span class="num' + gapCls(gGap) + '" title="' + escHtml(gGap ? gGap.text : '') + '">' + (sp ? nf(sp.spfRoas, 2) + 'x' : '–') + '</span>'];
   });
   document.getElementById('gg-products-tbl').innerHTML = mkTable(
-    ['Preview', 'Product / SKU', 'Google Spend', '% Spend', 'Attr.Revenue', '% Revenue', 'Attr.Order', 'Attr.ROAS'], shown
+    ['Preview', 'Product / SKU', 'Google Spend', '% Spend', 'Attr.Revenue', '% Revenue', 'Attr.Order', 'Attr.ROAS', 'SPF.ROAS (sản phẩm)'], shown
   );
   var count = document.getElementById('gg-product-count');
   if (count) count.textContent = rows.length + ' products' + (rows.length > 100 ? ' · showing top 100 by spend' : '');
@@ -3806,6 +3932,7 @@ function buildFacebookCreativeRows(d) {
       c.statusUpdatedAt = r.statusUpdatedAt;
     }
   });
+  var spfById = productSpfMap(d).byId;
   var benchmarks = {};
   Object.keys(grouped).forEach(function(key) {
     var c = grouped[key];
@@ -3817,6 +3944,8 @@ function buildFacebookCreativeRows(d) {
   return Object.keys(grouped).map(function(key) {
     var c = grouped[key];
     c.roas = c.spend > 0 ? c.revenue / c.spend : 0;
+    var sp = c.productId ? spfById[c.productId] : null;
+    c.spfRoas = sp ? sp.spfRoas : null; c.spfBe = sp ? sp.be : 0;
     c.ctr = c.impressions > 0 ? c.outboundClicks / c.impressions * 100 : 0;
     c.cpc = c.outboundClicks > 0 ? c.spend / c.outboundClicks : 0;
     c.lpvRate = c.outboundClicks > 0 ? c.landingPageViews / c.outboundClicks * 100 : 0;
@@ -3899,7 +4028,8 @@ function creativeTableMarkup(rows, scope) {
     'Preview', creativeSortHeader(scope, 'Ad / Creative ID', 'ad'),
     creativeSortHeader(scope, 'Market', 'market'), creativeSortHeader(scope, 'Product Type', 'prodType'),
     creativeSortHeader(scope, 'Spend', 'spend'), '% Spend', creativeSortHeader(scope, 'Attr.Revenue', 'revenue'), '% Revenue',
-    creativeSortHeader(scope, 'Attr.ROAS', 'roas'), creativeSortHeader(scope, 'Purchase', 'purchases')
+    creativeSortHeader(scope, 'Attr.ROAS', 'roas'), creativeSortHeader(scope, 'SPF.ROAS (sản phẩm)', 'spfRoas'),
+    creativeSortHeader(scope, 'Attr.Orders (Facebook báo)', 'purchases')
   ];
   if (scope === 'facebook') heads.push(creativeSortHeader(scope, 'CPC vs TB', 'cpcBenchmark'));
   heads.push(creativeSortHeader(scope, 'Nhóm hiệu quả', 'group'), 'Link');
@@ -3918,6 +4048,7 @@ function creativeTableMarkup(rows, scope) {
       ? '<img src="' + escHtml(thumbUrl) + '" data-fallback="' + escHtml(thumbFallback) + '" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=&quot;&quot;}else{this.style.display=&quot;none&quot;}" alt="" loading="lazy" style="width:52px;height:40px;object-fit:cover;border-radius:4px">'
       : '–';
     if (openUrl && thumbUrl) preview = '<a href="' + escHtml(openUrl) + '" target="_blank" rel="noopener">' + preview + '</a>';
+    var cGap = creativeGap(c);
     var adName = escHtml(c.ad || c.adId || 'Creative');
     if (openUrl) adName = '<a href="' + escHtml(openUrl) + '" target="_blank" rel="noopener">' + adName + '</a>';
     var title = '<strong>' + adName + '</strong><br><span style="font-size:10px;color:var(--tx3)">Ad ' + escHtml(c.adId || '–')
@@ -3929,7 +4060,9 @@ function creativeTableMarkup(rows, scope) {
       '<span class="badge b-' + c.market.toLowerCase() + '">' + escHtml(c.market) + '</span>',
       '<span style="color:#a78bfa">' + escHtml(c.prodType || 'Unknown') + '</span>',
       '<span class="num">' + cur(c.spend) + '</span>', '<span class="num">' + pct(spendTotal>0?c.spend/spendTotal*100:0) + '</span>', '<span class="num">' + cur(c.revenue) + '</span>', '<span class="num">' + pct(revenueTotal>0?c.revenue/revenueTotal*100:0) + '</span>',
-      '<span class="num">' + nf(c.roas, 2) + 'x</span>', '<span class="num">' + nf0(c.purchases) + '</span>'
+      '<span class="num' + gapCls(cGap) + '" title="' + escHtml(cGap ? cGap.text : 'Attr.ROAS Facebook báo cho ad này') + '">' + nf(c.roas, 2) + 'x</span>',
+      '<span class="num' + gapCls(cGap) + '" title="' + escHtml(cGap ? cGap.text : 'SPF.ROAS = doanh thu Shopify của sản phẩm ÷ toàn bộ spend FB + Google của sản phẩm') + '">' + (c.spfRoas != null ? nf(c.spfRoas, 2) + 'x' : '–') + '</span>',
+      '<span class="num">' + nf0(c.purchases) + '</span>'
     ];
     if (scope === 'facebook') out.push('<span class="num" title="CPC trung bình account + market" style="' + (c.cpcHigh ? 'color:#f87171;font-weight:700' : '') + '">' + (c.cpcValid ? cur(c.cpcBenchmark) + (c.cpcHigh ? ' ↑' : ' ✓') : 'Chưa có click') + '</span>');
     out.push(status,
@@ -3951,6 +4084,10 @@ function creativeTableMarkup(rows, scope) {
     return out;
   });
   return body.length ? mkTable(heads, body) : '<div class="placeholder">Không có creative theo bộ lọc và khoảng ngày đã chọn.</div>';
+}
+
+function creativeGap(c) {
+  return c.spfRoas != null ? roasGap(c.roas, c.spfRoas, c.spfBe, c.spend) : null;
 }
 
 function renderTopCreatives(d, filteredFbRows) {
@@ -4009,6 +4146,12 @@ function renderCreativePerformance(d) {
       && metricRangePass('creative', { spend: c.spend, roas: c.roas });
   });
   renderCreativeSearchSummary(query, base, (document.getElementById('creative-search').value || '').trim());
+  var spfById = productSpfMap(d).byId;
+  renderRoasAlert('creative-roas-alert', base.map(function(c) {
+    var p = c.productId ? spfById[c.productId] : null;
+    return { name: c.ad || c.adId, sub: [c.market, c.designCode || c.productTitle].filter(Boolean).join(' · '), spend: c.spend,
+      attr: c.roas, spf: p ? p.spfRoas : 0, be: p ? p.be : 0, gap: creativeGap(c) };
+  }), 'Attr.ROAS của từng creative (Facebook báo)');
   var groups = [{ key: 'all', label: 'Tất cả', hint: 'Toàn bộ creative theo bộ lọc' }].concat(CREATIVE_GROUPS);
   document.getElementById('creative-groups').innerHTML = groups.map(function(g) {
     var subset = g.key === 'all' ? base : base.filter(function(c) { return c.group === g.key; });
@@ -4042,6 +4185,11 @@ function renderCreativeSearchSummary(query, rows, rawQuery) {
   });
   var roas = t.spend > 0 ? t.revenue / t.spend : 0;
   var codeList = Object.keys(codes).sort();
+  // SPF.ROAS của các sản phẩm khớp: doanh thu Shopify ÷ toàn bộ spend FB + Google của các sản phẩm đó.
+  var spfById = productSpfMap(DATA).byId, ps = { spend: 0, spf: 0, be: 0 };
+  Object.keys(prods).forEach(function(id) { var p = spfById[id]; if (p) { ps.spend += p.spend; ps.spf += p.spf; ps.be = ps.be || p.be; } });
+  var spfRoas = ps.spend > 0 ? ps.spf / ps.spend : 0;
+  var sumGap = roasGap(roas, spfRoas, ps.be, t.spend);
   var mktText = Object.keys(mkts).sort().map(function(m) { return m + ' ' + mkts[m]; }).join(' · ');
   box.style.display = '';
   box.innerHTML = rows.length
@@ -4050,8 +4198,9 @@ function renderCreativeSearchSummary(query, rows, rawQuery) {
       + '<span><strong>' + nf0(Object.keys(prods).length) + '</strong> sản phẩm</span>'
       + '<span>Spend <strong>' + cur(t.spend) + '</strong></span>'
       + '<span>Attr.Rev <strong>' + cur(t.revenue) + '</strong></span>'
-      + '<span>Attr.ROAS <strong>' + nf(roas, 2) + 'x</strong></span>'
-      + '<span>Purchases <strong>' + nf0(t.purchases) + '</strong></span>'
+      + '<span>Attr.ROAS <strong class="' + gapCls(sumGap) + '" title="' + escHtml(sumGap ? sumGap.text : '') + '">' + nf(roas, 2) + 'x</strong></span>'
+      + (ps.spend > 0 ? '<span title="Doanh thu Shopify của ' + nf0(Object.keys(prods).length) + ' sản phẩm ÷ toàn bộ spend FB + Google của chúng (' + cur(ps.spend) + ')">SPF.ROAS sản phẩm <strong class="' + gapCls(sumGap) + '">' + nf(spfRoas, 2) + 'x</strong></span>' : '')
+      + '<span title="Số purchase Facebook Pixel ghi nhận, không phải đơn Shopify">Attr.Orders <strong>' + nf0(t.purchases) + '</strong></span>'
       + (mktText ? '<span>' + escHtml(mktText) + '</span>' : '')
       + (codeList.length ? '<span class="ss-codes">Mã thiết kế khớp: ' + escHtml(codeList.slice(0, 12).join(', ')) + (codeList.length > 12 ? ' … (+' + (codeList.length - 12) + ')' : '') + '</span>' : '')
     : '<span>Không có creative nào khớp "' + escHtml(rawQuery || query) + '" trong khoảng ngày và bộ lọc hiện tại. Ad trỏ về collection hoặc thiếu URL không gắn được mã thiết kế.</span>';
@@ -4067,7 +4216,7 @@ function exportCreativePerformanceCsv() {
   var headers = [
     'Date range from', 'Date range to', 'Account', 'Campaign', 'Campaign ID', 'Ad set', 'Market',
     'Ad ID', 'Ad name', 'Creative ID', 'Product ID', 'Design code', 'Product type', 'Ad status', 'Effective status',
-    'Status last updated', 'Performance group', 'Spend', 'Attr. revenue', 'Attr. ROAS', 'Purchases',
+    'Status last updated', 'Performance group', 'Spend', 'Attr. revenue', 'Attr. ROAS', 'SPF ROAS (product)', 'Attr. orders (Facebook)',
     'Add to cart', 'Impressions', 'Outbound clicks', 'Outbound CTR (%)', 'Outbound CPC',
     'Account + market CPC benchmark', 'Landing page URL', 'Preview URL', 'Thumbnail URL', 'Ads Manager URL'
   ];
@@ -4078,7 +4227,7 @@ function exportCreativePerformanceCsv() {
     return [from, to, c.account || c.accountId, c.campaign, c.campaignId, c.adset, c.market,
       c.adId, c.ad, c.creativeId, c.productId, c.designCode || '', c.prodType,
       c.statusGroup === 'active' ? 'Active' : c.statusGroup === 'inactive' ? 'Inactive' : 'Unknown',
-      c.effectiveStatus, c.statusUpdatedAt, c.group, c.spend, c.revenue, c.roas,
+      c.effectiveStatus, c.statusUpdatedAt, c.group, c.spend, c.revenue, c.roas, c.spfRoas != null ? c.spfRoas : '',
       c.purchases, c.atc, c.impressions, c.outboundClicks, c.ctr, c.cpc, c.cpcBenchmark,
       c.landingUrl, c.previewUrl, c.thumbnailUrl, managerUrl];
   });
@@ -4241,8 +4390,8 @@ function fbHierMetrics(m, full) {
   function it(l, v) { return '<span class="hi"><i>' + l + '</i> ' + v + '</span>'; }
   return '<span class="hm">' + it('Spend', cur(m.spend) + ' (' + pct(FB_HIER.spend > 0 ? m.spend / FB_HIER.spend * 100 : 0) + ')')
     + it('Attr.Rev', cur(m.revenue) + ' (' + pct(FB_HIER.revenue > 0 ? m.revenue / FB_HIER.revenue * 100 : 0) + ')')
-    + it('Attr.ROAS', nf(m.roas, 2) + 'x') + it('Orders', nf0(m.purchases))
-    + (full ? it('CPA', cur(m.cpa)) + it('CTR', pct(m.ctr)) : '') + '</span>';
+    + it('Attr.ROAS', nf(m.roas, 2) + 'x') + it('Attr.Orders', nf0(m.purchases))
+    + (full ? it('Attr.CPA', cur(m.cpa)) + it('CTR', pct(m.ctr)) : '') + '</span>';
 }
 function fbHierOpen(el, ci, si) {
   var box = el.querySelector('.hb');
@@ -4567,7 +4716,7 @@ function renderProducts(d) {
       return !key || !!productFilterAllowed[key];
     });
   }
-  // Product Gross ROAS uses spend that can be joined to a Shopify product.
+  // SPF.ROAS uses spend that can be joined to a Shopify product.
   var mappedAdRows = adRows.filter(function(r) { return !!(r.productId || (r.title && r.type !== 'Unknown')); });
   var collectionSpendByUrl = {}, collectionScopeSpend = 0;
   var collectionScopeAdsRows = (d.adsRows || []).filter(function(r) {
@@ -4691,7 +4840,7 @@ function renderProducts(d) {
     kpi('Filtered Products', soldProductKeys.length, 'Sản phẩm có item sales trong date range'),
     kpi('Paid Spend', cur(filteredSpend), 'FB + Google · spend map được sản phẩm theo bộ lọc', 'blue'),
     kpi('Shopify Product Gross Sales', cur(filteredRevenue), 'Shopify order total_price phân bổ cho item chính > $10', 'green'),
-    kpi('Product Gross ROAS', nf(filteredRoas, 2) + 'x', 'Shopify Product Gross Sales ÷ mapped paid spend'),
+    kpi('SPF.ROAS', nf(filteredRoas, 2) + 'x', 'Shopify Product Gross Sales ÷ mapped paid spend'),
     best ? kpi('Highest ROAS: ' + best[0], nf(best[1].true_roas, 2) + 'x', 'Spend ' + cur(best[1].spend)) : '',
     worst && worst !== best ? kpi('Lowest ROAS: ' + worst[0], nf(worst[1].true_roas, 2) + 'x', 'Spend ' + cur(worst[1].spend)) : ''
   ].join('');
@@ -4710,11 +4859,11 @@ function renderProducts(d) {
   mkCh('ch-pi-daily', { type: 'bar', data: { labels: dates.map(fd), datasets: [
     { type: 'bar', label: 'Paid Spend ($)', data: dates.map(function(x) { return r2(dailySpend[x] || 0); }), yAxisID: 'yS', backgroundColor: 'rgba(96,165,250,.58)', borderRadius: 3 },
     { type: 'line', label: 'Allocated Shopify Revenue ($)', data: dates.map(function(x) { return r2(dailyRev[x] || 0); }), yAxisID: 'yS', borderColor: '#4ade80', pointRadius: 2, tension: .3 },
-    { type: 'line', label: 'Product Gross ROAS', data: dates.map(function(x) { var s = dailySpend[x] || 0; return s > 0 && s >= roasMinSpend ? r2((dailyRev[x] || 0) / s) : null; }), yAxisID: 'yR', spanGaps: true, borderColor: '#fbbf24', pointRadius: 2, tension: .3 }
+    { type: 'line', label: 'SPF.ROAS', data: dates.map(function(x) { var s = dailySpend[x] || 0; return s > 0 && s >= roasMinSpend ? r2((dailyRev[x] || 0) / s) : null; }), yAxisID: 'yR', spanGaps: true, borderColor: '#fbbf24', pointRadius: 2, tension: .3 }
   ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
     plugins: { legend: { labels: { color: cssv('--tx2') } } }, scales: {
       x: { grid: GRID, ticks: { autoSkip: true, maxTicksLimit: 12 } }, yS: { position: 'left', grid: GRID, ticks: TICK_Y, title: { display: true, text: 'USD ($)' } },
-      yR: { position: 'right', grid: { drawOnChartArea: false }, min: 0, title: { display: true, text: 'True ROAS (x)' } }
+      yR: { position: 'right', grid: { drawOnChartArea: false }, min: 0, title: { display: true, text: 'SPF.ROAS (x)' } }
   } } });
 
   PI_DATA = mainProductKeys.map(function(key, i) {
@@ -4749,6 +4898,10 @@ function renderPITable() {
     return dir * ((av || 0) - (bv || 0));
   });
 
+  renderRoasAlert('pi-roas-alert', filtered.map(function(p) {
+    return { name: p.title || p.productId, sub: [(p.markets || []).join('/'), p.designCode].filter(Boolean).join(' · '),
+      spend: p.spend, attr: p.attrRoas, spf: p.trueRoas, be: p.beRoas, gap: roasGap(p.attrRoas, p.trueRoas, p.beRoas, p.spend) };
+  }), 'Attr.ROAS (FB + Google báo) của từng sản phẩm');
   var countEl = document.getElementById('pi-count');
   var totalPages = Math.max(1, Math.ceil(filtered.length / PI_PAGE_SIZE));
   if (PI_PAGE > totalPages) PI_PAGE = totalPages;
@@ -4789,6 +4942,7 @@ function renderPITable() {
     var mkts     = p.markets.map(function(m) {
       return '<span class="badge b-' + escHtml(m).toLowerCase() + '">' + escHtml(m) + '</span>';
     }).join(' ') || '–';
+    var pGap = roasGap(p.attrRoas, p.trueRoas, p.beRoas, p.spend);
     var roasAnomaly = p.trueRoas > 10 && p.spend < 50
       ? '<span class="roas-anomaly" title="ROAS cao bất thường — spend thấp, cần verify">⚠️</span>'
       : '';
@@ -4820,9 +4974,9 @@ function renderPITable() {
       + '<td class="num">' + nf0(p.truePurch) + '</td>'
       + '<td class="num" style="color:#4ade80">' + cur(p.trueRev) + '</td>'
       + '<td class="num">' + pct(piRevenueTotal > 0 ? p.trueRev / piRevenueTotal * 100 : 0) + '</td>'
-      + '<td class="num">' + nf(p.trueRoas, 2) + 'x' + roasAnomaly + '</td>'
+      + '<td class="num' + gapCls(pGap) + '" title="' + escHtml(pGap ? pGap.text : '') + '">' + nf(p.trueRoas, 2) + 'x' + roasAnomaly + '</td>'
       + '<td class="num" style="color:var(--tx2)">' + cur(p.attrRev) + '</td>'
-      + '<td class="num" style="color:var(--tx2)">' + nf(p.attrRoas, 2) + 'x</td>'
+      + '<td class="num' + gapCls(pGap) + '" style="color:var(--tx2)" title="' + escHtml(pGap ? pGap.text : '') + '">' + nf(p.attrRoas, 2) + 'x</td>'
       + '<td style="font-size:10px"><span style="color:#60a5fa">' + cur(p.fbSpend) + '</span>'
         + '/<span style="color:#4ade80">' + cur(p.ggSpend) + '</span></td>'
       + '<td>' + (p.productId ? '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'facebook\')" data-product-id="' + escHtml(p.productId) + '">FB</button> '
@@ -4857,7 +5011,7 @@ function renderPITable() {
 var PRODUCT_DAILY_METRICS = [
   { key: 'spend', label: 'Paid Spend ($)', color: '#60a5fa', axis: 'yMoney', format: 'money', shown: true },
   { key: 'revenue', label: 'Allocated Shopify Revenue ($)', color: '#4ade80', axis: 'yMoney', format: 'money', shown: true },
-  { key: 'roas', label: 'Product Gross ROAS (x)', color: '#fbbf24', axis: 'yRoas', format: 'roas', shown: true }
+  { key: 'roas', label: 'SPF.ROAS (x)', color: '#fbbf24', axis: 'yRoas', format: 'roas', shown: true }
 ];
 
 function closeProductPerformance() {
@@ -4917,7 +5071,7 @@ function showProductPerformance(button) {
   document.getElementById('product-detail-sub').textContent = 'Product ID ' + (productId || '–') +
     ' · ' + (DATA.fromDate || '') + ' → ' + (DATA.toDate || '') +
     ' · Spend ' + cur(totals.spend) + ' · Shopify Product Gross Sales ' + cur(totals.revenue) +
-    ' · Product Gross ROAS ' + nf(totals.spend > 0 ? totals.revenue / totals.spend : 0, 2) + 'x';
+    ' · SPF.ROAS ' + nf(totals.spend > 0 ? totals.revenue / totals.spend : 0, 2) + 'x';
   document.getElementById('product-detail-controls').innerHTML = PRODUCT_DAILY_METRICS.map(function(metric) {
     return '<label><input type="checkbox" value="' + metric.key + '"' + (metric.shown ? ' checked' : '') +
       ' onchange="toggleProductPerformanceMetric(\'' + metric.key + '\',this.checked)">' +
@@ -4943,7 +5097,7 @@ function showProductPerformance(button) {
         yMoney: { type: 'linear', position: 'left', beginAtZero: true, grid: GRID,
           title: { display: true, text: 'USD ($)' }, ticks: { callback: function(value) { return curTick(value, 0); } } },
         yRoas: { type: 'linear', position: 'right', beginAtZero: true, grid: { drawOnChartArea: false },
-          title: { display: true, text: 'Product Gross ROAS (x)' }, ticks: { callback: function(value) { return nf(value, 1) + 'x'; } } }
+          title: { display: true, text: 'SPF.ROAS (x)' }, ticks: { callback: function(value) { return nf(value, 1) + 'x'; } } }
       }
     }
   });
@@ -5039,7 +5193,7 @@ function renderPITypesTable() {
 
   var typeSpendTotal = sorted.reduce(function(s,x) { return s+(Number(x.m.spend)||0); },0);
   var typeSalesTotal = sorted.reduce(function(s,x) { return s+(Number(x.m.true_revenue)||0); },0);
-  var heads = ['Type','BE*','Spend','% Spend','Revenue ($)','% Sales','G.ROAS','Attr.Rev ($)','Attr.ROAS','vs BE*','Items','Spend/Item','FB / GG'];
+  var heads = ['Type','BE*','Spend','% Spend','Revenue ($)','% Sales','SPF.ROAS','Attr.Rev ($)','Attr.ROAS','vs BE*','Items','Spend/Item','FB / GG'];
   var sortableCols = [2,4,6,7,8,9,10,11];
   var headerHtml = '<thead><tr>' + heads.map(function(h, i) {
     if (sortableCols.indexOf(i) === -1) return '<th>' + h + '</th>';
@@ -5064,6 +5218,7 @@ function renderPITypesTable() {
     var type = item.key, m = item.m, be = m.beRoas || 1.63;
     var gap  = m.spend > 0 ? (m.true_roas - be) / be * 100 : 0;
     var isUnk = type === 'Unknown';
+    var tGap = isUnk ? null : roasGap(m.roas, m.true_roas, be, m.spend);
     var typeCell = isUnk
       ? '<strong style="color:var(--tx2)">' + type + '</strong>'
         + '<span class="unknown-badge">⚠️ Review</span>'
@@ -5076,11 +5231,11 @@ function renderPITypesTable() {
       + '<td class="num">' + pct(typeSpendTotal>0?m.spend/typeSpendTotal*100:0) + '</td>'
       + '<td class="num" style="color:#4ade80">' + cur(m.true_revenue) + '</td>'
       + '<td class="num">' + pct(typeSalesTotal>0?m.true_revenue/typeSalesTotal*100:0) + '</td>'
-      + '<td class="num">' + nf(m.true_roas,2) + 'x'
+      + '<td class="num' + gapCls(tGap) + '" title="' + escHtml(tGap ? tGap.text : '') + '">' + nf(m.true_roas,2) + 'x'
         + (m.true_roas > 10 && m.spend < 50 ? '<span class="roas-anomaly" title="ROAS cao bất thường">⚠️</span>' : '')
         + '</td>'
       + '<td class="num" style="color:var(--tx2)">' + cur(m.revenue || 0) + '</td>'
-      + '<td class="num" style="color:var(--tx2)">' + nf(m.roas || 0,2) + 'x</td>'
+      + '<td class="num' + gapCls(tGap) + '" style="color:var(--tx2)" title="' + escHtml(tGap ? tGap.text : '') + '">' + nf(m.roas || 0,2) + 'x</td>'
       + '<td class="num">'
         + (gap>=0?'+':'') + nf(gap,1) + '%</td>'
       + '<td class="num">' + nf0(m.true_purchases) + '</td>'
