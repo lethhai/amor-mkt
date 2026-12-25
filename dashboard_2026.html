@@ -352,6 +352,8 @@ thead th.sortable:hover{color:var(--ac)}
 :root[data-theme="light"] .dl-g{color:#15803d}:root[data-theme="light"] .dl-b{color:#b91c1c}
 .cmp-bar{margin:0 0 12px;padding:7px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--surf);color:var(--tx2);font-size:12px;line-height:1.6}
 .cmp-bar .dl{margin-left:0}
+.src-bar{margin:0 0 8px;padding:0 2px;color:var(--tx2);font-size:12px;line-height:1.6}
+.src-bar.warn{padding:9px 12px;border-radius:8px;border:1px solid var(--warn-bd);background:var(--warn-bg);color:var(--tx);font-size:13px}
 .cmp-bar.warn{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--tx)}
 /* ── CẦN XEM HÔM NAY ── */
 .kpi-more{margin:-4px 0 14px}
@@ -359,7 +361,12 @@ thead th.sortable:hover{color:var(--ac)}
 .todo-empty{padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--surf);color:var(--tx2);font-size:12px}
 .todo-chips{margin-bottom:8px}
 .todo-list{border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--surf)}
-.todo-row{display:grid;grid-template-columns:170px minmax(0,1.1fr) minmax(0,1.5fr) auto 14px;gap:12px;align-items:center;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.bell{position:relative}#todo-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.todo-pop{display:none;position:fixed;z-index:1200;right:16px;top:64px;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow:auto;padding:14px;border:1px solid var(--bd2);border-radius:12px;background:var(--surf0);color:var(--tx);box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.todo-pop.open{display:block}
+.todo-head{display:flex;justify-content:space-between;align-items:center;font-size:15px}.todo-head button{width:36px;height:36px;border:0;background:transparent;color:var(--tx2);font-size:22px;cursor:pointer}
+.todo-note{margin:2px 0 10px;color:var(--tx2);font-size:12px;line-height:1.5}
+.todo-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:12px;text-align:left;cursor:pointer}
 .todo-row:last-child{border-bottom:0}
 .todo-row:hover,.todo-row:focus-visible{background:var(--surf2)}
 .todo-kind{justify-self:start;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700}
@@ -368,7 +375,8 @@ thead th.sortable:hover{color:var(--ac)}
 .todo-name{min-width:0}.todo-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .todo-name small{color:var(--tx3);font-size:11px}
 .todo-why{color:var(--tx2)}.todo-spend{font-variant-numeric:tabular-nums;font-weight:600}.todo-go{color:var(--tx3);font-size:16px}
-@media(max-width:760px){.todo-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.todo-kind,.todo-why{grid-column:1/-1}.todo-go{display:none}.todo-name{grid-column:1}.todo-spend{grid-column:2;grid-row:2}}
+@media(max-width:760px){.todo-pop{right:12px;left:12px;width:auto}}
+.todo-name,.todo-why{grid-column:1/-1}.todo-kind{grid-row:1}.todo-spend{grid-row:1;grid-column:2}.todo-go{display:none}
 /* ── UNKNOWN BADGE ── */
 .unknown-badge{display:inline-block;padding:1px 5px;border-radius:4px;
   font-size:11px;font-weight:700;background:#78350f;color:#fbbf24;
@@ -543,7 +551,7 @@ body{background-image:var(--bg-fx,none);background-attachment:fixed;background-r
 #ov-kpis .kpi.hero .val{font-size:min(32px,12cqi)}
 #ov-kpis .kpi:not(.hero){grid-column:span 2}
 #ov-kpis .kpi:not(.hero) .val{font-size:min(20px,12.5cqi)}
-@media(min-width:1280px){#prev-mode{width:128px}#status-bar{flex:0 1 auto;min-width:0}#st-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(min-width:1280px){#prev-mode{width:128px}#status-bar{flex:1 1 150px;min-width:0;justify-content:flex-end}#st-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:1280px){#ov-kpis.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#ov-kpis .kpi.hero,#ov-kpis .kpi:not(.hero){grid-column:span 1}}
 .twrap,.xmas-table-wrap{background:var(--surf)}
 .gap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center;padding:8px 0 16px}
@@ -587,11 +595,11 @@ body.no-pony #pony{display:none}
   html,body{max-width:100%;overflow-x:clip}
   body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   input,select,textarea{font-size:16px!important}           /* <16px là iPhone tự phóng to trang khi chạm */
-  #topbar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:6px 8px;padding:7px 10px}
+  #topbar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px;align-items:center;gap:6px 8px;padding:7px 10px}
   #topbar .logo,.date-pills>.dp,.dp-more{display:none}
   .date-pills,.dp-more-wrap{display:contents}
   #nav-btn,#refresh-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9px;border:1px solid var(--bd2);background:var(--surf2);color:var(--tx);font-size:18px;padding:0}
-  #nav-btn{order:1}#nav-title{order:2}#refresh-btn{order:3}#m-range{order:4}#status-bar{order:5}
+  #nav-btn{order:1}#nav-title{order:2}#todo-btn{order:3;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;font-size:18px}#refresh-btn{order:3}#m-range{order:4}#status-bar{order:5}
   #nav-title{display:block;font-size:15px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #m-range{display:block;grid-column:1/-1;width:100%;height:40px;border-radius:9px;border:1px solid var(--bd2);background:var(--surf2);color:var(--tx);padding:0 10px;font-weight:600}
   #status-bar{grid-column:1/-1;margin:0;min-width:0;font-size:11px}
@@ -890,6 +898,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <span class="dot"></span>
     <span id="st-txt">Chờ...</span>
   </div>
+  <button type="button" class="btn-settings bell" id="todo-btn" onclick="toggleTodo(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="todo-pop" title="Ad cần xem hôm nay">🔔<span id="todo-badge" hidden></span></button>
   <div class="theme-wrap">
     <button class="btn-settings" id="theme-btn" onclick="toggleThemeMenu(event)" title="Giao diện: sáng/tối, mùa">🎨</button>
     <div class="theme-menu" id="theme-menu" onclick="event.stopPropagation()">
@@ -925,6 +934,12 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
   <button class="btn-settings" id="settings-btn" onclick="openSettings()" title="Cài đặt URL">⚙️</button>
 </div>
 
+<div id="todo-pop" class="todo-pop" role="dialog" aria-label="Ad cần xem hôm nay" onclick="event.stopPropagation()">
+  <div class="todo-head"><b>Cần xem hôm nay</b><button type="button" onclick="toggleTodo(null, false)" aria-label="Đóng">×</button></div>
+  <div class="todo-note">Tính trên 7 ngày đã qua, chỉ gồm ad đang chạy và sản phẩm Google còn chi tiền, spend từ $50. Đây là gợi ý để kiểm tra, hệ thống không tự đổi ngân sách.</div>
+  <div id="todo-box"></div>
+</div>
+
 <div id="tab-bar">
   <div class="nav-head"><b>Amor1970s</b><button type="button" onclick="toggleNav(false)" aria-label="Đóng menu">×</button></div>
   <button class="tab-btn active" data-tab="overview">📈 Marketing Overview</button>
@@ -939,17 +954,13 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 </div>
 
 <div id="main">
+  <div id="src-bar" class="src-bar" style="display:none"></div>
   <div id="cmp-bar" class="cmp-bar" style="display:none"></div>
 
   <!-- TAB 1 — BUSINESS OVERVIEW -->
   <div class="tab-panel active" id="tab-overview">
     <div id="ov-kpis" class="kpi-grid"></div>
     <details class="kpi-more"><summary>Chi phí và khoản thu phụ</summary><div id="ov-kpis-more" class="kpi-grid"></div></details>
-    <div class="section" id="todo-section">
-      <div class="st">Cần xem hôm nay</div>
-      <div class="infobox">Luôn tính trên 7 ngày đã qua, không theo khung ngày đang chọn. Chỉ gồm ad đang chạy và sản phẩm Google còn chi tiền trong 2 ngày gần nhất, spend từ $50 trong 7 ngày. Mỗi ad chỉ hiện một lý do quan trọng nhất. Đây là gợi ý để kiểm tra, hệ thống không tự đổi ngân sách.</div>
-      <div id="todo-box"></div>
-    </div>
     <div class="section">
       <div class="st">Marketing performance theo ngày</div>
       <div class="cbox">
@@ -2044,9 +2055,40 @@ function delta(curr, prev, good) {
   var cls = flat || !good ? 'n' : ((d > 0) === (good === 'up') ? 'g' : 'b');
   return '<span class="dl dl-' + cls + '">' + (flat ? '=' : d > 0 ? '▲' : '▼') + ' ' + nf(Math.abs(d), Math.abs(d) >= 100 ? 0 : 1) + '%</span>';
 }
+// Giờ cập nhật của từng nguồn (WebApp trả kèm ?rates=1). WebApp bản cũ không có thì ẩn dòng này.
+// Độ trễ tính tại lúc tải, để trang mở lâu không bị báo nhầm là nguồn trễ.
+var SOURCES = null;
+function setSources(list) {
+  var now = Date.now();
+  SOURCES = Array.isArray(list) && list.length ? list.map(function(s) {
+    var at = s.at ? new Date(s.at).getTime() : NaN;
+    var hours = isNaN(at) ? null : (now - at) / 3600000;
+    return { id: s.id, name: s.name, at: at, hours: hours, late: hours === null || hours > Number(s.hours) };
+  }) : null;
+}
+function sourceTime(ms) {
+  var d = new Date(ms), t = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? t : t + ' ngày ' + d.getDate() + '/' + (d.getMonth() + 1);
+}
+// Mỗi tab chỉ hiện nguồn của chính nó.
+var TAB_SOURCES = { overview: ['fb', 'gg', 'shopify'], store: ['shopify'], products: ['shopify'], facebook: ['fb'], creative: ['fb'], google: ['gg'] };
+function renderSourceBar(tab) {
+  var el = document.getElementById('src-bar'); if (!el) return;
+  var ids = TAB_SOURCES[tab] || [];
+  var list = (SOURCES || []).filter(function(s) { return ids.indexOf(s.id) >= 0 || (s.id === 'catalog' && s.late && tab === 'products'); });
+  if (!list.length) { el.style.display = 'none'; return; }
+  var late = list.filter(function(s) { return s.late; });
+  el.innerHTML = (late.length ? '⚠️ ' : '') + 'Cập nhật gần nhất: ' + list.map(function(s) {
+    var text = '<b>' + escHtml(s.name) + '</b> ' + (s.hours === null ? 'không đọc được giờ' : sourceTime(s.at));
+    return s.late && s.hours !== null ? text + ' (đã ' + (s.hours >= 48 ? Math.floor(s.hours / 24) + ' ngày' : Math.floor(s.hours) + ' giờ') + ' chưa có số mới)' : text;
+  }).join(' · ') + (late.length ? '. Số đang cũ, khoan tăng giảm ngân sách theo số này.' : '');
+  el.className = 'src-bar' + (late.length ? ' warn' : ''); el.style.display = '';
+}
+
 function renderCompareBar() {
   var el = document.getElementById('cmp-bar'); if (!el) return;
   var tab = document.querySelector('.tab-btn.active');
+  renderSourceBar(tab ? tab.dataset.tab : 'overview');
   if (!WOW_ON || !DATA || (tab && (tab.dataset.tab === 'forecast' || tab.dataset.tab === 'creative'))) { el.style.display = 'none'; return; }
   var html, cls = '';
   if (!WOW_RANGE) {
@@ -2698,7 +2740,7 @@ function fetchRates() {
   var k = getViewKey();
   return fetch(getGasUrl() + '?rates=1' + (k ? '&key=' + encodeURIComponent(k) : ''))
     .then(function(r) { return r.json(); })
-    .then(function(j) { if (j && j.ok && j.rates) { RATES_MEMO = { t: Date.now(), v: j.rates }; return j.rates; } return null; })
+    .then(function(j) { if (j && j.ok && j.rates) { setSources(j.sources); RATES_MEMO = { t: Date.now(), v: j.rates }; return j.rates; } return null; })
     .catch(function() { return null; });
 }
 function applyCostRates(d, rt) {
@@ -2750,7 +2792,7 @@ function todoReason(x) {
   var a = x.recent, b = x.before, ra = a.spend > 0 ? a.revenue / a.spend : 0, rb = b.spend > 0 ? b.revenue / b.spend : 0;
   if (a.spend >= 30 * f && b.spend >= 30 * f && b.purchases >= 2 && ra < high && ra <= rb * 0.7)
     return { kind: 'drop', text: 'Attr.ROAS 3 ngày gần nhất ' + nf(ra, 2) + 'x, 4 ngày trước đó ' + nf(rb, 2) + 'x' };
-  if (x.purchases >= 2 && x.roas >= high && x.spf != null && x.spf >= high && ra >= high && !roasGapOver(x))
+  if (x.spend >= T.scaleSpend * f && x.roas >= T.scaleRoas && x.spf != null && x.spf >= high && ra >= high && !roasGapOver(x))
     return { kind: 'scale', text: 'Attr.ROAS ' + nf(x.roas, 2) + 'x, ' + spfText + ', 3 ngày gần nhất vẫn ' + nf(ra, 2) + 'x' };
   return null;
 }
@@ -2789,12 +2831,14 @@ function buildTodo(d) {
   return items.sort(function(a, b) { return rank[a.kind] - rank[b.kind] || b.spend - a.spend; });
 }
 function renderTodo() {
-  var box = document.getElementById('todo-box'); if (!box) return;
+  var box = document.getElementById('todo-box'), badge = document.getElementById('todo-badge'); if (!box) return;
+  badge.hidden = true;
   if (TODO_STATE !== 'ok' || !TODO_DATA) {
     box.innerHTML = '<div class="todo-empty">' + (TODO_STATE === 'fail' ? 'Không tải được dữ liệu 7 ngày qua. <button type="button" class="filter-btn" onclick="loadTodo()">Thử lại</button>' : 'Đang tải dữ liệu 7 ngày qua…') + '</div>';
     return;
   }
   TODO_ITEMS = buildTodo(TODO_DATA);
+  badge.textContent = TODO_ITEMS.length > 99 ? '99+' : TODO_ITEMS.length; badge.hidden = !TODO_ITEMS.length;
   if (!TODO_ITEMS.length) { box.innerHTML = '<div class="todo-empty">✓ Không có ad nào chạm ngưỡng cần xem trong 7 ngày qua.</div>'; return; }
   if (TODO_KIND !== 'all' && !TODO_ITEMS.some(function(x) { return x.kind === TODO_KIND; })) TODO_KIND = 'all';
   var chips = [{ key: 'all', label: 'Tất cả' }].concat(TODO_KINDS).map(function(k) {
@@ -2812,9 +2856,20 @@ function renderTodo() {
       + '<span class="todo-why">' + escHtml(x.text) + '</span><span class="todo-spend">' + cur(x.spend) + '</span><span class="todo-go">›</span></button>';
   }).join('') + '</div>' + (list.length > shown.length || TODO_ALL ? '<button type="button" class="hc-btn" onclick="TODO_ALL=!TODO_ALL;renderTodo()">' + (TODO_ALL ? 'Thu gọn' : 'Xem đủ ' + list.length + ' mục') + '</button>' : '');
 }
+function toggleTodo(ev, open) {
+  if (ev) ev.stopPropagation();
+  var pop = document.getElementById('todo-pop'), btn = document.getElementById('todo-btn');
+  open = open == null ? !pop.classList.contains('open') : open;
+  if (open) pop.style.top = Math.max(8, btn.getBoundingClientRect().bottom + 8) + 'px';
+  if (open) pop.style.maxHeight = 'calc(100vh - ' + (parseFloat(pop.style.top) + 12) + 'px)';
+  pop.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('click', function() { toggleTodo(null, false); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') toggleTodo(null, false); });
 function setTodoKind(k) { TODO_KIND = k; TODO_ALL = false; renderTodo(); }
 function openTodo(i) {
   var x = TODO_ITEMS[i]; if (!x) return;
+  toggleTodo(null, false);
   // Mở đúng khung 7 ngày để số trong tab khớp với số ở danh sách.
   if (x.ch === 'FB') {
     AD_PRODUCT_FOCUS = '';
@@ -4066,20 +4121,20 @@ function fbAdManagerUrl(accountId, adId) {
 }
 
 var CREATIVE_GROUPS = [
-  { key: 'scale', label: 'Win · ứng viên scale', hint: 'Spend ≥$50 · ≥2 purchase · Attr.ROAS ≥1.8',
-    detail: 'Đã chi ít nhất $50, Meta ghi nhận từ 2 purchase và Attr.ROAS từ 1.8. Ưu tiên xem xét tăng ngân sách.' },
-  { key: 'promising', label: 'Có tín hiệu tốt · theo dõi thêm', hint: 'Có purchase · Attr.ROAS ≥1.8 · chưa đủ điều kiện Win',
-    detail: 'Meta đã ghi nhận purchase và Attr.ROAS từ 1.8, nhưng spend hoặc số purchase chưa đạt ngưỡng Win. Theo dõi thêm trước khi scale.' },
-  { key: 'retest', label: 'Cần testing lại · phân tích thêm', hint: 'Có purchase · 1.4 ≤ Attr.ROAS <1.8',
-    detail: 'Đã có purchase, Attr.ROAS từ 1.4 đến dưới 1.8. Kiểm tra creative, đối tượng mua và trang sản phẩm để xác định phần cần test lại.' },
-  { key: 'check-spf', label: 'Attr tốt · sản phẩm bán yếu · kiểm tra trước', hint: 'Attr.ROAS ≥1.8 · SPF.ROAS <1.4 hoặc thấp hơn Attr nhiều',
-    detail: 'Meta báo ROAS tốt nhưng doanh thu Shopify thật của sản phẩm không tương xứng. Kiểm tra khách có mua sản phẩm khác không trước khi tăng ngân sách.' },
-  { key: 'keep', label: 'Attr thấp · sản phẩm bán tốt · chưa vội tắt', hint: 'Attr.ROAS <1.4 · SPF.ROAS ≥1.4 và cao hơn Attr nhiều, hoặc SPF.ROAS ≥1.8',
+  { key: 'scale', label: 'Win · ứng viên scale', hint: 'Spend ≥$100 · Attr.ROAS ≥2.0 · có sale Shopify',
+    detail: 'Đã chi từ $100, Attr.ROAS từ 2.0 và sản phẩm có sale thật trên Shopify. Ưu tiên xem xét tăng ngân sách.' },
+  { key: 'promising', label: 'Có tín hiệu tốt · theo dõi thêm', hint: 'Có sale Shopify · Attr.ROAS ≥1.8 · chưa đủ điều kiện Win',
+    detail: 'Sản phẩm có sale thật trên Shopify và Attr.ROAS từ 1.8, nhưng spend chưa tới $100 hoặc Attr.ROAS chưa tới 2.0. Theo dõi thêm trước khi scale.' },
+  { key: 'retest', label: 'Cần testing lại · phân tích thêm', hint: 'Có purchase · 1.5 ≤ Attr.ROAS <1.8',
+    detail: 'Đã có purchase, Attr.ROAS từ 1.5 đến dưới 1.8. Kiểm tra creative, đối tượng mua và trang sản phẩm để xác định phần cần test lại.' },
+  { key: 'check-spf', label: 'Attr tốt · sale Shopify chưa khớp · kiểm tra trước', hint: 'Attr.ROAS ≥1.8 · không thấy sale Shopify, hoặc Attr cao hơn SPF từ 30% khi spend ≥$100',
+    detail: 'Meta báo ROAS tốt nhưng Shopify chưa xác nhận: sản phẩm chưa có sale, link ad không khớp được sản phẩm nào, hoặc SPF.ROAS thấp hơn hẳn. Kiểm tra khách có mua sản phẩm khác không trước khi tăng ngân sách.' },
+  { key: 'keep', label: 'Attr thấp · sản phẩm bán tốt · chưa vội tắt', hint: 'Attr.ROAS <1.5 · SPF.ROAS ≥1.5 và cao hơn Attr nhiều, hoặc SPF.ROAS ≥1.8',
     detail: 'Meta ghi nhận ít nhưng sản phẩm vẫn bán tốt trên Shopify (khách mua muộn, organic hoặc Google). Chưa nên tắt chỉ vì Attr.ROAS; so với creative khác của cùng sản phẩm.' },
-  { key: 'off', label: 'ROAS thấp · CPC cao · ưu tiên off', hint: 'Spend ≥$10 · Attr.ROAS <1.4 · outbound CPC > CPC trung bình',
-    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.4 và outbound CPC cao hơn trung bình cùng tài khoản + market trong khoảng ngày chọn. Ưu tiên kiểm tra và tắt ad trong Ads Manager.' },
-  { key: 'low-cpc', label: 'ROAS thấp · CPC ổn · kiểm tra sau click', hint: 'Spend ≥$10 · Attr.ROAS <1.4 · outbound CPC ≤ CPC trung bình',
-    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.4 nhưng outbound CPC không cao hơn trung bình cùng tài khoản + market. Kiểm tra lượt vào trang, ATC, đối tượng mua và bước thanh toán.' },
+  { key: 'off', label: 'ROAS thấp · CPC cao · ưu tiên off', hint: 'Spend ≥$10 · Attr.ROAS <1.5 · outbound CPC > CPC trung bình',
+    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.5 và outbound CPC cao hơn trung bình cùng tài khoản + market trong khoảng ngày chọn. Ưu tiên kiểm tra và tắt ad trong Ads Manager.' },
+  { key: 'low-cpc', label: 'ROAS thấp · CPC ổn · kiểm tra sau click', hint: 'Spend ≥$10 · Attr.ROAS <1.5 · outbound CPC ≤ CPC trung bình',
+    detail: 'Đã chi ít nhất $10, Attr.ROAS dưới 1.5 nhưng outbound CPC không cao hơn trung bình cùng tài khoản + market. Kiểm tra lượt vào trang, ATC, đối tượng mua và bước thanh toán.' },
   { key: 'paused', label: 'Ad đã tắt · chỉ tham khảo', hint: 'Trạng thái Meta không còn Active',
     detail: 'Ad không còn chạy nên không cần thao tác. Số liệu giữ lại để tham khảo, ví dụ tìm creative từng tốt để chạy lại.' },
   { key: 'insufficient', label: 'Chưa đủ dữ liệu', hint: 'Spend <$10',
@@ -4088,20 +4143,22 @@ var CREATIVE_GROUPS = [
     detail: 'Creative không khớp quy tắc nào, chẳng hạn ROAS thấp nhưng không có outbound click để tính CPC, hoặc doanh thu và purchase Meta không khớp. Mở từng dòng để rà dữ liệu.' }
 ];
 
-var CREATIVE_THRESHOLDS = { minimumSpend: 10, matureSpend: 50, strongRoas: 1.8, retestRoas: 1.4 };
+var CREATIVE_THRESHOLDS = { minimumSpend: 10, matureSpend: 50, scaleSpend: 100, scaleRoas: 2, strongRoas: 1.8, retestRoas: 1.5 };
 
 function creativeGroup(c) {
-  var T = CREATIVE_THRESHOLDS, spf = c.spfRoas, gap = creativeGap(c);
+  var T = CREATIVE_THRESHOLDS, spf = c.spfRoas, gap = creativeGap(c), f = ccyRate();
+  // So theo số đã làm tròn như trên bảng: ad hiện 2.00x thì phải được tính là đạt 2.0.
+  var roas = Math.round(c.roas * 100) / 100, spend = Math.round(c.spend / f * 100) / 100;
   if (c.statusGroup === 'inactive') return 'paused';
-  if (c.spend < T.minimumSpend * ccyRate()) return 'insufficient';
-  if (c.purchases > 0 && c.roas >= T.strongRoas) {
-    // Cùng một nguồn với cảnh báo cam, để không vừa khuyên scale vừa khuyên kiểm tra lại.
-    if (spf != null && (spf < T.retestRoas || (gap && gap.cls === 'over'))) return 'check-spf';
-    return c.spend >= T.matureSpend * ccyRate() && c.purchases >= 2 ? 'scale' : 'promising';
+  if (spend < T.minimumSpend) return 'insufficient';
+  if (roas >= T.strongRoas) {
+    // Sale thật = sản phẩm của ad có doanh thu Shopify. Gap "over" là cảnh báo cam, dùng chung để không khuyên trái nhau.
+    if (!(spf > 0) || (gap && gap.cls === 'over')) return 'check-spf';
+    return spend >= T.scaleSpend && roas >= T.scaleRoas ? 'scale' : 'promising';
   }
-  if (c.purchases > 0 && c.roas >= T.retestRoas) return 'retest';
-  if (c.roas < T.retestRoas && spf != null && spf >= T.retestRoas && (spf >= T.strongRoas || (gap && gap.cls === 'under'))) return 'keep';
-  if (c.roas < T.retestRoas && c.cpcValid) return c.cpcHigh ? 'off' : 'low-cpc';
+  if (roas >= T.retestRoas) return c.purchases > 0 ? 'retest' : 'unclassified';
+  if (spf != null && spf >= T.retestRoas && (spf >= T.strongRoas || (gap && gap.cls === 'under'))) return 'keep';
+  if (c.cpcValid) return c.cpcHigh ? 'off' : 'low-cpc';
   return 'unclassified';
 }
 
