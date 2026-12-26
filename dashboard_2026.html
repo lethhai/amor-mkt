@@ -208,6 +208,11 @@ tbody tr:hover{background:#181b2e}
 .creative-controls select,.creative-controls input{background:var(--surf2);border:1px solid var(--bd2);color:var(--tx);
   border-radius:6px;padding:7px 9px;font-size:11px;max-width:100%}
 .creative-controls input{min-width:220px}
+.creative-controls select:disabled{opacity:.5;cursor:not-allowed}
+.creative-first-range{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--tx3)}
+.creative-first-range[hidden]{display:none}
+.creative-first-range input{min-width:0}
+.creative-meta-note{font-size:11px;color:var(--tx3);margin:0 0 10px}
 .creative-export{background:var(--ac5);border:1px solid var(--ac2);color:#fff;border-radius:6px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
 .creative-export:hover{background:var(--ac3)}
 .creative-controls select:focus,.creative-controls input:focus{outline:none;border-color:var(--ac2)}
@@ -660,6 +665,7 @@ body.no-pony #pony{display:none}
   .metric-filter-field{display:block;white-space:normal;font-size:11px}
   .metric-filter-field input{display:block;width:100%;margin-top:4px;height:40px}
   .creative-controls>*{width:100%;min-width:0;height:42px}
+  .creative-first-range input{flex:1;height:42px}
   /* bảng → thẻ */
   .twrap{scrollbar-gutter:auto}
   .twrap.has-responsive-cards,.xmas-table-wrap{background:transparent;max-height:none!important;overflow:visible}
@@ -1142,10 +1148,15 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
         <select id="creative-market" onchange="creativeFilterChanged()" aria-label="Lọc market"><option value="all">Tất cả market</option></select>
         <select id="creative-status-filter" onchange="creativeFilterChanged()" aria-label="Lọc trạng thái ad"><option value="all">Tất cả trạng thái</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="unknown">Chưa rõ trạng thái</option></select>
         <select id="creative-type" onchange="creativeFilterChanged()" aria-label="Lọc product type"><option value="all">Tất cả product type</option></select>
+        <select id="creative-media" onchange="creativeFilterChanged()" aria-label="Lọc ảnh hoặc video"><option value="all">Ảnh và video</option><option value="image">Chỉ ảnh</option><option value="video">Chỉ video</option><option value="mixed">Ad có cả ảnh lẫn video</option><option value="unknown">Chưa rõ ảnh/video</option></select>
+        <select id="creative-layout" onchange="creativeFilterChanged()" aria-label="Lọc dạng ad"><option value="all">Tất cả dạng ad</option><option value="single">Ad đơn (1 ảnh/video)</option><option value="any-multi">Ad nhiều creative (tất cả)</option><option value="multi">· Nhiều ảnh/video</option><option value="flex">· Flex</option><option value="carousel">· Carousel</option><option value="catalog">· Catalog</option><option value="unknown">Chưa rõ dạng ad</option></select>
+        <select id="creative-first" onchange="creativeFirstChanged()" aria-label="Lọc theo lần đầu active"></select>
+        <span id="creative-first-range" class="creative-first-range" hidden><input id="creative-first-from" type="date" onchange="creativeFirstChanged()" aria-label="Lần đầu active từ ngày"> đến <input id="creative-first-to" type="date" onchange="creativeFirstChanged()" aria-label="Lần đầu active đến ngày"></span>
         <input id="creative-search" type="search" placeholder="Tìm mã thiết kế, ad, creative, ad set, ID..." oninput="creativeFilterChanged()" aria-label="Tìm creative">
         <button type="button" class="creative-export" onclick="exportCreativePerformanceCsv()">Xuất CSV</button>
       </div>
       <div id="metric-filter-creative" class="metric-filter-bar" data-metric-filter="creative"></div>
+      <div id="creative-meta-note" class="creative-meta-note" hidden></div>
       <div id="creative-search-summary" class="search-summary" style="display:none"></div>
       <div id="creative-roas-alert"></div>
       <div id="creative-groups" class="creative-group-grid"></div>
@@ -1638,7 +1649,7 @@ function applyPhoneRows() {
   });
   document.querySelectorAll('.tab-panel.active .m-filter-btn').forEach(function(b) {
     var p = b.closest('.tab-panel'), n = p.querySelectorAll('.pi-filter-options .filter-btn.active:not(:first-child), .pi-filter-extra .filter-btn.active').length;
-    p.querySelectorAll('.metric-filter-bar input, .fb-filter-bar input, .creative-controls input').forEach(function(x) { if (x.value) n++; });
+    p.querySelectorAll('.metric-filter-bar input, .fb-filter-bar input, .creative-controls input:not([type=date])').forEach(function(x) { if (x.value) n++; });
     p.querySelectorAll('.creative-controls select').forEach(function(x) { if (x.value && x.value !== 'all') n++; });
     var label = (p.classList.contains('filters-open') ? 'Ẩn bộ lọc' : 'Bộ lọc') + (n ? ' (' + n + ' đang chọn)' : '');
     if (b.textContent !== label) b.textContent = label;
@@ -4184,6 +4195,7 @@ function buildFacebookCreativeRows(d) {
       key: key, spend: 0, revenue: 0, purchases: 0, atc: 0, impressions: 0,
       outboundClicks: 0, landingPageViews: 0
     };
+    ['createdDate', 'firstSpend', 'adLayout', 'mediaType', 'creativeFormat'].forEach(function(k) { if (!c[k] && r[k]) c[k] = r[k]; });
     c.spend += Number(r.spend) || 0;
     c.revenue += Number(r.revenue) || 0;
     c.purchases += Number(r.purchases) || 0;
@@ -4230,8 +4242,97 @@ function buildFacebookCreativeRows(d) {
     c.statusCode = String(c.effectiveStatus || c.adStatus || '').toUpperCase();
     c.statusGroup = c.statusCode === 'ACTIVE' ? 'active' : (c.statusCode ? 'inactive' : 'unknown');
     c.group = creativeGroup(c);
+    creativeMeta(c);
     return c;
   });
+}
+
+// ── Loại media, dạng ad và ngày đầu tiên active (bộ lọc tab Creative) ──
+var CREATIVE_MEDIA_LABELS = { image: 'Ảnh', video: 'Video', mixed: 'Ảnh + video' };
+var CREATIVE_LAYOUT_LABELS = { single: 'Ad đơn', multi: 'Nhiều ảnh/video', flex: 'Flex', carousel: 'Carousel', catalog: 'Catalog' };
+var CREATIVE_DATA_START = '2026-01-01'; // FB_ADS chỉ có chi tiêu từ ngày này
+
+function creativeMeta(c) {
+  // Chưa có cột mới thì suy từ Creative Format cũ. Bản cũ chỉ tin được ảnh/video và carousel.
+  var old = String(c.creativeFormat || '').toLowerCase();
+  c.layout = c.adLayout || (old.indexOf('carousel') >= 0 ? 'carousel' : 'unknown');
+  c.media = c.mediaType || (c.adLayout ? 'unknown' : old.indexOf('video') >= 0 ? 'video' : old.indexOf('image') >= 0 ? 'image' : 'unknown');
+  // Ad tạo trước 2026: lấy ngày tạo, vì sheet không có chi tiêu của các năm trước.
+  // Ad tạo từ 2026: lấy ngày đầu tiên có chi tiêu.
+  // Không có ngày tạo mà đã chi tiêu ngay tuần đầu 2026 thì có thể là ad cũ, nên để chưa rõ.
+  if (c.createdDate) c.firstActive = c.createdDate < CREATIVE_DATA_START ? c.createdDate : (c.firstSpend || c.createdDate);
+  else c.firstActive = c.firstSpend && c.firstSpend >= addDays(CREATIVE_DATA_START, 7) ? c.firstSpend : '';
+}
+
+function creativeMetaLine(c) {
+  var parts = [CREATIVE_MEDIA_LABELS[c.media], CREATIVE_LAYOUT_LABELS[c.layout]].filter(Boolean);
+  if (c.firstActive) parts.push('active từ ' + c.firstActive.split('-').reverse().join('/'));
+  return parts.join(' · ');
+}
+
+function fillCreativeFirstOptions() {
+  var el = document.getElementById('creative-first');
+  if (el.options.length) return;
+  var html = '<option value="all">Lần đầu active: mọi lúc</option>';
+  for (var y = Number(today().slice(0, 4)); y >= 2026; y--) html += '<option value="' + y + '">Lần đầu active năm ' + y + '</option>';
+  html += '<option value="30d">Lần đầu active 30 ngày qua</option><option value="old">Lần đầu active trước 2026</option><option value="custom">Lần đầu active: chọn ngày…</option>';
+  el.innerHTML = html;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('amor_creative_first_v1') || '{}') || {}; } catch (e) {}
+  el.value = saved.mode || 'all';
+  if (!el.value) el.value = 'all';
+  document.getElementById('creative-first-from').value = saved.from || '';
+  document.getElementById('creative-first-to').value = saved.to || '';
+}
+
+function creativeFirstChanged() {
+  try {
+    localStorage.setItem('amor_creative_first_v1', JSON.stringify({
+      mode: document.getElementById('creative-first').value,
+      from: document.getElementById('creative-first-from').value,
+      to: document.getElementById('creative-first-to').value
+    }));
+  } catch (e) {}
+  creativeFilterChanged();
+}
+
+// Khoảng ngày đang chọn cho "lần đầu active"; null = không lọc.
+function creativeFirstRange() {
+  var mode = document.getElementById('creative-first').value;
+  if (mode === 'all') return null;
+  if (mode === '30d') return { from: addDays(today(), -29), to: '' };
+  if (mode === 'old') return { from: '', to: '2025-12-31' };
+  if (mode !== 'custom') return { from: mode + '-01-01', to: mode + '-12-31' };
+  var from = document.getElementById('creative-first-from').value, to = document.getElementById('creative-first-to').value;
+  return from || to ? { from: from, to: to } : null;
+}
+
+// Bật/tắt bộ lọc theo dữ liệu đang có. Trả về hàm lọc cho một creative.
+function creativeMetaFilter() {
+  fillCreativeFirstOptions();
+  var mediaEl = document.getElementById('creative-media'), layoutEl = document.getElementById('creative-layout'), firstEl = document.getElementById('creative-first');
+  var hasLayout = CREATIVE_ROWS.some(function(c) { return c.adLayout; });
+  var hasDate = CREATIVE_ROWS.some(function(c) { return c.createdDate; });
+  layoutEl.disabled = !hasLayout;
+  firstEl.disabled = !hasDate;
+  document.getElementById('creative-first-range').hidden = !hasDate || firstEl.value !== 'custom';
+  var media = mediaEl.value, layout = hasLayout ? layoutEl.value : 'all', range = hasDate ? creativeFirstRange() : null;
+  var notes = [];
+  if (CREATIVE_ROWS.length && (!hasLayout || !hasDate)) {
+    notes.push('Lọc ' + [!hasLayout && 'dạng ad', !hasDate && 'lần đầu active'].filter(Boolean).join(' và ') + ' sẽ mở khi script Facebook và WebApp bản mới đã chạy.');
+  }
+  if (range) {
+    var missing = CREATIVE_ROWS.filter(function(c) { return !c.firstActive; }).length;
+    if (missing) notes.push(missing + ' creative chưa rõ ngày đầu active nên không nằm trong kết quả lọc.');
+  }
+  var note = document.getElementById('creative-meta-note');
+  note.hidden = !notes.length;
+  note.textContent = notes.join(' ');
+  return function(c) {
+    return (media === 'all' || c.media === media)
+      && (layout === 'all' || c.layout === layout || (layout === 'any-multi' && ['multi', 'flex', 'carousel', 'catalog'].indexOf(c.layout) >= 0))
+      && (!range || (c.firstActive && (!range.from || c.firstActive >= range.from) && (!range.to || c.firstActive <= range.to)));
+  };
 }
 
 function creativeSortHeader(scope, label, key) {
@@ -4323,8 +4424,10 @@ function creativeTableMarkup(rows, scope) {
     var cGap = creativeGap(c);
     var adName = escHtml(c.ad || c.adId || 'Creative');
     if (openUrl) adName = '<a href="' + escHtml(openUrl) + '" target="_blank" rel="noopener">' + adName + '</a>';
+    var metaLine = creativeMetaLine(c);
     var title = '<strong>' + adName + '</strong><br><span style="font-size:11px;color:var(--tx3)">Ad ' + escHtml(c.adId || '–')
       + ' · Creative ' + escHtml(c.creativeId || '–') + '</span>'
+      + (metaLine ? '<br><span style="font-size:11px;color:var(--tx3)">' + escHtml(metaLine) + '</span>' : '')
       + (c.designCode ? '<br><span class="design-code" title="Mã thiết kế (Vendor Shopify)">Mã TK ' + escHtml(c.designCode) + '</span>' : '');
     var info = CREATIVE_GROUPS.filter(function(g) { return g.key === c.group; })[0] || CREATIVE_GROUPS[CREATIVE_GROUPS.length - 1];
     var status = '<span class="creative-status ' + c.group + '" title="' + escHtml(info.hint) + '">' + escHtml(info.label) + '</span>';
@@ -4408,11 +4511,13 @@ function renderCreativePerformance(d) {
   fillSelect(typeEl, 'Tất cả product type', types, selectedType);
   var query = (document.getElementById('creative-search').value || '').trim().toLowerCase();
   document.getElementById('creative-status-last-scan').textContent = d.fbStructureLastUpdatedAt || 'Chưa có lần quét cấu trúc';
+  var metaPass = creativeMetaFilter();
   var base = CREATIVE_ROWS.filter(function(c) {
     return (campaignEl.value === 'all' || c.campaignKey === campaignEl.value)
       && (marketEl.value === 'all' || c.market === marketEl.value)
       && (statusEl.value === 'all' || c.statusGroup === statusEl.value)
       && (typeEl.value === 'all' || c.prodType === typeEl.value)
+      && metaPass(c)
       && (!query || [c.ad, c.adset, c.campaign, c.adId, c.creativeId, c.productId, c.designCode, c.productTitle]
         .join(' ').toLowerCase().indexOf(query) >= 0)
       && metricRangePass('creative', { spend: c.spend, roas: c.roas });
@@ -4490,7 +4595,8 @@ function exportCreativePerformanceCsv() {
     'Ad ID', 'Ad name', 'Creative ID', 'Product ID', 'Design code', 'Product type', 'Ad status', 'Effective status',
     'Status last updated', 'Performance group', 'Spend', 'Attr. revenue', 'Attr. ROAS', 'SPF ROAS (product)', 'Attr. orders (Facebook)',
     'Add to cart', 'Impressions', 'Outbound clicks', 'Outbound CTR (%)', 'Outbound CPC',
-    'Account + market CPC benchmark', 'Landing page URL', 'Preview URL', 'Thumbnail URL', 'Ads Manager URL'
+    'Account + market CPC benchmark', 'Landing page URL', 'Preview URL', 'Thumbnail URL', 'Ads Manager URL',
+    'Media type', 'Ad format', 'First active', 'Ad created'
   ];
   var from = DATA && DATA.fromDate || '';
   var to = DATA && DATA.toDate || '';
@@ -4501,7 +4607,8 @@ function exportCreativePerformanceCsv() {
       c.statusGroup === 'active' ? 'Active' : c.statusGroup === 'inactive' ? 'Inactive' : 'Unknown',
       c.effectiveStatus, c.statusUpdatedAt, c.group, c.spend, c.revenue, c.roas, c.spfRoas != null ? c.spfRoas : '',
       c.purchases, c.atc, c.impressions, c.outboundClicks, c.ctr, c.cpc, c.cpcBenchmark,
-      c.landingUrl, c.previewUrl, c.thumbnailUrl, managerUrl];
+      c.landingUrl, c.previewUrl, c.thumbnailUrl, managerUrl,
+      CREATIVE_MEDIA_LABELS[c.media] || '', CREATIVE_LAYOUT_LABELS[c.layout] || '', c.firstActive, c.createdDate || ''];
   });
   var csv = '\uFEFF' + [headers].concat(values).map(function(row) { return row.map(csvCell).join(','); }).join('\r\n');
   var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
