@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amor1970s — Marketing Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..800&display=swap">
 <style>
 /* ── RESET ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+body{font-family:'Public Sans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
      background:var(--bg);color:var(--tx);font-size:13px;min-height:100vh}
 a{color:inherit;text-decoration:none}
 /* ── TOP BAR ── */
@@ -413,11 +416,11 @@ span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
 
 /* ── THEME TOKENS (dark = giao diện gốc) ── */
 :root{--bg:#0d0f1a;--surf:#131626;--surf0:#0f1120;--surf2:#1a1d30;--bd:#252840;--bd2:#2d3154;
-  --tx:#e2e8f0;--tx1:#cbd5e1;--tx2:#94a3b8;--tx3:#64748b;--tx4:#475569;--grid:#1e2235;
+  --tx:#e2e8f0;--tx1:#cbd5e1;--tx2:#94a3b8;--tx3:#7b899d;--tx4:#7c8797;--grid:#1e2235;
   --ac:#a78bfa;--ac2:#6366f1;--ac3:#4338ca;--ac4:#c4b5fd;--ac5:#4f46e5;--logo2:#60a5fa;
   --warn-bg:#1a1500;--warn-bd:#b45309;--info-bg:#0d1a2e;--info-bd:#1e3a5f;color-scheme:dark}
 :root[data-theme="light"]{--bg:#f3f4fa;--surf:#ffffff;--surf0:#eceef7;--surf2:#f1f3fa;--bd:#dde1ee;--bd2:#c9cfe2;
-  --tx:#1b2033;--tx1:#2f3a52;--tx2:#4b566e;--tx3:#5f6b85;--tx4:#6f7a93;--grid:#e3e6f0;
+  --tx:#1b2033;--tx1:#2f3a52;--tx2:#4b566e;--tx3:#5f6b85;--tx4:#636d86;--grid:#e3e6f0;
   --ac:#6d4fd8;--ac2:#5b5bd6;--ac3:#4338ca;--ac4:#4c3aa8;--ac5:#4f46e5;--logo2:#2563eb;
   --warn-bg:#fff7e0;--warn-bd:#e2a33b;--info-bg:#eaf2fd;--info-bd:#b7d0f2;color-scheme:light}
 /* Seasons: xuân / hạ / thu / đông (mặc định = tím gốc) */
@@ -430,7 +433,6 @@ span.gap-over,span.gap-under{padding:2px 6px;display:inline-block}
 :root[data-theme="light"][data-season="autumn"]{--ac:#c2410c;--ac4:#9a3412;--logo2:#b45309}
 :root[data-theme="light"][data-season="winter"]{--ac:#0369a1;--ac4:#075985;--logo2:#4338ca}
 body{transition:background .25s,color .25s}
-#topbar{background:linear-gradient(90deg,var(--surf),var(--surf) 55%,color-mix(in srgb,var(--ac) 9%,var(--surf)))}
 .logo span{color:var(--logo2)}
 .theme-wrap{position:relative}
 .theme-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:400;min-width:250px;
@@ -504,34 +506,25 @@ body{transition:background .25s,color .25s}
 #lock button{width:100%;padding:9px;border:none;border-radius:8px;background:var(--ac3);color:#fff;font-weight:700;font-size:13px;cursor:pointer}
 #lock button:hover{background:var(--ac5)}
 /* ═══ SEASON THEMES: 4 mùa × sáng/tối (áp cho cả trang) ═══ */
-:root[data-theme="dark"][data-season="spring"]{--bg:#15101a;--surf0:#130e17;--surf:#1e1624;--surf2:#271d2e;--bd:#3b2b44;--bd2:#4a3555;--tx:#f6e9f0;--tx1:#e4d0dc;--tx2:#bda2b3;--tx3:#9c8095;--tx4:#836a7d;--grid:#2b2031;--ac:#f472b6;--ac2:#ec4899;--ac3:#be185d;--ac4:#fbcfe8;--ac5:#db2777;--logo2:#86efac;--warn-bg:#2a1d10;--warn-bd:#b45309;--info-bg:#20172b;--info-bd:#4a3566;--bg-fx:radial-gradient(900px 520px at 88% -12%,rgba(244,114,182,.17),transparent 62%),radial-gradient(700px 500px at -6% 18%,rgba(134,239,172,.07),transparent 60%)}
-:root[data-theme="dark"][data-season="summer"]{--bg:#0d1620;--surf0:#0b131b;--surf:#142130;--surf2:#1b2c3e;--bd:#26405a;--bd2:#31506f;--tx:#eaf3fb;--tx1:#d3e2ef;--tx2:#9fb7cc;--tx3:#7f99b0;--tx4:#66809a;--grid:#1d3043;--ac:#fbbf24;--ac2:#f59e0b;--ac3:#b45309;--ac4:#fde68a;--ac5:#d97706;--logo2:#38bdf8;--warn-bg:#2a2208;--warn-bd:#b45309;--info-bg:#0f2236;--info-bd:#1f4666;--bg-fx:radial-gradient(900px 520px at 90% -15%,rgba(251,191,36,.19),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(56,189,248,.10),transparent 60%)}
-:root[data-theme="dark"][data-season="autumn"]{--bg:#16100c;--surf0:#130d0a;--surf:#20160f;--surf2:#2a1d14;--bd:#403023;--bd2:#51392a;--tx:#f7ece1;--tx1:#e6d3c0;--tx2:#bda58f;--tx3:#9b836e;--tx4:#82695a;--grid:#2e2218;--ac:#fb923c;--ac2:#f97316;--ac3:#c2410c;--ac4:#fed7aa;--ac5:#ea580c;--logo2:#fbbf24;--warn-bg:#2d1c08;--warn-bd:#b45309;--info-bg:#241a10;--info-bd:#5a3f26;--bg-fx:radial-gradient(900px 520px at 90% -12%,rgba(249,115,22,.18),transparent 62%),radial-gradient(700px 500px at -6% 16%,rgba(234,179,8,.08),transparent 60%)}
-:root[data-theme="dark"][data-season="winter"]{--bg:#0a121c;--surf0:#09101a;--surf:#111c2b;--surf2:#182739;--bd:#233a52;--bd2:#2e4b69;--tx:#e8f2fc;--tx1:#cfe0f0;--tx2:#9db6cd;--tx3:#7d97b0;--tx4:#637f9a;--grid:#1a2b3e;--ac:#38bdf8;--ac2:#0ea5e9;--ac3:#0369a1;--ac4:#bae6fd;--ac5:#0284c7;--logo2:#a5b4fc;--warn-bg:#231d0a;--warn-bd:#b45309;--info-bg:#0e2236;--info-bd:#1f4a6e;--bg-fx:radial-gradient(900px 520px at 88% -12%,rgba(56,189,248,.17),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(165,180,252,.09),transparent 60%)}
-:root[data-theme="light"][data-season="spring"]{--bg:#fff4f8;--surf0:#fde9f1;--surf:#ffffff;--surf2:#fff0f6;--bd:#f4d4e2;--bd2:#e9bcd0;--tx:#3b2030;--tx1:#52303f;--tx2:#6e4a5c;--tx3:#85606f;--tx4:#98727f;--grid:#f6e0ea;--ac:#be185d;--ac2:#db2777;--ac3:#be185d;--ac4:#9d174d;--ac5:#9d174d;--logo2:#047857;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#fde9f4;--info-bd:#f2c2d9;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(244,114,182,.24),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(110,231,183,.20),transparent 60%)}
-:root[data-theme="light"][data-season="summer"]{--bg:#fffaea;--surf0:#fdf0c9;--surf:#ffffff;--surf2:#fff7de;--bd:#f0e0b0;--bd2:#e5cf93;--tx:#33291a;--tx1:#4a3c24;--tx2:#665334;--tx3:#7d6a48;--tx4:#917d5a;--grid:#f3e8c6;--ac:#b45309;--ac2:#d97706;--ac3:#b45309;--ac4:#92400e;--ac5:#92400e;--logo2:#0369a1;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#e7f3fc;--info-bd:#b4d6ef;--bg-fx:radial-gradient(900px 520px at 92% -10%,rgba(251,191,36,.32),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(56,189,248,.18),transparent 60%)}
-:root[data-theme="light"][data-season="autumn"]{--bg:#fff5ea;--surf0:#fbe6d0;--surf:#ffffff;--surf2:#fff1e2;--bd:#efd3b6;--bd2:#e2bc98;--tx:#3a281a;--tx1:#523923;--tx2:#6f5238;--tx3:#85694e;--tx4:#987d62;--grid:#f3e0cc;--ac:#c2410c;--ac2:#ea580c;--ac3:#c2410c;--ac4:#9a3412;--ac5:#9a3412;--logo2:#a16207;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#fdeedd;--info-bd:#f0c9a2;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(249,115,22,.24),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(234,179,8,.16),transparent 60%)}
-:root[data-theme="light"][data-season="winter"]{--bg:#eff6fd;--surf0:#dfeaf6;--surf:#ffffff;--surf2:#f1f7fd;--bd:#d0e0ef;--bd2:#b8cfe4;--tx:#1b2b3d;--tx1:#2c4259;--tx2:#46607a;--tx3:#5d7791;--tx4:#7089a1;--grid:#dde9f4;--ac:#0369a1;--ac2:#0284c7;--ac3:#0369a1;--ac4:#075985;--ac5:#075985;--logo2:#4338ca;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#e4f1fc;--info-bd:#b4d3ef;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(56,189,248,.26),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(129,140,248,.15),transparent 60%)}
+:root[data-theme="dark"][data-season="spring"]{--bg:#15101a;--surf0:#130e17;--surf:#1e1624;--surf2:#271d2e;--bd:#3b2b44;--bd2:#4a3555;--tx:#f6e9f0;--tx1:#e4d0dc;--tx2:#bda2b3;--tx3:#9c8095;--tx4:#9a8394;--grid:#2b2031;--ac:#f472b6;--ac2:#ec4899;--ac3:#be185d;--ac4:#fbcfe8;--ac5:#db2777;--logo2:#86efac;--warn-bg:#2a1d10;--warn-bd:#b45309;--info-bg:#20172b;--info-bd:#4a3566;--bg-fx:radial-gradient(900px 520px at 88% -12%,rgba(244,114,182,.17),transparent 62%),radial-gradient(700px 500px at -6% 18%,rgba(134,239,172,.07),transparent 60%)}
+:root[data-theme="dark"][data-season="summer"]{--bg:#0d1620;--surf0:#0b131b;--surf:#142130;--surf2:#1b2c3e;--bd:#26405a;--bd2:#31506f;--tx:#eaf3fb;--tx1:#d3e2ef;--tx2:#9fb7cc;--tx3:#7f99b0;--tx4:#7e95ab;--grid:#1d3043;--ac:#fbbf24;--ac2:#f59e0b;--ac3:#b45309;--ac4:#fde68a;--ac5:#d97706;--logo2:#38bdf8;--warn-bg:#2a2208;--warn-bd:#b45309;--info-bg:#0f2236;--info-bd:#1f4666;--bg-fx:radial-gradient(900px 520px at 90% -15%,rgba(251,191,36,.19),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(56,189,248,.10),transparent 60%)}
+:root[data-theme="dark"][data-season="autumn"]{--bg:#16100c;--surf0:#130d0a;--surf:#20160f;--surf2:#2a1d14;--bd:#403023;--bd2:#51392a;--tx:#f7ece1;--tx1:#e6d3c0;--tx2:#bda58f;--tx3:#9b836e;--tx4:#998375;--grid:#2e2218;--ac:#fb923c;--ac2:#f97316;--ac3:#c2410c;--ac4:#fed7aa;--ac5:#ea580c;--logo2:#fbbf24;--warn-bg:#2d1c08;--warn-bd:#b45309;--info-bg:#241a10;--info-bd:#5a3f26;--bg-fx:radial-gradient(900px 520px at 90% -12%,rgba(249,115,22,.18),transparent 62%),radial-gradient(700px 500px at -6% 16%,rgba(234,179,8,.08),transparent 60%)}
+:root[data-theme="dark"][data-season="winter"]{--bg:#0a121c;--surf0:#09101a;--surf:#111c2b;--surf2:#182739;--bd:#233a52;--bd2:#2e4b69;--tx:#e8f2fc;--tx1:#cfe0f0;--tx2:#9db6cd;--tx3:#7d97b0;--tx4:#7891aa;--grid:#1a2b3e;--ac:#38bdf8;--ac2:#0ea5e9;--ac3:#0369a1;--ac4:#bae6fd;--ac5:#0284c7;--logo2:#a5b4fc;--warn-bg:#231d0a;--warn-bd:#b45309;--info-bg:#0e2236;--info-bd:#1f4a6e;--bg-fx:radial-gradient(900px 520px at 88% -12%,rgba(56,189,248,.17),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(165,180,252,.09),transparent 60%)}
+:root[data-theme="light"][data-season="spring"]{--bg:#fff4f8;--surf0:#fde9f1;--surf:#ffffff;--surf2:#fff0f6;--bd:#f4d4e2;--bd2:#e9bcd0;--tx:#3b2030;--tx1:#52303f;--tx2:#6e4a5c;--tx3:#85606f;--tx4:#896572;--grid:#f6e0ea;--ac:#be185d;--ac2:#db2777;--ac3:#be185d;--ac4:#9d174d;--ac5:#9d174d;--logo2:#047857;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#fde9f4;--info-bd:#f2c2d9;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(244,114,182,.24),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(110,231,183,.20),transparent 60%)}
+:root[data-theme="light"][data-season="summer"]{--bg:#fffaea;--surf0:#fdf0c9;--surf:#ffffff;--surf2:#fff7de;--bd:#f0e0b0;--bd2:#e5cf93;--tx:#33291a;--tx1:#4a3c24;--tx2:#665334;--tx3:#7d6a48;--tx4:#806e4e;--grid:#f3e8c6;--ac:#b45309;--ac2:#d97706;--ac3:#b45309;--ac4:#92400e;--ac5:#92400e;--logo2:#0369a1;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#e7f3fc;--info-bd:#b4d6ef;--bg-fx:radial-gradient(900px 520px at 92% -10%,rgba(251,191,36,.32),transparent 62%),radial-gradient(700px 500px at -6% 12%,rgba(56,189,248,.18),transparent 60%)}
+:root[data-theme="light"][data-season="autumn"]{--bg:#fff5ea;--surf0:#fbe6d0;--surf:#ffffff;--surf2:#fff1e2;--bd:#efd3b6;--bd2:#e2bc98;--tx:#3a281a;--tx1:#523923;--tx2:#6f5238;--tx3:#85694e;--tx4:#836a52;--grid:#f3e0cc;--ac:#c2410c;--ac2:#ea580c;--ac3:#c2410c;--ac4:#9a3412;--ac5:#9a3412;--logo2:#a16207;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#fdeedd;--info-bd:#f0c9a2;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(249,115,22,.24),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(234,179,8,.16),transparent 60%)}
+:root[data-theme="light"][data-season="winter"]{--bg:#eff6fd;--surf0:#dfeaf6;--surf:#ffffff;--surf2:#f1f7fd;--bd:#d0e0ef;--bd2:#b8cfe4;--tx:#1b2b3d;--tx1:#2c4259;--tx2:#46607a;--tx3:#59728c;--tx4:#5c7289;--grid:#dde9f4;--ac:#0369a1;--ac2:#0284c7;--ac3:#0369a1;--ac4:#075985;--ac5:#075985;--logo2:#4338ca;--warn-bg:#fff4dc;--warn-bd:#e2a33b;--info-bg:#e4f1fc;--info-bd:#b4d3ef;--bg-fx:radial-gradient(900px 520px at 90% -10%,rgba(56,189,248,.26),transparent 62%),radial-gradient(700px 500px at -6% 14%,rgba(129,140,248,.15),transparent 60%)}
 :root[data-season="winter"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><g fill='%2338bdf8' fill-opacity='.30'><path d='M300 60l15-36 15 36zM322 60l19-48 19 48zM362 60l13-32 13 32zM392 60l18-42 18 42zM430 60l12-26 12 26zM456 60l17-40 17 40z'/></g><g fill='%2338bdf8' fill-opacity='.55'><circle cx='250' cy='14' r='2'/><circle cx='275' cy='34' r='1.5'/><circle cx='345' cy='8' r='1.8'/><circle cx='420' cy='18' r='2'/><circle cx='488' cy='12' r='1.6'/><circle cx='505' cy='40' r='2'/><circle cx='225' cy='42' r='1.3'/></g></svg>")}
 :root[data-season="autumn"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><g fill='%23f97316' fill-opacity='.38'><path d='M300 46c-8-12 0-24 14-28 5 14 0 26-14 28z'/><path d='M360 30c-7-10 0-20 12-24 4 12 0 21-12 24z'/><path d='M420 50c-8-12 0-24 14-28 5 14 0 26-14 28z'/><path d='M470 24c-7-10 0-20 12-24 4 12 0 21-12 24z'/></g><g fill='%23eab308' fill-opacity='.34'><path d='M335 56c-6-9 0-17 10-20 3 10 0 18-10 20z'/><path d='M395 22c-6-9 0-17 10-20 3 10 0 18-10 20z'/><path d='M500 52c-6-9 0-17 10-20 3 10 0 18-10 20z'/></g></svg>")}
 :root[data-season="spring"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><path d='M250 58C330 52 390 40 450 22S510 8 520 4' stroke='%23a16207' stroke-opacity='.35' stroke-width='2.5' fill='none'/><g fill='%23f472b6' fill-opacity='.55'><circle cx='320' cy='46' r='6'/><circle cx='372' cy='38' r='7'/><circle cx='420' cy='26' r='6'/><circle cx='462' cy='20' r='7'/><circle cx='500' cy='9' r='6'/></g><g fill='%23fde68a' fill-opacity='.8'><circle cx='320' cy='46' r='2'/><circle cx='372' cy='38' r='2.2'/><circle cx='420' cy='26' r='2'/><circle cx='462' cy='20' r='2.2'/><circle cx='500' cy='9' r='2'/></g><g fill='%2334d399' fill-opacity='.4'><ellipse cx='345' cy='50' rx='7' ry='3'/><ellipse cx='445' cy='30' rx='7' ry='3'/></g></svg>")}
 :root[data-season="summer"] #tab-bar::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 60' preserveAspectRatio='xMaxYMid slice'><g stroke='%23fbbf24' stroke-opacity='.45' stroke-width='2' stroke-linecap='round'><path d='M470 4v6M470 30v6M448 20h6M486 20h6M454 6l4 4M482 30l4 4M486 6l-4 4M454 34l4-4'/></g><circle cx='470' cy='20' r='9' fill='%23fbbf24' fill-opacity='.55'/><path d='M250 50q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0' stroke='%2338bdf8' stroke-opacity='.5' stroke-width='2' fill='none'/><path d='M250 57q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0' stroke='%2338bdf8' stroke-opacity='.3' stroke-width='2' fill='none'/></svg>")}
 
-body{background-image:var(--bg-fx,none);background-attachment:fixed;background-repeat:no-repeat}
-#topbar{background:var(--surf)}
-:root[data-season] #topbar{background:linear-gradient(90deg,var(--surf) 40%,color-mix(in srgb,var(--ac) 16%,var(--surf)))}
 #tab-bar{position:relative}
 #tab-bar::before{content:'';position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;background-position:right center;background-size:auto 100%;opacity:1;z-index:0}
 #tab-bar>*{position:relative;z-index:1}
 #sticky-header{box-shadow:0 2px 14px rgba(0,0,0,.18)}
 :root[data-season] #tab-bar{background:color-mix(in srgb,var(--surf0) 92%,var(--ac))}
 :root[data-season] .tab-btn.active{border-bottom-width:3px;color:var(--ac)}
-:root[data-season] .kpi,:root[data-season] .cbox,:root[data-season] .twrap{border-radius:14px;box-shadow:0 1px 0 color-mix(in srgb,var(--ac) 8%,transparent),0 6px 18px rgba(0,0,0,.10)}
-:root[data-season] .kpi{transition:transform .15s,box-shadow .15s}
-:root[data-season] .kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--ac) 20%,transparent)}
-:root[data-season] .st{color:var(--ac4)}
-:root[data-season] .st::before{content:'';width:4px;height:12px;border-radius:2px;background:var(--ac);margin-right:8px;display:inline-block;vertical-align:-1px}
-:root[data-season] .st::after{background:linear-gradient(90deg,var(--bd),transparent)}
 :root[data-season] .infobox,:root[data-season] .disclaimer{border-radius:12px}
 :root[data-season] thead th{background:color-mix(in srgb,var(--surf) 90%,var(--ac))}
 :root[data-season] .logo{letter-spacing:.2px}
@@ -834,6 +827,165 @@ body.no-pony #pony{display:none}
 }
 @media print{#pl-tip,#pl-side{display:none!important}}
 
+/* ═══ v30 · giao diện gọn: màu chỉ dùng khi có nghĩa, số canh thẳng cột ═══ */
+:root{--c-rev:#338ced;--c-spend:#e76624;--c-eff:#00a888;--c-mute:#8593a6;--c-alt1:#e24d8b;--c-alt2:#9887ef;--c-es:#e76624;--c-it:#00a888;--good:#4ade80;--bad:#f87171}
+:root[data-theme="light"]{--c-rev:#257de0;--c-spend:#f47230;--c-eff:#00b894;--c-mute:#8a96a8;--c-alt1:#ee7fac;--c-alt2:#6a4ce2;--c-es:#f47230;--c-it:#00b894;--good:#15803d;--bad:#b91c1c}
+body{font-size:14px}
+table,.sv,.sp{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+button,input,select,textarea{font-family:inherit}
+:where(button,a,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;flex:none}
+/* đầu trang */
+#sticky-header{box-shadow:none}
+#topbar{background:var(--surf);padding:9px 20px;gap:10px 12px}
+.logo{font-size:17px;font-weight:750;margin-right:6px}
+.logo,.logo span{color:var(--tx)}
+.btn-settings{color:var(--tx2);border-color:transparent;padding:0;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.btn-settings:hover{background:var(--surf2);border-color:var(--bd2);color:var(--tx)}
+.tab-btn{font-size:13.5px;font-weight:550;letter-spacing:0;color:var(--tx2);padding:11px 13px}
+.tab-btn:hover{color:var(--tx)}
+.tab-btn.active{font-weight:650}
+:root[data-season] .tab-btn.active{border-bottom-width:2px;color:var(--tx)}
+.dp,.dp-more,.filter-btn,.xmas-month-btn,.theme-menu button{font-size:12.5px;font-weight:550;border-radius:7px}
+.wow-toggle,#prev-mode,#ccy-sel{height:32px;font-size:12.5px;font-weight:550;border-radius:8px}
+.wow-toggle.active,:root[data-theme="light"] .wow-toggle.active{background:var(--surf2);color:var(--tx);border-color:var(--bd2)}
+.wow-toggle .toggle-dot{width:24px;height:14px;border-radius:7px;position:relative}
+.wow-toggle .toggle-dot::after{content:'';position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .15s}
+.wow-toggle.active .toggle-dot::after{transform:translateX(10px)}
+#status-bar{font-size:12px;color:var(--tx3)}.dot{animation:none}
+.theme-menu .tm-lbl,.dp-menu .tm-lbl{text-transform:none;letter-spacing:0;font-size:12px;font-weight:550}
+@media(min-width:761px){
+  .date-pills{background:var(--surf2);border:1px solid var(--bd);border-radius:9px;padding:2px;gap:1px}
+  .date-pills>.dp,.dp-more{border-color:transparent;padding:5px 10px}
+  .date-pills>.dp:hover,.dp-more:hover{color:var(--tx)}
+  .dp-more.active,.date-pills>.dp.active{background:var(--ac3);color:#fff}
+  .wow-toggle{border-radius:8px 0 0 8px;margin-right:-13px}#prev-mode{border-radius:0 8px 8px 0}
+}
+/* dòng nguồn số liệu */
+.meta-row{display:flex;flex-wrap:wrap;gap:2px 28px;margin-bottom:12px}
+.src-bar,.cmp-bar{margin:0;font-size:13px;color:var(--tx3)}
+.src-bar b,.cmp-bar b{color:var(--tx1);font-weight:600}
+.cmp-bar{padding:0;border:0;background:none}
+.src-bar.warn,.cmp-bar.warn{flex-basis:100%;padding:9px 12px;border:1px solid var(--warn-bd);border-radius:8px;background:var(--warn-bg);color:var(--tx)}
+.dl-g{color:var(--good)}.dl-b{color:var(--bad)}
+/* tiêu đề khối */
+.section{margin-bottom:28px}.g2,.g3{gap:20px;margin-bottom:28px}
+.st{font-size:16px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--tx);margin-bottom:10px;gap:4px;line-height:1.35}
+.st::after{display:none}
+.ctitle{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx1)}
+.tip-btn{width:20px;height:20px;font:600 12px/1 inherit;font-family:inherit}
+.infobox{font-size:13px;color:var(--tx2);background:var(--surf2);border-color:var(--bd)}
+:root[data-theme="light"] .infobox{color:var(--tx2);background:var(--surf2);border-color:var(--bd)}
+.disclaimer.min,:root[data-theme="light"] .disclaimer.min{background:none;border:0;padding:0;margin-bottom:14px;gap:7px}
+.disclaimer.min strong,:root[data-theme="light"] .disclaimer.min strong{font-size:13px;font-weight:550;color:var(--tx3)}
+.disclaimer.min strong::after{content:' · Xem giải thích';color:var(--ac);opacity:1}
+.disclaimer.min .di{display:none}
+.disclaimer p{font-size:13px}
+/* ô chỉ số: một bảng chung, chia bằng đường mảnh */
+.kpi-grid{gap:1px;background:var(--surf);border:1px solid var(--bd);border-radius:10px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin-bottom:20px}
+.kpi{border:0;border-radius:0;box-shadow:0 0 0 1px var(--bd);padding:13px 16px 14px}
+.kpi,.kpi.green,.kpi.red,.kpi.blue,.kpi.pink,.kpi.warn,:root[data-theme="light"] .kpi:is(.green,.red,.blue,.pink,.warn){background:var(--surf)}
+.kpi .val,.kpi:is(.green,.blue,.pink,.warn) .val,:root[data-theme="light"] .kpi:is(.green,.blue,.pink,.warn) .val{color:var(--tx)}
+.kpi.red .val,:root[data-theme="light"] .kpi.red .val{color:var(--bad)}
+.kpi .lbl{font-size:13px;letter-spacing:0;text-transform:none;color:var(--tx2);margin-bottom:6px}
+.kpi:has(.dl) .lbl{padding-right:58px}
+.kpi .val{font-weight:700;letter-spacing:-.01em;font-size:min(23px,13cqi)}
+.kpi .val .dl{position:absolute;top:14px;right:14px;margin:0;font-size:12.5px;font-weight:600;letter-spacing:0}
+.kpi .sub{font-size:12px;color:var(--tx3);margin-top:5px;line-height:1.4}
+#pl-kpis .kpi.warn{background:var(--warn-bg)}#pl-kpis .kpi.warn .val{color:#fb923c}
+:root[data-theme="light"] #pl-kpis .kpi.warn .val{color:#c2410c}
+.kpi-more{margin:0}.kpi-more summary{font-size:13px;padding:10px 0}
+/* Overview */
+.ov-top{display:grid;gap:20px;margin-bottom:28px}
+.ov-top .kpi-grid,.ov-top .cbox{margin:0}
+#ov-kpis .kpi.hero{padding:13px 16px 14px}
+#ov-kpis .kpi.hero .val{font-size:min(28px,14cqi)}
+.ov-chart{position:relative;display:flex;flex-direction:column}
+.ov-chart .chart-container-lg{flex:1;min-height:320px}
+@media(min-width:761px){.ov-chart #ov-market-filter{position:absolute;top:10px;right:14px;margin:0}.ov-chart .ctitle{padding-right:240px}}
+@media(min-width:1200px){.ov-top{grid-template-columns:minmax(400px,33%) minmax(0,1fr)}#ov-kpis.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ov-kpis .kpi.hero,#ov-kpis .kpi:not(.hero){grid-column:span 1}#ov-kpis-more.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-mk{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.gap-grid{text-align:left;padding:4px 0 14px}
+/* khối, bảng */
+.cbox,.twrap,.hc,.pl-ctl,.creative-detail-box{border-radius:10px;border-color:var(--bd)}
+.twrap{scrollbar-gutter:auto;margin-bottom:20px}
+table{font-size:13px}
+thead th,:root[data-season] thead th,#sticky-table-header-host th{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx2);background:var(--surf2)}
+#sticky-table-header-host{background:var(--surf2);box-shadow:none}
+tbody tr{border-bottom-color:var(--bd)}
+tbody tr:hover,:root[data-theme="light"] tbody tr:hover{background:color-mix(in srgb,var(--surf2) 60%,var(--surf))}
+tr.tr-total td{border-bottom-width:1px}
+.creative-sort{font-weight:600}
+@media(min-width:761px){.nc{text-align:right!important}.nc .dl{display:block;margin:1px 0 0;font-size:12px;font-weight:600}}
+@media(max-width:760px){.twrap:not(.has-responsive-cards) .nc{text-align:right}}
+.badge{font-weight:600;font-size:12px;padding:0;background:none!important;color:var(--tx1)!important}
+.b-es::before,.b-it::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c-es)}.b-it::before{background:var(--c-it)}
+.creative-status,.creative-ad-status{border-radius:6px;font-size:12px;font-weight:600;padding:3px 7px}
+.product-id-link,.image-modal-link{color:var(--ac)}
+/* tỷ trọng */
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:6px 10px;align-items:baseline;padding:9px 0;font-size:13.5px}
+.srow+.srow{border-top:1px solid var(--bd)}
+.sn{color:var(--tx1);overflow-wrap:anywhere}.sv{font-weight:600;color:var(--tx);text-align:right}.sp{color:var(--tx2);text-align:right}
+.sb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surf2);overflow:hidden}.sb i{display:block;height:100%;border-radius:4px}
+.share-empty{padding:18px 0;color:var(--tx3);font-size:13px}
+.pbar{display:flex;gap:2px;height:30px;margin:2px 0 16px}.pbar i{min-width:3px;border-radius:3px}
+.pkey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 20px}
+.pkey dt{font-size:13px;color:var(--tx2);display:flex;align-items:baseline}.pkey dd{margin-top:3px;font-size:17px;font-weight:650;color:var(--tx)}
+.pkey dd span{font-size:13px;font-weight:500;color:var(--tx3);margin-left:8px}
+[data-share="types"] .srow{grid-template-columns:minmax(0,1fr) 52px 92px 62px}
+.srow-h{color:var(--tx3);font-size:12.5px;padding-top:0}.srow-h span:not(:first-child){text-align:right}
+.share-scroll{max-height:470px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin}
+/* hai khối cạnh nhau cao bằng nhau */
+.g2 .cbox,.g2 .twrap{margin-bottom:0}
+@media(min-width:1000px){.g2>div:not(.cbox){display:flex;flex-direction:column}.g2>div>.cbox{flex:1}.g2>div>.cbox{display:flex;flex-direction:column}.g2>div>.cbox>.chart-container{position:relative;flex:1 1 280px;height:auto}.g2>div>.cbox>.chart-container>canvas{position:absolute;inset:0}
+.g2-l{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.g2>div>.cbox+.st{margin-top:18px}
+#ch-st-market .srow{padding:18px 0;font-size:15px}#ch-st-market .sv{font-size:20px}#ch-st-market .sb{height:12px}
+}
+.badge:not(:last-child){margin-right:9px}.b-khác::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c-mute)}
+.pf-btn{font-size:12px!important}
+.kpi .na-badge{position:static;display:inline-block;margin-bottom:5px;background:var(--warn-bg);color:var(--tx1);border:1px solid var(--warn-bd);font-size:11.5px;font-weight:600}
+@media(min-width:1200px){#xmas-forecast-kpis{grid-template-columns:repeat(20,minmax(0,1fr))}#xmas-forecast-kpis .kpi{grid-column:span 5}#xmas-forecast-kpis .kpi:nth-child(n+5){grid-column:span 4}}
+.pl-rl small{display:block;padding-right:40px;line-height:1.45}
+/* bộ lọc, nhóm creative, cây campaign */
+.m-filter-btn{font-size:13px;height:34px}
+.creative-controls select,.creative-controls input,.filter-bar input[type=text],.filter-bar input[type=date]{height:34px;font-size:13px;border-radius:8px}
+.creative-export{height:34px;font-size:13px;border-radius:8px;font-weight:600}
+.metric-filter-title{text-transform:none;letter-spacing:0;font-size:13px}.metric-filter-field,.pi-filter-label{font-size:12.5px}
+.creative-group-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+@media(max-width:760px){.creative-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xmas-field{font-size:12.5px}@media(min-width:761px){.xmas-field input{width:210px}}
+:root[data-theme="light"] .creative-status.off{background:#fee4e2;color:#b42318}:root[data-theme="light"] .creative-status.retest{background:#fff1d6;color:#8a5a0a}:root[data-theme="light"] .creative-status.unclassified{background:#f1e8fb;color:#6b21a8}
+.creative-group-card{font-size:12.5px;line-height:1.35;display:flex;flex-direction:column;color:var(--tx2)}
+.creative-group-card strong{margin:auto 0 1px;padding-top:6px;font-size:20px;font-weight:700}
+.creative-group-card.active,:root[data-theme="light"] .creative-group-card.active,.xmas-scale-card.active,:root[data-theme="light"] .xmas-scale-card.active{background:var(--surf2);border-color:var(--ac)}
+.creative-more,.metric-filter-clear,#ov-settings{border-color:var(--bd2);color:var(--tx1)}
+.creative-more:hover{background:var(--surf2)}
+.creative-detail-box{background:var(--surf);border-color:var(--bd2)}.creative-detail-controls label{background:var(--surf2);font-size:13px}
+.roas-alert{border:1px solid var(--bd);background:var(--surf);font-size:13px}
+.roas-alert .ra-head>strong{font-size:14px;font-weight:600}.roas-alert .ra-note,.roas-alert details summary{font-size:12.5px}
+.roas-alert .ra-item{border-top:1px solid var(--bd)}
+.rg{border-radius:6px;font-weight:600;border:0;font-size:12px}
+.hc .hs{font-size:12px}.hc .hi i{font-size:12px}
+@media(min-width:1000px){.hc .hm{display:grid;grid-template-columns:1.5fr 1.5fr repeat(4,1fr);gap:2px 12px}}
+.todo-list{border-radius:8px}
+#lock .lock-ico{display:flex;justify-content:center;color:var(--tx2)}#lock .lock-ico .ic{width:26px;height:26px}#lock .lock-title{color:var(--tx)}
+@media(max-width:760px){
+  #topbar{padding:8px 10px}
+  #nav-btn,#refresh-btn,#todo-btn{color:var(--tx);border:1px solid var(--bd2);background:var(--surf2)}
+  .st{font-size:15.5px}.section,.g2,.ov-top{margin-bottom:22px}.g2>div>.cbox+.st{margin-top:22px}
+  .kpi,#ov-kpis .kpi.hero{padding:11px 12px 12px}.kpi-grid,#ov-kpis.kpi-grid,.kpi-grid#pl-kpis{gap:1px}
+  #ov-kpis .kpi.hero .val{font-size:min(23px,14cqi)}
+  .kpi .val .dl{top:12px;right:10px}.kpi:has(.dl) .lbl{padding-right:50px}
+  .kpi-grid:not([id^=ov-])>.kpi:last-child:nth-child(odd){grid-column:1/-1}
+  .share-scroll{max-height:none}
+  .meta-row{display:block}.meta-row>*+*{margin-top:2px}
+  .pkey{grid-template-columns:minmax(0,1fr);gap:0}.pkey>div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid var(--bd)}.pkey dd{margin:0;font-size:14.5px;text-align:right;white-space:nowrap}.pkey dd span{display:inline-block;min-width:50px}
+  #nav-tools .btn-settings{gap:8px;justify-content:flex-start;padding:0 12px;border:1px solid var(--bd2)}
+  .ov-chart .chart-container-lg{min-height:250px;flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(min-width:1200px) and (max-width:1420px){#topbar{gap:8px;padding:8px 14px}.logo{margin-right:0}.date-pills>.dp,.dp-more{padding:5px 7px}#prev-mode{width:112px}.btn-settings{width:30px}#status-bar{flex:1 1 40px;min-width:0;justify-content:flex-end}#st-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 <script>
 (function(){try{var p=JSON.parse(localStorage.getItem('amor_theme_v1')||'{}');
@@ -849,7 +1001,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 <canvas id="season-fx" aria-hidden="true"></canvas>
 <div id="lock" class="hidden">
   <form onsubmit="submitLock(event)" autocomplete="off">
-    <div class="lock-ico">🔒</div>
+    <div class="lock-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
     <div class="lock-title">Amor1970s Dashboard</div>
     <p id="lock-msg">Nhập mật khẩu để xem dữ liệu</p>
     <input type="password" id="lock-input" placeholder="Mật khẩu" autocomplete="current-password" aria-label="Mật khẩu dashboard">
@@ -862,12 +1014,12 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
   <div id="ov-actions">
     <button type="button" onclick="retryDashboard()">Thử lại</button>
   </div>
-  <button id="ov-settings" type="button" onclick="ov(false);openSettings()">⚙ Cài đặt URL Web App</button>
+  <button id="ov-settings" type="button" onclick="ov(false);openSettings()">Cài đặt URL Web App</button>
 </div>
 
 <div id="settings-modal">
   <div class="modal-box">
-    <h3>⚙️ Cài đặt Dashboard</h3>
+    <h3>Cài đặt Dashboard</h3>
     <label>GAS Web App URL</label>
     <input type="text" id="inp-url" placeholder="https://script.google.com/macros/s/.../exec">
     <div style="font-size:11px;color:var(--tx4);margin-bottom:14px">
@@ -962,7 +1114,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 <div id="sticky-header">
 <div id="nav-backdrop" onclick="toggleNav(false)"></div>
 <div id="topbar">
-  <button id="nav-btn" type="button" onclick="toggleNav()" aria-label="Mở menu">☰</button>
+  <button id="nav-btn" type="button" onclick="toggleNav()" aria-label="Mở menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div id="nav-title"></div>
   <select id="m-range" onchange="phoneRange(this.value)" aria-label="Khung thời gian">
     <option value="today">Hôm nay</option><option value="yesterday">Hôm qua</option><option value="3">3 ngày qua</option>
@@ -1008,14 +1160,8 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
   </div>
   <button class="wow-toggle" id="wow-btn" onclick="toggleWoW()" title="So sánh vs kỳ trước">
     <span class="toggle-dot"></span>
-    vs Kỳ trước
+    So sánh
   </button>
-  <div class="ccy-wrap" id="ccy-wrap">
-    <select id="ccy-sel" onchange="setCurrency(this.value)" title="Tiền tệ hiển thị" aria-label="Tiền tệ hiển thị">
-      <option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="VND">₫ VND</option>
-    </select>
-    <span id="ccy-note"></span>
-  </div>
   <select id="prev-mode" onchange="setPrevMode(this.value)" title="Chọn kỳ để so sánh">
     <option value="auto">So với: Tự động</option>
     <option value="period">Kỳ liền trước (cùng độ dài)</option>
@@ -1023,13 +1169,19 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <option value="month">Tháng trước (cùng kỳ)</option>
     <option value="quarter">Quý trước (cùng kỳ)</option>
   </select>
+  <div class="ccy-wrap" id="ccy-wrap">
+    <select id="ccy-sel" onchange="setCurrency(this.value)" title="Tiền tệ hiển thị" aria-label="Tiền tệ hiển thị">
+      <option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="VND">₫ VND</option>
+    </select>
+    <span id="ccy-note"></span>
+  </div>
   <div id="status-bar">
     <span class="dot"></span>
     <span id="st-txt">Chờ...</span>
   </div>
-  <button type="button" class="btn-settings bell" id="todo-btn" onclick="toggleTodo(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="todo-pop" title="Ad cần xem hôm nay">🔔<span id="todo-badge" hidden></span></button>
+  <button type="button" class="btn-settings bell" id="todo-btn" onclick="toggleTodo(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="todo-pop" title="Ad cần xem hôm nay" aria-label="Ad cần xem hôm nay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="todo-badge" hidden></span></button>
   <div class="theme-wrap">
-    <button class="btn-settings" id="theme-btn" onclick="toggleThemeMenu(event)" title="Giao diện: sáng/tối, mùa">🎨</button>
+    <button class="btn-settings" id="theme-btn" onclick="toggleThemeMenu(event)" title="Giao diện: sáng/tối, mùa" aria-label="Giao diện"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
     <div class="theme-menu" id="theme-menu" onclick="event.stopPropagation()">
       <div class="tm-lbl">Chế độ</div>
       <div class="tm-row" id="tm-mode">
@@ -1058,9 +1210,9 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       </div>
     </div>
   </div>
-  <button class="btn-settings" id="refresh-btn" onclick="refreshLive()" title="Quét live ngay (bỏ qua snapshot 30 phút)">🔄</button>
-  <button class="btn-settings" id="lock-btn" onclick="lockDashboard()" title="Khóa dashboard / đăng xuất" style="display:none">🔒</button>
-  <button class="btn-settings" id="settings-btn" onclick="openSettings()" title="Cài đặt URL">⚙️</button>
+  <button class="btn-settings" id="refresh-btn" onclick="refreshLive()" title="Quét live ngay (bỏ qua snapshot 30 phút)" aria-label="Quét live ngay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L3.5 10M3.5 4.5V10H9M4 13a8 8 0 0 0 14.5 3.5l2-2.5M20.5 19.5V14H15"/></svg></button>
+  <button class="btn-settings" id="lock-btn" onclick="lockDashboard()" title="Khóa dashboard / đăng xuất" style="display:none" aria-label="Khóa dashboard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+  <button class="btn-settings" id="settings-btn" onclick="openSettings()" title="Cài đặt URL" aria-label="Cài đặt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
 </div>
 
 <div id="todo-pop" class="todo-pop" role="dialog" aria-label="Ad cần xem hôm nay" onclick="event.stopPropagation()">
@@ -1071,43 +1223,52 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
 
 <div id="tab-bar">
   <div class="nav-head"><b>Amor1970s</b><button type="button" onclick="toggleNav(false)" aria-label="Đóng menu">×</button></div>
-  <button class="tab-btn active" data-tab="overview">📈 Marketing Overview</button>
-  <button class="tab-btn" data-tab="forecast">🎄 Sales Forecast</button>
-  <button class="tab-btn" data-tab="plan">🗓️ Kế hoạch Q1</button>
-  <button class="tab-btn" data-tab="store">🛒 Store</button>
-  <button class="tab-btn" data-tab="products">🔬 Product Performance</button>
-  <button class="tab-btn" data-tab="facebook">📘 Facebook Ads</button>
-  <button class="tab-btn" data-tab="creative">🎯 Creative Performance</button>
-  <button class="tab-btn" data-tab="google">🔎 Google Ads</button>
+  <button class="tab-btn active" data-tab="overview">Marketing Overview</button>
+  <button class="tab-btn" data-tab="forecast">Sales Forecast</button>
+  <button class="tab-btn" data-tab="plan">Kế hoạch Q1</button>
+  <button class="tab-btn" data-tab="store">Store</button>
+  <button class="tab-btn" data-tab="products">Product Performance</button>
+  <button class="tab-btn" data-tab="facebook">Facebook Ads</button>
+  <button class="tab-btn" data-tab="creative">Creative Performance</button>
+  <button class="tab-btn" data-tab="google">Google Ads</button>
   <div id="nav-tools"></div>
 </div>
 </div>
 
 <div id="main">
-  <div id="src-bar" class="src-bar" style="display:none"></div>
-  <div id="cmp-bar" class="cmp-bar" style="display:none"></div>
+  <div class="meta-row"><div id="src-bar" class="src-bar" style="display:none"></div>
+  <div id="cmp-bar" class="cmp-bar" style="display:none"></div></div>
 
   <!-- TAB 1 — BUSINESS OVERVIEW -->
   <div class="tab-panel active" id="tab-overview">
-    <div id="ov-kpis" class="kpi-grid"></div>
-    <details class="kpi-more"><summary>Chi phí và khoản thu phụ</summary><div id="ov-kpis-more" class="kpi-grid"></div></details>
-    <div class="section">
-      <div class="st">Marketing performance theo ngày</div>
-      <div class="cbox">
-        <div id="ov-market-filter" class="filter-bar" style="margin-bottom:10px">
-          <span style="font-size:11px;color:var(--tx2);font-weight:600">Store market:</span>
-          <button class="filter-btn active" data-overview-market="all" onclick="setOverviewMarket('all')">🌍 Tất cả</button>
-          <button class="filter-btn" data-overview-market="ES" onclick="setOverviewMarket('ES')">🇪🇸 ES</button>
-          <button class="filter-btn" data-overview-market="IT" onclick="setOverviewMarket('IT')">🇮🇹 IT</button>
+    <div class="ov-top">
+      <div class="ov-nums">
+        <div id="ov-kpis" class="kpi-grid"></div>
+        <details class="kpi-more"><summary>Chi phí và khoản thu phụ</summary><div id="ov-kpis-more" class="kpi-grid"></div></details>
+      </div>
+      <div class="cbox ov-chart">
+        <div id="ov-market-filter" class="filter-bar">
+          <span style="font-size:12px;color:var(--tx2);font-weight:600">Store market:</span>
+          <button class="filter-btn active" data-overview-market="all" onclick="setOverviewMarket('all')">Tất cả</button>
+          <button class="filter-btn" data-overview-market="ES" onclick="setOverviewMarket('ES')">ES</button>
+          <button class="filter-btn" data-overview-market="IT" onclick="setOverviewMarket('IT')">IT</button>
         </div>
-        <div class="ctitle" id="ov-daily-title">Revenue · Ads Spend · Profit theo ngày</div>
+        <div class="ctitle"><span id="ov-daily-title">Revenue · Ads Spend · Profit theo ngày</span></div>
         <div class="infobox" style="margin-bottom:10px">Profit ước tính = Shopify Revenue − Ads Spend − <strong id="rt-f">30%</strong> fulfillment − <strong id="rt-x">7%</strong> chi phí cố định − chi phí GPT/Gemini (tỷ lệ chỉnh ở sheet ALL_CONFIG: COST_FULFILLMENT_PCT, COST_FIXED_PCT). Khi chọn riêng ES hoặc IT, chi phí AI được phân bổ theo tỷ trọng Shopify revenue của market đó trong từng ngày.</div>
         <div class="chart-container-lg"><canvas id="ch-ov-daily"></canvas></div>
       </div>
     </div>
     <div class="section">
+      <div class="st">Phân rã Shopify Revenue</div>
+      <div class="infobox">Shopify Revenue lấy từ tổng đơn Shopify. Các phần chi phí và profit bên dưới dùng cùng công thức Overview: Ads Spend + Profit + Fulfillment + API cost + Fixed costs. API cost/order = (GPT + Gemini) ÷ Shopify orders.</div>
+      <div class="cbox">
+        <div id="ov-revenue-donut-note" class="infobox" style="display:none"></div>
+        <div id="ov-revenue-donut-wrap"><div class="share" data-share="parts" id="ch-ov-revenue-donut"></div></div>
+      </div>
+    </div>
+    <div class="section">
       <div class="st">Hiệu quả theo Market — ES vs IT</div>
-      <div class="infobox">💱 <strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> được tính bằng <code>total_price</code> của đơn chia đều cho từng đơn vị item chính có đơn giá quy đổi trên $10 USD. Phụ kiện vẫn có thể xuất hiện trong thống kê item, nhưng không nhận phần revenue phân bổ. <strong>Attr.*</strong> là tổng Facebook + Google, số platform tự ghi nhận nên có thể trùng attribution giữa hai kênh.</div>
+      <div class="infobox"><strong>Shopify Order Revenue</strong> là tổng cấp đơn theo Shopify. <strong>Shopify Product Gross Sales</strong> được tính bằng <code>total_price</code> của đơn chia đều cho từng đơn vị item chính có đơn giá quy đổi trên $10 USD. Phụ kiện vẫn có thể xuất hiện trong thống kê item, nhưng không nhận phần revenue phân bổ. <strong>Attr.*</strong> là tổng Facebook + Google, số platform tự ghi nhận nên có thể trùng attribution giữa hai kênh.</div>
       <div id="ov-market-tbl" class="twrap"></div>
     </div>
     <div class="section">
@@ -1115,25 +1276,16 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div class="infobox">Attr.Revenue và Attr.Order dùng attribution của từng nền tảng; có thể trùng đơn, nên không cộng hai kênh để thay cho Shopify Order Revenue.</div>
       <div id="ov-channel-tbl" class="twrap"></div>
     </div>
-    <div class="section">
+    <div class="g2 ov-mk">
+    <div>
       <div class="st">Spend theo Market × Kênh</div>
       <div class="infobox">Spend lấy từ FB_ADS / GG_ADS trong khoảng ngày đang chọn, nhóm theo market của từng dòng. Attr.ROAS là số nền tảng tự ghi nhận (có thể trùng attribution giữa hai kênh). Phân tích theo Ad Account xem ở tab Facebook.</div>
       <div id="ov-mktchan-tbl" class="twrap"></div>
     </div>
-    <div class="section">
-      <div class="st">Phân rã Shopify Revenue</div>
-      <div class="infobox">Shopify Revenue lấy từ tổng đơn Shopify. Các phần chi phí và profit bên dưới dùng cùng công thức Overview: Ads Spend + Profit + Fulfillment + API cost + Fixed costs. API cost/order = (GPT + Gemini) ÷ Shopify orders.</div>
-      <div class="g2">
-        <div class="cbox">
-          <div class="ctitle">Shopify Revenue gồm những phần nào</div>
-          <div id="ov-revenue-donut-note" class="infobox" style="display:none"></div>
-          <div class="chart-container-sm" id="ov-revenue-donut-wrap"><canvas id="ch-ov-revenue-donut"></canvas></div>
-        </div>
-        <div class="cbox">
-          <div class="ctitle">Paid spend theo kênh · Facebook vs Google</div>
-          <div class="chart-container-sm"><canvas id="ch-ov-donut"></canvas></div>
-        </div>
-      </div>
+    <div>
+      <div class="st">Paid spend theo kênh</div>
+      <div class="cbox"><div class="share" data-share="spend" id="ch-ov-donut"></div></div>
+    </div>
     </div>
     <div class="section">
       <div class="st">Shopify Order Revenue vs combined platform attribution</div>
@@ -1144,7 +1296,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
   <!-- TAB 2 — SALES FORECAST -->
   <div class="tab-panel" id="tab-forecast">
     <div class="section" id="xmas-forecast-section">
-      <div class="st">🎄 Christmas sales target &amp; forecast · November–December 2026</div>
+      <div class="st">Christmas sales target &amp; forecast · November–December 2026</div>
       <div class="infobox" id="xmas-forecast-note">Forecast dùng Shopify Total Sales và tổng FB + Google spend. Baseline spend/Store ROAS lấy từ 14 ngày hoàn tất gần nhất; không dùng Q4 năm trước.</div>
       <div class="xmas-controls">
         <label class="xmas-field">Target Shopify Total Sales · Nov ($)
@@ -1188,26 +1340,26 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div id="st-interest-pills"></div>
     </div>
     <div class="disclaimer">
-      <div class="di">🛒</div>
+      <div class="di">ⓘ</div>
       <p><strong>Dữ liệu thuần Shopify — Cấp độ Order &amp; Sản phẩm · Currency: USD ($)</strong>
       Shopify Order Revenue là tổng từ Shopify ở cấp đơn. Shopify Product Gross Sales phân bổ <code>total_price</code> của mỗi đơn đều cho các item chính (đơn giá quy đổi trên $10 USD); phụ kiện vẫn được giữ trong các thống kê item rộng hơn. Items Sold loại trừ dịch vụ và tip.</p>
     </div>
     <div id="st-kpis" class="kpi-grid"></div>
     <div id="metric-filter-store" class="metric-filter-bar" data-metric-filter="store"></div>
-    <div class="g2">
+    <div class="g2 g2-l">
       <div>
         <div class="st">Revenue theo ngày</div>
         <div class="cbox"><div class="chart-container"><canvas id="ch-st-daily"></canvas></div></div>
       </div>
       <div>
         <div class="st">Revenue theo Market (ES/IT)</div>
-        <div class="cbox"><div class="chart-container"><canvas id="ch-st-market"></canvas></div></div>
+        <div class="cbox"><div class="share" data-share="rev" id="ch-st-market"></div></div>
       </div>
     </div>
     <div class="g2">
       <div>
         <div class="st">True Revenue &amp; Items by Product Type</div>
-        <div class="cbox"><div class="chart-container"><canvas id="ch-st-type"></canvas></div></div>
+        <div class="cbox"><div class="share share-scroll" data-share="types" id="ch-st-type" tabindex="0" role="group" aria-label="Doanh thu và số item theo loại sản phẩm"></div></div>
       </div>
       <div>
         <div class="st">Order Trend theo ngày</div>
@@ -1239,7 +1391,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
         <div id="fb-recipient-pills"></div>
       </div>
       <div class="filter-bar fb-filter-bar">
-        <input type="text" id="fb-search" placeholder="🔍 Tìm campaign / ad set / ad / ID..." oninput="fbSearchChanged()">
+        <input type="text" id="fb-search" placeholder="Tìm campaign / ad set / ad / ID..." oninput="fbSearchChanged()">
         <button class="filter-btn" onclick="clearFbFilters()">Xóa filter</button>
         <span id="fb-filter-count" style="font-size:11px;color:var(--tx4)"></span>
       </div>
@@ -1247,14 +1399,11 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <div id="fb-kpis" class="kpi-grid"></div>
     <div id="fb-roas-alert"></div>
     <div id="metric-filter-facebook" class="metric-filter-bar" data-metric-filter="facebook"></div>
-    <div class="g2">
+    <div class="g2 g2-l">
       <div><div class="st">Attr.Revenue và Spend theo ngày</div><div class="cbox"><div class="chart-container"><canvas id="ch-fb-daily"></canvas></div></div></div>
-      <div><div class="st">Phân bổ spend theo market</div><div class="cbox"><div class="chart-container-sm"><canvas id="ch-fb-market"></canvas></div></div></div>
+      <div><div class="st">Phân bổ spend theo market</div><div class="cbox"><div class="share" data-share="spend" id="ch-fb-market"></div></div><div class="st">Phân bổ spend theo Ad Account</div><div class="cbox"><div class="share" data-share="spend" id="ch-fb-account"></div></div></div>
     </div>
-    <div class="g2">
-      <div><div class="st">Phân bổ spend theo Ad Account</div><div class="cbox"><div class="chart-container-sm"><canvas id="ch-fb-account"></canvas></div></div></div>
-      <div><div class="st">Ad Account × Market · đối chiếu spend</div><div class="infobox">Dùng để kiểm tra dữ liệu cũ khi chạy nhiều tài khoản, và phát hiện account chạy chéo market. Cột "Chéo market" báo khi market phụ chiếm từ 5% spend của account.</div><div id="fb-account-matrix" class="twrap"></div></div>
-    </div>
+    <div class="section"><div class="st">Ad Account × Market · đối chiếu spend</div><div class="infobox">Dùng để kiểm tra dữ liệu cũ khi chạy nhiều tài khoản, và phát hiện account chạy chéo market. Cột "Chéo market" báo khi market phụ chiếm từ 5% spend của account.</div><div id="fb-account-matrix" class="twrap"></div></div>
     <div id="fb-focus" class="infobox" style="display:none"></div>
     <div class="section"><div class="st">Facebook Campaign → Ad Set → Ad</div><div id="cp-fb-hierarchy"></div></div>
     <div class="section"><div class="st">Tín hiệu cần xem lại ở cấp ad</div><div class="infobox">Frequency là trung bình ngày có trọng số theo impressions; không phải frequency cộng dồn của toàn khoảng ngày. CPC so với CPC của cùng tài khoản trong khoảng ngày đã chọn. Cảnh báo chỉ để ưu tiên kiểm tra.</div><div id="fb-signals" class="twrap"></div></div>
@@ -1300,7 +1449,7 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
     <div id="metric-filter-google" class="metric-filter-bar" data-metric-filter="google"></div>
     <div class="section"><div class="st">Google Ads theo ngày</div><div class="cbox"><div class="chart-container"><canvas id="ch-gg-daily"></canvas></div></div></div>
     <div class="section"><div class="st">Hiệu quả theo Campaign</div><div id="gg-campaigns-tbl" class="twrap"></div></div>
-    <div class="section"><div class="st">Shopping / PMax theo sản phẩm</div><div class="filter-bar"><input id="gg-product-search" type="text" placeholder="🔍 Tìm sản phẩm hoặc SKU..." oninput="renderGoogleProductTable()"><span id="gg-product-count" style="font-size:11px;color:var(--tx2)"></span></div><div id="gg-products-tbl" class="twrap"></div></div>
+    <div class="section"><div class="st">Shopping / PMax theo sản phẩm</div><div class="filter-bar"><input id="gg-product-search" type="text" placeholder="Tìm sản phẩm hoặc SKU..." oninput="renderGoogleProductTable()"><span id="gg-product-count" style="font-size:11px;color:var(--tx2)"></span></div><div id="gg-products-tbl" class="twrap"></div></div>
   </div>
 
   <!-- TAB 4 — PRODUCT INTELLIGENCE -->
@@ -1332,13 +1481,13 @@ if(season!=='default')document.documentElement.setAttribute('data-season',season
       <div class="st">Products — Shopify items sold, ad spend mapped where available</div>
       <div class="infobox">Bảng chỉ gồm sản phẩm có ít nhất 1 item chính (đơn giá quy đổi trên $10 USD) trong khoảng ngày đang chọn; phụ kiện không xuất hiện tại đây. Revenue là tổng Shopify <code>total_price</code> chia đều cho từng item chính trong mỗi đơn. Cần quét lại Shopify sau khi cập nhật script để dữ liệu lịch sử có cột Main Units. Spend collection không được phân bổ vào bảng sản phẩm.</div>
       <div class="filter-bar">
-        <input type="text" id="pi-search" placeholder="🔍 Tìm tên, mã thiết kế, Product ID..." oninput="filterProducts()">
-        <span style="font-size:11px;color:var(--tx4);font-weight:600">Created:</span>
+        <input type="text" id="pi-search" placeholder="Tìm tên, mã thiết kế, Product ID..." oninput="filterProducts()">
+        <span style="font-size:12.5px;color:var(--tx4);font-weight:600">Created:</span>
         <input type="date" id="pi-created-from" onchange="setProductCreatedFilter()">
         <span style="color:var(--tx4)">→</span>
         <input type="date" id="pi-created-to" onchange="setProductCreatedFilter()">
         <button class="filter-btn" onclick="clearProductCreatedFilter()">Tất cả ngày tạo</button>
-        <span style="font-size:11px;color:var(--tx4);margin-left:4px" id="pi-count"></span>
+        <span style="font-size:12.5px;color:var(--tx4);margin-left:4px" id="pi-count"></span>
       </div>
       <div id="pi-roas-alert"></div>
       <div id="pi-top-tbl" class="twrap"></div>
@@ -1512,7 +1661,7 @@ var pct    = function(v) { return nf(v, 1) + '%'; };
 
 function kpi(lbl, val, sub, cls, na) {
   return '<div class="kpi ' + (cls || '') + '">'
-    + (na ? '<span class="na-badge">⚠️ N/A</span>' : '')
+    + (na ? '<span class="na-badge">Thiếu số liệu</span>' : '')
     + '<div class="lbl">' + lbl + '</div>'
     + '<div class="val">' + val + '</div>'
     + (sub ? '<div class="sub">' + sub + '</div>' : '')
@@ -1816,6 +1965,22 @@ document.addEventListener('click', function(e) {
   if (row) row.classList.toggle('m-open');
 });
 
+// Cột mà mọi ô đều là số (hoặc trống) thì canh phải để so hàng dọc.
+function numericColumns(table, labels) {
+  var rows = Array.from(table.tBodies || []).reduce(function(a, b) { return a.concat(Array.from(b.rows)); }, []).filter(function(r) { return r.cells.length === labels.length; }).slice(0, 40);
+  return labels.map(function(label, i) {
+    if (/^(#|ID|Tạo)$/.test(label)) return false;
+    var seen = false;
+    return rows.every(function(r) {
+      var c = r.cells[i], t = c.textContent.trim();
+      var ok = c.classList.contains('num') || !!c.querySelector('.num');
+      if (!ok && (!t || t === '–')) return true;
+      ok = ok || /^[-+]?[$€]?[\d.,]+\s?(%|x|₫|tỷ ₫)?$/.test(t);
+      if (ok) seen = true;
+      return ok;
+    }) && seen;
+  });
+}
 function decorateResponsiveTables(root) {
   var scope = root || document;
   var tables = scope.querySelectorAll('.twrap table, .xmas-table-wrap table');
@@ -1828,6 +1993,8 @@ function decorateResponsiveTables(root) {
     var wrap = table.closest('.twrap');
     if (wrap) wrap.classList.toggle('has-responsive-cards', labels.length > 6);
     var roles = phoneColumnRoles(labels);
+    var numeric = numericColumns(table, labels);
+    Array.from(headerRow.cells).forEach(function(th, i) { th.classList.toggle('nc', !!numeric[i]); });
 
     Array.from(table.tBodies || []).forEach(function(body) {
       Array.from(body.rows).forEach(function(row) {
@@ -1836,6 +2003,7 @@ function decorateResponsiveTables(root) {
           var span = Math.max(1, Number(cell.colSpan) || 1);
           var label = labels[column] || 'Thông tin';
           if (!cell.hasAttribute('data-label')) { cell.setAttribute('data-label', label); if (roles[column]) cell.classList.add(roles[column]); }
+          cell.classList.toggle('nc', span === 1 && !!numeric[column]);
           column += span;
         });
       });
@@ -1982,7 +2150,62 @@ document.querySelectorAll('.tab-btn').forEach(function(btn) {
 });
 scheduleStickyTableHeaderUpdate();
 function isPhone() { return window.innerWidth <= 760; }
+// Màu theo ý nghĩa của số, giống nhau ở mọi tab: tiền vào xanh dương, tiền quảng cáo cam, hiệu quả (profit, ROAS, AOV) xanh ngọc.
+function seriesVar(label) {
+  var l = String(label || '').toLowerCase();
+  return /cpc/.test(l) ? '--c-alt1' : /cpm/.test(l) ? '--c-alt2' : /roas|profit|aov/.test(l) ? '--c-eff' : /spend/.test(l) ? '--c-spend'
+    : /items/.test(l) ? '--c-mute' : /revenue|sales|orders/.test(l) ? '--c-rev' : '';
+}
+function paintSeries(cfg) {
+  var ax = cfg.options.scales = cfg.options.scales || {}; ax.x = ax.x || {};
+  Object.keys(ax).forEach(function(k) { if (k.charAt(0) === 'x') ax[k].grid = { display: false }; });
+  cfg.data.datasets.forEach(function(ds) {
+    var v = seriesVar(ds.label); if (!v) return;
+    var c = cssv(v), line = (ds.type || cfg.type) === 'line';
+    ds.borderColor = ds.pointBackgroundColor = c;
+    if (!line) { ds.backgroundColor = c; ds.borderWidth = 0; ds.maxBarThickness = 26; return; }
+    ds.backgroundColor = ds.fill ? c + '1f' : c;
+    ds.borderWidth = 2; ds.tension = 0; ds.pointHoverRadius = 5;
+    if (ds.data.length > 45) ds.pointRadius = 0;
+    // Dự báo: nét đứt, ô chú giải nhạt để phân biệt với số thực tế.
+    if (/forecast/i.test(ds.label)) { ds.borderDash = [5, 4]; ds.fill = false; ds.backgroundColor = ds.pointBackgroundColor = c + '40'; }
+    else ds.borderDash = [];
+  });
+}
+// Tỷ trọng: thanh ngang có tên, số tiền và % ngay cạnh, thay cho biểu đồ tròn.
+function drawShare(el, cfg) {
+  if (el.dataset.share === 'types') { drawTypes(el, cfg); return; }
+  var kind = el.dataset.share, labels = cfg.data.labels, vals = cfg.data.datasets[0].data.map(function(v) { return Math.max(0, Number(v) || 0); });
+  var total = vals.reduce(function(s, v) { return s + v; }, 0);
+  if (!(total > 0)) { el.innerHTML = '<div class="share-empty">Không có số liệu trong khung ngày này</div>'; return; }
+  var share = function(v) { return v / total * 100; };
+  if (kind === 'parts') {
+    var tone = function(l, i) { return /^Ads/.test(l) ? 'var(--c-spend)' : l === 'Profit' ? 'var(--c-eff)' : 'color-mix(in srgb,var(--c-mute) ' + (100 - (i % 3) * 24) + '%,var(--surf))'; };
+    var order = labels.map(function(l, i) { return i; }).sort(function(a, b) { return (labels[a] === 'Profit') - (labels[b] === 'Profit') || vals[b] - vals[a]; });
+    el.innerHTML = '<div class="pbar" aria-hidden="true">' + order.map(function(i, k) { return vals[i] > 0 ? '<i style="flex:' + share(vals[i]) + ' 0 0;background:' + tone(labels[i], k) + '"></i>' : ''; }).join('') + '</div>'
+      + '<dl class="pkey">' + order.map(function(i, k) { return '<div><dt><i class="sw" style="background:' + tone(labels[i], k) + '"></i>' + escHtml(labels[i]) + '</dt><dd>' + cur(vals[i]) + '<span>' + pct(share(vals[i])) + '</span></dd></div>'; }).join('') + '</dl>';
+    return;
+  }
+  var rows = labels.map(function(l, i) { return { l: l, v: vals[i] }; }).sort(function(a, b) { return b.v - a.v; });
+  el.innerHTML = rows.map(function(r) {
+    return '<div class="srow"><span class="sn">' + escHtml(r.l) + '</span><span class="sv">' + cur(r.v) + '</span><span class="sp">' + pct(share(r.v)) + '</span>'
+      + '<span class="sb"><i style="width:' + share(r.v) + '%;background:var(--c-' + kind + ')"></i></span></div>';
+  }).join('');
+}
+// Loại sản phẩm: doanh thu (thanh) và số item trong cùng một dòng.
+function drawTypes(el, cfg) {
+  var items = cfg.data.datasets[0].data, rev = cfg.data.datasets[1].data, total = rev.reduce(function(s, v) { return s + (Number(v) || 0); }, 0);
+  if (!cfg.data.labels.length || !(total > 0)) { el.innerHTML = '<div class="share-empty">Không có số liệu trong khung ngày này</div>'; return; }
+  var max = Math.max.apply(null, rev);
+  el.innerHTML = '<div class="srow srow-h"><span>Loại sản phẩm</span><span>Items</span><span>Doanh thu</span><span>Tỷ trọng</span></div>' + cfg.data.labels.map(function(l, i) {
+    return '<div class="srow"><span class="sn">' + escHtml(l) + '</span><span class="sp">' + nf(items[i]) + '</span><span class="sv">' + cur(rev[i]) + '</span><span class="sp">' + pct(rev[i] / total * 100) + '</span>'
+      + '<span class="sb"><i style="width:' + Math.max(0, rev[i] / max * 100) + '%;background:var(--c-rev)"></i></span></div>';
+  }).join('');
+}
 function mkCh(id, cfg) {
+  var host = document.getElementById(id);
+  if (host && host.dataset.share) { drawShare(host, cfg); return; }
+  paintSeries(cfg);
   if (CCY !== 'USD') {
     ((cfg.data && cfg.data.datasets) || []).forEach(function(ds) { if (ds.label) ds.label = ccyText(ds.label); });
     var opt = cfg.options || {};
@@ -2036,8 +2259,8 @@ function getGasUrl() {
 }
 
 Chart.defaults.color       = '#64748b'; // overridden by applyTheme()
-Chart.defaults.font.family = "'Inter',-apple-system,sans-serif";
-Chart.defaults.font.size   = 11;
+Chart.defaults.font.family = "'Public Sans','Inter',-apple-system,'Segoe UI',sans-serif";
+Chart.defaults.font.size   = 12;
 
 var DATA    = null;
 var XMAS_DATA = null;
@@ -2276,7 +2499,7 @@ function agoText(iso) {
   var ms = Date.now() - new Date(iso).getTime();
   if (!isFinite(ms) || ms < 0) return '';
   var m = Math.round(ms / 60000);
-  if (m < 1) return ' (vừa cập nhật)';
+  if (m < 1) return ' (vừa xong)';
   if (m < 60) return ' (' + m + ' phút trước)';
   var h = Math.round(m / 60);
   return ' (' + h + ' giờ trước)';
@@ -2465,10 +2688,10 @@ async function loadAll(from, to) {
     renderAll();
     syncRateLabels();
     syncCcyUi();
-    document.getElementById('st-txt').title = 'Giờ tạo báo cáo';
+    document.getElementById('st-txt').title = 'Khung ngày ' + fdFull(main.fromDate) + ' → ' + fdFull(main.toDate) + ' và giờ tạo báo cáo';
     document.getElementById('st-txt').textContent =
-      fdFull(main.fromDate) + ' → ' + fdFull(main.toDate)
-      + '  ·  ' + new Date(main.generatedAt).toLocaleTimeString('vi-VN')
+      (main.fromDate === main.toDate ? fdFull(main.toDate) : (main.fromDate.slice(0, 4) === main.toDate.slice(0, 4) ? fd(main.fromDate) : fdFull(main.fromDate)) + ' → ' + fd(main.toDate))
+      + ' · ' + new Date(main.generatedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
       + agoText(main.generatedAt);
   } catch(renderErr) {
     console.error('[renderAll] crash:', renderErr);
@@ -2740,7 +2963,7 @@ function renderXmasForecast(d) {
   var tableBody = visibleRows.map(function(row) {
     var target = row.monthKey === '11' ? targetNov : targetDec;
     var kind = row.actual
-      ? '<span class="badge b-it">Actual</span>'
+      ? '<span class="badge">Actual</span>'
       : '<span class="badge b-fb">Forecast</span>';
     var trigger = row.triggerRoas == null ? '–' : nf(row.triggerRoas, 2) + 'x';
     var change = row.scaleRate == null ? '–' : xmasScaleText(row.scaleRate);
@@ -2750,7 +2973,7 @@ function renderXmasForecast(d) {
       + '<td style="white-space:nowrap">' + fdFull(row.date) + '</td>'
       + '<td>' + kind + '</td>'
       + '<td class="num">' + cur(row.spend) + '</td>'
-      + '<td class="num" style="color:#4ade80">' + cur(row.revenue) + '</td>'
+      + '<td class="num">' + cur(row.revenue) + '</td>'
       + '<td class="num">' + (row.roas == null ? '–' : nf(row.roas, 2) + 'x') + '</td>'
       + '<td class="num">' + trigger + '</td>'
       + '<td class="num">' + change + '</td>'
@@ -3275,26 +3498,26 @@ function renderOverview(d) {
   // Gap analysis
   var gapColor, gapLabel, gapNote;
   if (gap >= 0) {
-    gapColor = '#4ade80';
+    gapColor = 'var(--tx)';
     gapLabel = 'Unattributed / timing / order-level differences';
-    gapNote  = 'Shopify Order Revenue cao hơn tổng Attr.Revenue <strong style="color:#fbbf24">' + cur(gap) + '</strong>. Chênh lệch có thể đến từ organic/direct, attribution window, thời điểm ghi nhận hoặc shipping trong Shopify order revenue.';
+    gapNote  = 'Shopify Order Revenue cao hơn tổng Attr.Revenue <strong>' + cur(gap) + '</strong>. Chênh lệch có thể đến từ organic/direct, attribution window, thời điểm ghi nhận hoặc shipping trong Shopify order revenue.';
   } else {
-    gapColor = '#f87171';
+    gapColor = 'var(--bad)';
     gapLabel = 'Attribution / timing difference';
-    gapNote  = 'Tổng Attr.Revenue cao hơn Shopify Order Revenue <strong style="color:#f87171">' + cur(Math.abs(gap)) + '</strong>. Facebook và Google có thể cùng ghi nhận một đơn; ngoài ra attribution window và thời điểm ghi nhận cũng tạo chênh lệch.';
+    gapNote  = 'Tổng Attr.Revenue cao hơn Shopify Order Revenue <strong>' + cur(Math.abs(gap)) + '</strong>. Facebook và Google có thể cùng ghi nhận một đơn; ngoài ra attribution window và thời điểm ghi nhận cũng tạo chênh lệch.';
   }
 
   document.getElementById('ov-gap').innerHTML =
     '<div class="gap-grid">'
-    + '<div><div style="font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Shopify Order Revenue</div>'
-    + '<div style="font-size:24px;font-weight:800;color:#4ade80">' + cur(totalRevInp) + '</div></div>'
-    + '<div><div style="font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Combined Attr.Revenue (FB+GG)</div>'
-    + '<div style="font-size:24px;font-weight:800;color:#a78bfa">' + cur(b.revenue || 0) + '</div></div>'
-    + '<div><div style="font-size:11px;color:var(--tx4);text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px">Gap ($)</div>'
-    + '<div style="font-size:24px;font-weight:800;color:' + gapColor + '">' + (gap > 0 ? '+' : '') + cur(gap) + '</div>'
-    + '<div style="font-size:11px;color:' + gapColor + ';margin-top:2px">' + gapLabel + '</div></div>'
+    + '<div><div style="font-size:13px;color:var(--tx3);margin-bottom:4px">Shopify Order Revenue</div>'
+    + '<div style="font-size:24px;font-weight:700">' + cur(totalRevInp) + '</div></div>'
+    + '<div><div style="font-size:13px;color:var(--tx3);margin-bottom:4px">Combined Attr.Revenue (FB+GG)</div>'
+    + '<div style="font-size:24px;font-weight:700">' + cur(b.revenue || 0) + '</div></div>'
+    + '<div><div style="font-size:13px;color:var(--tx3);margin-bottom:4px">Gap ($)</div>'
+    + '<div style="font-size:24px;font-weight:700;color:' + gapColor + '">' + (gap > 0 ? '+' : '') + cur(gap) + '</div>'
+    + '<div style="font-size:12px;color:var(--tx3);margin-top:2px">' + gapLabel + '</div></div>'
     + '</div>'
-    + '<div style="border-top:1px solid var(--bd);padding-top:10px;font-size:11px;color:var(--tx4)">' + gapNote + '</div>';
+    + '<div style="border-top:1px solid var(--bd);padding-top:10px;font-size:13px;line-height:1.55;color:var(--tx2)">' + gapNote + '</div>';
 }
 
 function setOverviewMarket(mkt) {
@@ -3415,7 +3638,7 @@ function renderOverviewDailyChart(d) {
       },
       scales: {
         y: { grid: GRID, ticks: { callback: function(v) { return curTick(v); } },
-          title: { display: true, text: 'USD ($)' } },
+          title: { display: false } },
         x: { grid: { display: false } }
       }
     }
@@ -3737,7 +3960,7 @@ function renderStore(d) {
     var idCell = finalUrl
       ? '<a class="product-id-link" href="' + escHtml(finalUrl) + '" target="_blank" rel="noopener" title="Mở sản phẩm">'
           + escHtml(p.productId || '–') + '</a>'
-      : '<span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
+      : '<span style="font-size:12.5px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
     var previewCell = p.imageUrl
       ? '<button class="product-thumb-btn" onclick="openProductPreviewFromEl(this)" '
           + 'data-img="' + escHtml(p.imageUrl) + '" '
@@ -3754,9 +3977,9 @@ function renderStore(d) {
       + '<td><span style="color:var(--tx4)">' + (i+1) + '</span></td>'
       + '<td>' + idCell + '</td>'
       + '<td>' + previewCell + '</td>'
-      + '<td><span style="font-size:11px;color:var(--tx2)">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
-      + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml(title) + '</span></td>'
-      + '<td><span style="font-size:11px;color:#a78bfa">' + escHtml(p.type||'–') + '</span></td>'
+      + '<td><span style="font-size:12.5px;color:var(--tx2);white-space:nowrap">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
+      + '<td><span style="font-size:12.5px" title="' + escHtml(p.title || '') + '">' + escHtml(title) + '</span></td>'
+      + '<td><span style="font-size:12.5px;color:var(--tx2)">' + escHtml(p.type||'–') + '</span></td>'
       + '<td>' + markets + '</td>'
       + '<td class="num">' + nf(p.unitsSold) + '</td>'
       + '<td class="num">' + pct(storeItemsTotal > 0 ? (p.unitsSold || 0) / storeItemsTotal * 100 : 0) + '</td>'
@@ -3932,7 +4155,7 @@ function renderStoreFromRows(d) {
     var idCell = finalUrl
       ? '<a class="product-id-link" href="' + escHtml(finalUrl) + '" target="_blank" rel="noopener" title="Mở sản phẩm">'
           + escHtml(p.productId || '–') + '</a>'
-      : '<span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
+      : '<span style="font-size:12.5px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
     var previewCell = p.imageUrl
       ? '<button class="product-thumb-btn" onclick="openProductPreviewFromEl(this)" '
           + 'data-img="' + escHtml(p.imageUrl) + '" '
@@ -3949,9 +4172,9 @@ function renderStoreFromRows(d) {
       + '<td><span style="color:var(--tx4)">' + (i + 1) + '</span></td>'
       + '<td>' + idCell + '</td>'
       + '<td>' + previewCell + '</td>'
-      + '<td><span style="font-size:11px;color:var(--tx2)">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
-      + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml(title) + '</span></td>'
-      + '<td><span style="font-size:11px;color:#a78bfa">' + escHtml(p.type || '–') + '</span></td>'
+      + '<td><span style="font-size:12.5px;color:var(--tx2);white-space:nowrap">' + escHtml(isoDateOnly(p.productCreatedAt) || '–') + '</span></td>'
+      + '<td><span style="font-size:12.5px" title="' + escHtml(p.title || '') + '">' + escHtml(title) + '</span></td>'
+      + '<td><span style="font-size:12.5px;color:var(--tx2)">' + escHtml(p.type || '–') + '</span></td>'
       + '<td>' + markets + '</td>'
       + '<td class="num">' + nf(p.orderLines) + '</td>'
       + '<td class="num">' + cur(p.revenue) + '</td>'
@@ -4223,7 +4446,7 @@ function renderGoogleAds(d) {
   var googleCampaignRevenue = googleCampaigns.reduce(function(s,m) { return s+(m.revenue||0); },0);
   var campaignRows = googleCampaigns.sort(function(a, b) { return b.spend - a.spend; }).map(function(m) {
     var rowCtr = m.impressions > 0 ? m.clicks / m.impressions * 100 : 0;
-    return ['<strong>' + escHtml(m.name) + '</strong><br><span style="font-size:11px;color:var(--tx3)">' + escHtml(m.account) + '</span>', '<span class="num">' + cur(m.spend) + '</span>',
+    return ['<strong>' + escHtml(m.name) + '</strong><br><span style="font-size:12.5px;color:var(--tx3)">' + escHtml(m.account) + '</span>', '<span class="num">' + cur(m.spend) + '</span>',
       '<span class="num">' + pct(googleCampaignSpend>0?m.spend/googleCampaignSpend*100:0) + '</span>',
       '<span class="num">' + cur(m.revenue) + '</span>', '<span class="num">' + pct(googleCampaignRevenue>0?m.revenue/googleCampaignRevenue*100:0) + '</span>', '<span class="num">' + nf0(m.purchases) + '</span>',
       '<span class="num">' + nf(m.roas, 2) + 'x</span>', '<span class="num">' + cur(m.cpa) + '</span>',
@@ -4267,7 +4490,7 @@ function renderGoogleProductTable() {
     var sp = p.productId ? productSpfMap(DATA).byId[p.productId] : null, gGap = sp ? roasGap(p.roas, sp.spfRoas, p.spend) : null;
     var product = p.title ? escHtml(p.title) : '<span style="color:#fbbf24">Chưa map sản phẩm Shopify</span>';
     if (productUrl && p.title) product = '<a href="' + escHtml(productUrl) + '" target="_blank" rel="noopener">' + product + '</a>';
-    return [thumb, product + '<br><span style="font-size:11px;color:var(--tx3)">' + escHtml(p.sku || p.productId || 'Unmapped') + '</span>',
+    return [thumb, product + '<br><span style="font-size:12.5px;color:var(--tx3)">' + escHtml(p.sku || p.productId || 'Unmapped') + '</span>',
       '<span class="num">' + cur(p.spend) + '</span>', '<span class="num">' + pct(googleProductSpend>0?p.spend/googleProductSpend*100:0) + '</span>', '<span class="num">' + cur(p.revenue) + '</span>', '<span class="num">' + pct(googleProductRevenue>0?p.revenue/googleProductRevenue*100:0) + '</span>',
       '<span class="num">' + nf0(p.purchases) + '</span>',
       '<span class="num' + gapCls(gGap) + '" title="' + escHtml(gGap ? gGap.text : '') + '">' + nf(p.roas, 2) + 'x</span>',
@@ -4582,21 +4805,21 @@ function creativeTableMarkup(rows, scope) {
     var adName = escHtml(c.ad || c.adId || 'Creative');
     if (openUrl) adName = '<a href="' + escHtml(openUrl) + '" target="_blank" rel="noopener">' + adName + '</a>';
     var metaLine = creativeMetaLine(c);
-    var title = '<strong>' + adName + '</strong><br><span style="font-size:11px;color:var(--tx3)">Ad ' + escHtml(c.adId || '–')
+    var title = '<strong>' + adName + '</strong><br><span style="font-size:12.5px;color:var(--tx3)">Ad ' + escHtml(c.adId || '–')
       + ' · Creative ' + escHtml(c.creativeId || '–') + '</span>'
-      + (metaLine ? '<br><span style="font-size:11px;color:var(--tx3)">' + escHtml(metaLine) + '</span>' : '')
+      + (metaLine ? '<br><span style="font-size:12.5px;color:var(--tx3)">' + escHtml(metaLine) + '</span>' : '')
       + (c.designCode ? '<br><span class="design-code" title="Mã thiết kế (Vendor Shopify)">Mã TK ' + escHtml(c.designCode) + '</span>' : '');
     var info = CREATIVE_GROUPS.filter(function(g) { return g.key === c.group; })[0] || CREATIVE_GROUPS[CREATIVE_GROUPS.length - 1];
     var status = '<span class="creative-status ' + c.group + '" title="' + escHtml(info.hint) + '">' + escHtml(info.label) + '</span>';
     var out = [preview, title,
       '<span class="badge b-' + c.market.toLowerCase() + '">' + escHtml(c.market) + '</span>',
-      '<span style="color:#a78bfa">' + escHtml(c.prodType || 'Unknown') + '</span>',
+      '<span style="color:var(--tx2)">' + escHtml(c.prodType || 'Unknown') + '</span>',
       '<span class="num">' + cur(c.spend) + '</span>', '<span class="num">' + pct(spendTotal>0?c.spend/spendTotal*100:0) + '</span>', '<span class="num">' + cur(c.revenue) + '</span>', '<span class="num">' + pct(revenueTotal>0?c.revenue/revenueTotal*100:0) + '</span>',
       '<span class="num' + gapCls(cGap) + '" title="' + escHtml(cGap ? cGap.text : 'Attr.ROAS Facebook báo cho ad này') + '">' + nf(c.roas, 2) + 'x</span>',
       '<span class="num' + gapCls(cGap) + '" title="' + escHtml(cGap ? cGap.text : 'SPF.ROAS = doanh thu Shopify của sản phẩm ÷ toàn bộ spend FB + Google của sản phẩm') + '">' + (c.spfRoas != null ? nf(c.spfRoas, 2) + 'x' : '–') + '</span>',
       '<span class="num">' + nf0(c.purchases) + '</span>'
     ];
-    if (scope === 'facebook') out.push('<span class="num" title="CPC trung bình account + market" style="' + (c.cpcHigh ? 'color:#f87171;font-weight:700' : '') + '">' + (c.cpcValid ? cur(c.cpcBenchmark) + (c.cpcHigh ? ' ↑' : ' ✓') : 'Chưa có click') + '</span>');
+    if (scope === 'facebook') out.push('<span class="num" title="CPC trung bình account + market" style="' + (c.cpcHigh ? 'color:var(--bad);font-weight:700' : '') + '">' + (c.cpcValid ? cur(c.cpcBenchmark) + (c.cpcHigh ? ' ↑' : ' ✓') : 'Chưa có click') + '</span>');
     out.push(status,
       '<div class="lk-col">'
       + (/^https?:\/\//i.test(c.landingUrl || '') ? '<a href="' + escHtml(c.landingUrl) + '" target="_blank" rel="noopener">Landing ↗</a>' : '')
@@ -4782,11 +5005,11 @@ function exportCreativePerformanceCsv() {
 }
 
 var CREATIVE_DAILY_METRICS = [
-  { key: 'spend', label: 'Spend ($)', color: '#60a5fa', format: 'money', axis: 'yMoney', shown: true },
-  { key: 'revenue', label: 'Attr.Revenue ($)', color: '#4ade80', format: 'money', axis: 'yMoney', shown: true },
-  { key: 'roas', label: 'Attr.ROAS (x)', color: '#fbbf24', format: 'roas', axis: 'yRoas', shown: true },
-  { key: 'cpc', label: 'Outbound CPC ($)', color: '#f472b6', format: 'money', axis: 'yCpc', shown: false },
-  { key: 'cpm', label: 'CPM ($)', color: '#a78bfa', format: 'money', axis: 'yCpc', shown: false }
+  { key: 'spend', label: 'Spend ($)', color: 'var(--c-spend)', format: 'money', axis: 'yMoney', shown: true },
+  { key: 'revenue', label: 'Attr.Revenue ($)', color: 'var(--c-rev)', format: 'money', axis: 'yMoney', shown: true },
+  { key: 'roas', label: 'Attr.ROAS (x)', color: 'var(--c-eff)', format: 'roas', axis: 'yRoas', shown: true },
+  { key: 'cpc', label: 'Outbound CPC ($)', color: 'var(--c-alt1)', format: 'money', axis: 'yCpc', shown: false },
+  { key: 'cpm', label: 'CPM ($)', color: 'var(--c-alt2)', format: 'money', axis: 'yCpc', shown: false }
 ];
 
 function closeCreativeDetail() {
@@ -4843,7 +5066,7 @@ function showCreativeDetail(scope, index) {
     + ' · ' + (DATA.fromDate || '') + ' → ' + (DATA.toDate || '') + ' · Số liệu theo ngày của Meta';
   document.getElementById('creative-detail-controls').innerHTML = CREATIVE_DAILY_METRICS.map(function(m) {
     return '<label><input type="checkbox" value="' + m.key + '"' + (m.shown ? ' checked' : '') + ' onchange="toggleCreativeDetailMetric(\'' + m.key + '\',this.checked)">'
-      + '<span style="color:' + m.color + '">' + escHtml(m.label) + '</span></label>';
+      + '<i class=\"sw\" style=\"background:' + m.color + '\"></i><span>' + escHtml(m.label) + '</span></label>';
   }).join('');
   var labels = rows.map(function(r) { return fd(r.date); });
   document.getElementById('creative-detail-modal').classList.add('open');
@@ -4961,7 +5184,7 @@ function fbHierOpen(el, ci, si) {
     var assetSummary = (a.assets || []).slice(0, 4).map(function(x) {
       return x.previewUrl ? '<a href="' + escHtml(x.previewUrl) + '" target="_blank" rel="noopener">' + escHtml(x.type || x.label || 'Asset') + '</a>' : escHtml(x.type || x.label || 'Asset');
     }).join(', ');
-    return [img, adName + '<br><span style="font-size:11px;color:var(--tx3)">Creative ' + escHtml(a.creativeId || '–') + '</span>',
+    return [img, adName + '<br><span style="font-size:12.5px;color:var(--tx3)">Creative ' + escHtml(a.creativeId || '–') + '</span>',
       '<span class="num">' + cur(m.spend) + '</span>', '<span class="num">' + pct(hierarchySpend>0?m.spend/hierarchySpend*100:0) + '</span>', '<span class="num">' + cur(m.revenue) + '</span>', '<span class="num">' + pct(hierarchyRevenue>0?m.revenue/hierarchyRevenue*100:0) + '</span>',
       '<span class="num">' + nf(m.roas, 2) + 'x</span>', '<span class="num">' + cur(m.cpa) + '</span>',
       '<span class="num">' + nf0(m.purchases) + '</span>', '<span class="num">' + nf(m.impressions) + '</span>',
@@ -5011,7 +5234,7 @@ function renderFBSignals(rows, allRows) {
       var name = escHtml(a.ad || a.adId || 'Ad');
       if (url) name = '<a href="'+escHtml(url)+'" target="_blank" rel="noopener">'+name+'</a>';
       return [escHtml(a.campaign || '')+'<br>'+escHtml(a.adset || '')+'<br><strong>'+name+'</strong>',
-        (a.highFrequency ? '🔁 Lặp cao ' : '')+(a.highCpc ? '⚠️ CPC ≥ 2× TB ' : ''),
+        (a.highFrequency ? 'Lặp cao ' : '')+(a.highCpc ? '⚠️ CPC ≥ 2× TB ' : ''),
         cur(a.spend),pct(flaggedSpend>0?a.spend/flaggedSpend*100:0),nf(a.clicks),cur(a.cpc),cur(a.accountCpc),a.frequency ? nf(a.frequency,2)+'x' : '–'];
     })) : '<div class="cbox" style="color:var(--tx2)">Không có ad vượt ngưỡng cảnh báo trong khoảng ngày này.</div>';
 }
@@ -5149,7 +5372,7 @@ function renderFilterPills(containerId, label, options, selected, handlerName, a
   options = (options || []).filter(Boolean);
   selected = selected || [];
   if (!/^(pi|fb|st)-/.test(containerId)) {
-    var legacyHtml = '<span style="font-size:11px;color:var(--tx4);font-weight:600;margin-right:4px">' + label + ':</span>';
+    var legacyHtml = '<span style="font-size:12.5px;color:var(--tx4);font-weight:600;margin-right:4px">' + label + ':</span>';
     legacyHtml += '<button class="filter-btn ' + (selected.length === 0 ? 'active' : '') + '" onclick="' + handlerName + '(this,\'\')">' + (allLabel || 'Tất cả') + '</button>';
     legacyHtml += options.map(function(v) {
       var safe = String(v).replace(/'/g, "\\'");
@@ -5471,10 +5694,10 @@ function renderPITable() {
   var piTotalHtml = filtered.length ? '<tr class="tr-total"><td></td><td></td><td></td>'
     + '<td>' + totalLabel('Tổng', nf0(filtered.length) + ' sản phẩm' + (search ? ' khớp tìm kiếm' : '')) + '</td><td></td><td></td>'
     + '<td class="num">' + cur(piSpendTotal) + '</td><td class="num">' + pct(100) + '</td>'
-    + '<td class="num">' + nf0(pt.items) + '</td><td class="num" style="color:#4ade80">' + cur(piRevenueTotal) + '</td><td class="num">' + pct(100) + '</td>'
+    + '<td class="num">' + nf0(pt.items) + '</td><td class="num">' + cur(piRevenueTotal) + '</td><td class="num">' + pct(100) + '</td>'
     + '<td class="num">' + nf(piSpendTotal > 0 ? piRevenueTotal/piSpendTotal : 0, 2) + 'x</td>'
     + '<td class="num">' + cur(pt.attr) + '</td><td class="num">' + nf(piSpendTotal > 0 ? pt.attr/piSpendTotal : 0, 2) + 'x</td>'
-    + '<td style="font-size:11px"><span style="color:#60a5fa">' + cur(pt.fb) + '</span>/<span style="color:#4ade80">' + cur(pt.gg) + '</span></td>'
+    + '<td style="font-size:12.5px"><span>' + cur(pt.fb) + '</span>/<span>' + cur(pt.gg) + '</span></td>'
     + '<td></td><td></td><td></td></tr>' : '';
   var bodyHtml = '<tbody>' + piTotalHtml + pageRows.map(function(p, i) {
     var mkts     = p.markets.map(function(m) {
@@ -5488,7 +5711,7 @@ function renderPITable() {
     var idCell = productUrl
       ? '<a class="product-id-link" href="' + escHtml(productUrl) + '" target="_blank" rel="noopener" title="Mở sản phẩm">'
           + escHtml(p.productId || '–') + '</a>'
-      : '<span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
+      : '<span style="font-size:12.5px;color:var(--tx2)">' + escHtml(p.productId || '–') + '</span>';
     var previewCell = p.imageUrl
       ? '<button class="product-thumb-btn" onclick="openProductPreviewFromEl(this)" '
           + 'data-img="' + escHtml(p.imageUrl) + '" '
@@ -5498,29 +5721,29 @@ function renderPITable() {
           + '<img class="product-thumb" src="' + escHtml(p.imageUrl) + '" alt="' + escHtml(p.title || 'Product preview') + '" loading="lazy">'
         + '</button>'
       : '<span class="product-thumb-empty">No img</span>';
-    var perfBtn = '<button class="filter-btn pf-btn" onclick="showProductPerformance(this)" data-product-id="' + escHtml(p.productId || '') + '" data-product-title="' + escHtml(p.title || '') + '" title="Xem performance theo ngày">📈 Perf</button>';
+    var perfBtn = '<button class="filter-btn pf-btn" onclick="showProductPerformance(this)" data-product-id="' + escHtml(p.productId || '') + '" data-product-title="' + escHtml(p.title || '') + '" title="Xem performance theo ngày">Perf</button>';
     return '<tr>'
       + '<td><span style="color:var(--tx4)">' + (startIdx + i + 1) + '</span></td>'
       + '<td class="pf-cell">' + perfBtn + '</td>'
       + '<td>' + previewCell + '</td>'
-      + '<td><span style="font-size:11px" title="' + escHtml(p.title || '') + '">' + escHtml((p.title || p.productId || '').slice(0, 42)) + '</span>'
+      + '<td><span style="font-size:12.5px" title="' + escHtml(p.title || '') + '">' + escHtml((p.title || p.productId || '').slice(0, 42)) + '</span>'
         + (p.designCode ? '<br><span class="design-code" title="Mã thiết kế (Vendor Shopify)">' + escHtml(p.designCode) + '</span>' : '') + '</td>'
-      + '<td><span style="font-size:11px;color:#a78bfa">' + escHtml(p.type) + '</span></td>'
+      + '<td><span style="font-size:12.5px;color:var(--tx2)">' + escHtml(p.type) + '</span></td>'
       + '<td>' + mkts + '</td>'
       + '<td class="num">' + cur(p.spend) + '</td>'
       + '<td class="num">' + pct(piSpendTotal > 0 ? p.spend / piSpendTotal * 100 : 0) + '</td>'
       + '<td class="num">' + nf0(p.truePurch) + '</td>'
-      + '<td class="num" style="color:#4ade80">' + cur(p.trueRev) + '</td>'
+      + '<td class="num">' + cur(p.trueRev) + '</td>'
       + '<td class="num">' + pct(piRevenueTotal > 0 ? p.trueRev / piRevenueTotal * 100 : 0) + '</td>'
       + '<td class="num' + gapCls(pGap) + '" title="' + escHtml(pGap ? pGap.text : '') + '">' + nf(p.trueRoas, 2) + 'x' + roasAnomaly + '</td>'
       + '<td class="num" style="color:var(--tx2)">' + cur(p.attrRev) + '</td>'
       + '<td class="num' + gapCls(pGap) + '" style="color:var(--tx2)" title="' + escHtml(pGap ? pGap.text : '') + '">' + nf(p.attrRoas, 2) + 'x</td>'
-      + '<td style="font-size:11px"><span style="color:#60a5fa">' + cur(p.fbSpend) + '</span>'
-        + '/<span style="color:#4ade80">' + cur(p.ggSpend) + '</span></td>'
+      + '<td style="font-size:12.5px"><span>' + cur(p.fbSpend) + '</span>'
+        + '/<span>' + cur(p.ggSpend) + '</span></td>'
       + '<td>' + (p.productId ? '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'facebook\')" data-product-id="' + escHtml(p.productId) + '">FB</button> '
         + '<button class="filter-btn pf-btn" onclick="openProductAds(this,\'google\')" data-product-id="' + escHtml(p.productId) + '">GG</button>' : '–') + '</td>'
       + '<td>' + idCell + '</td>'
-      + '<td><span style="font-size:11px;color:var(--tx2)">' + escHtml(p.productCreatedAt || '–') + '</span></td>'
+      + '<td><span style="font-size:12.5px;color:var(--tx2);white-space:nowrap">' + escHtml(p.productCreatedAt || '–') + '</span></td>'
       + '</tr>';
   }).join('') + '</tbody>';
 
@@ -5547,9 +5770,9 @@ function renderPITable() {
 }
 
 var PRODUCT_DAILY_METRICS = [
-  { key: 'spend', label: 'Paid Spend ($)', color: '#60a5fa', axis: 'yMoney', format: 'money', shown: true },
-  { key: 'revenue', label: 'Allocated Shopify Revenue ($)', color: '#4ade80', axis: 'yMoney', format: 'money', shown: true },
-  { key: 'roas', label: 'SPF.ROAS (x)', color: '#fbbf24', axis: 'yRoas', format: 'roas', shown: true }
+  { key: 'spend', label: 'Paid Spend ($)', color: 'var(--c-spend)', axis: 'yMoney', format: 'money', shown: true },
+  { key: 'revenue', label: 'Allocated Shopify Revenue ($)', color: 'var(--c-rev)', axis: 'yMoney', format: 'money', shown: true },
+  { key: 'roas', label: 'SPF.ROAS (x)', color: 'var(--c-eff)', axis: 'yRoas', format: 'roas', shown: true }
 ];
 
 function closeProductPerformance() {
@@ -5613,7 +5836,7 @@ function showProductPerformance(button) {
   document.getElementById('product-detail-controls').innerHTML = PRODUCT_DAILY_METRICS.map(function(metric) {
     return '<label><input type="checkbox" value="' + metric.key + '"' + (metric.shown ? ' checked' : '') +
       ' onchange="toggleProductPerformanceMetric(\'' + metric.key + '\',this.checked)">' +
-      '<span style="color:' + metric.color + '">' + escHtml(metric.label) + '</span></label>';
+      '<i class=\"sw\" style=\"background:' + metric.color + '\"></i><span>' + escHtml(metric.label) + '</span></label>';
   }).join('');
   document.getElementById('product-detail-modal').classList.add('open');
   mkCh('ch-product-detail', {
@@ -5743,11 +5966,11 @@ function renderPITypesTable() {
   var totalHtml = sorted.length ? '<tr class="tr-total">'
     + '<td>' + totalLabel('Tổng', nf0(sorted.length) + ' type') + '</td>'
     + '<td class="num">' + cur(tt.spend) + '</td><td class="num">' + pct(100) + '</td>'
-    + '<td class="num" style="color:#4ade80">' + cur(tt.rev) + '</td><td class="num">' + pct(100) + '</td>'
+    + '<td class="num">' + cur(tt.rev) + '</td><td class="num">' + pct(100) + '</td>'
     + '<td class="num">' + nf(tt.spend > 0 ? tt.rev/tt.spend : 0, 2) + 'x</td>'
     + '<td class="num">' + cur(tt.attr) + '</td><td class="num">' + nf(tt.spend > 0 ? tt.attr/tt.spend : 0, 2) + 'x</td>'
     + '<td class="num">' + nf0(tt.items) + '</td><td class="num">' + cur(tt.items > 0 ? tt.spend/tt.items : 0) + '</td>'
-    + '<td style="font-size:11px"><span style="color:#60a5fa">FB ' + cur(tt.fb) + '</span>/<span style="color:#4ade80">GG ' + cur(tt.gg) + '</span></td>'
+    + '<td style="font-size:12.5px"><span>FB ' + cur(tt.fb) + '</span>/<span>GG ' + cur(tt.gg) + '</span></td>'
     + '</tr>' : '';
   var bodyHtml = '<tbody>' + totalHtml + sorted.map(function(item) {
     var type = item.key, m = item.m;
@@ -5762,7 +5985,7 @@ function renderPITypesTable() {
       + '<td>' + typeCell + '</td>'
       + '<td class="num">' + cur(m.spend) + '</td>'
       + '<td class="num">' + pct(typeSpendTotal>0?m.spend/typeSpendTotal*100:0) + '</td>'
-      + '<td class="num" style="color:#4ade80">' + cur(m.true_revenue) + '</td>'
+      + '<td class="num">' + cur(m.true_revenue) + '</td>'
       + '<td class="num">' + pct(typeSalesTotal>0?m.true_revenue/typeSalesTotal*100:0) + '</td>'
       + '<td class="num' + gapCls(tGap) + '" title="' + escHtml(tGap ? tGap.text : '') + '">' + nf(m.true_roas,2) + 'x'
         + (m.true_roas > 10 && m.spend < 50 ? '<span class="roas-anomaly" title="ROAS cao bất thường">⚠️</span>' : '')
@@ -5771,8 +5994,8 @@ function renderPITypesTable() {
       + '<td class="num' + gapCls(tGap) + '" style="color:var(--tx2)" title="' + escHtml(tGap ? tGap.text : '') + '">' + nf(m.roas || 0,2) + 'x</td>'
       + '<td class="num">' + nf0(m.true_purchases) + '</td>'
       + '<td class="num">' + cur(m.true_cpa) + '</td>'
-      + '<td style="font-size:11px"><span style="color:#60a5fa">FB ' + cur(m.fb_spend||0) + '</span>'
-        + '/<span style="color:#4ade80">GG ' + cur(m.gg_spend||0) + '</span></td>'
+      + '<td style="font-size:12.5px"><span>FB ' + cur(m.fb_spend||0) + '</span>'
+        + '/<span>GG ' + cur(m.gg_spend||0) + '</span></td>'
       + '</tr>';
   }).join('') + '</tbody>';
 
@@ -6065,6 +6288,13 @@ function fxApply(season, light) {
 window.addEventListener('resize', function() { if (FX.raf) { fxResize(); FX.parts = fxMake(FX.season, resolveThemeMode(THEME.mode) === 'light'); } });
 // Biểu đồ dùng màu tím gốc (#a78bfa) sẽ đổi theo màu nhấn của mùa
 try {
+  // Vạch dọc theo chuột để đọc các đường ở cùng một ngày
+  Chart.register({ id: 'dayGuide', beforeDatasetsDraw: function(chart) {
+    var a = chart.tooltip && chart.tooltip.getActiveElements ? chart.tooltip.getActiveElements() : [];
+    if (!a.length || chart.options.indexAxis === 'y') return;
+    var c = chart.ctx, r = chart.chartArea; c.save(); c.strokeStyle = cssv('--tx4'); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(a[0].element.x, r.top); c.lineTo(a[0].element.x, r.bottom); c.stroke(); c.restore();
+  } });
   Chart.register({ id: 'seasonRemap', beforeUpdate: function(chart) {
     if (!document.documentElement.hasAttribute('data-season')) return;
     chart.data.datasets.forEach(function(ds) {
@@ -6091,6 +6321,10 @@ function applyTheme(initial) {
   Chart.defaults.color = cssv('--tx3');
   Chart.defaults.borderColor = cssv('--grid');
   GRID.color = cssv('--grid');
+  var tt = Chart.defaults.plugins.tooltip, lg = Chart.defaults.plugins.legend;
+  tt.backgroundColor = cssv('--surf2'); tt.borderColor = cssv('--bd2'); tt.borderWidth = 1; tt.padding = 10; tt.cornerRadius = 8; tt.boxPadding = 5; tt.usePointStyle = true;
+  tt.titleColor = cssv('--tx'); tt.bodyColor = cssv('--tx1');
+  lg.align = 'start'; lg.labels.usePointStyle = true; lg.labels.pointStyle = 'rectRounded'; lg.labels.boxHeight = 8; lg.labels.padding = 16; lg.labels.color = cssv('--tx2');
   fxApply(se, resolveThemeMode(THEME.mode) === 'light');
   document.querySelectorAll('#tm-fx button').forEach(function(b) { b.classList.toggle('active', (b.dataset.fx === '1') === !!THEME.fx); });
   document.querySelectorAll('#tm-mode button').forEach(function(b) { b.classList.toggle('active', b.dataset.mode === THEME.mode); });
@@ -6375,13 +6609,13 @@ function plAxis() {
   var h = '', n = plDays(PLAN.from, PLAN.to) + 1, step = isPhone() ? (n > 60 ? 21 : n > 30 ? 14 : n > 14 ? 7 : 3) : (n > 14 ? 7 : 1), tx = plX(today());
   for (var d = step >= 7 ? plMonday(addDays(PLAN.from, 6)) : PLAN.from; d <= PLAN.to; d = addDays(d, step)) {
     var x = plX(d), px = 1 / n * 100;
-    if (x > 97 || (tx >= 0 && tx <= 100 && (tx > 85 ? x > tx - 11 && x < tx + px : x > tx - 4 && x < tx + 11))) continue; // nhường chỗ cho nhãn Hôm nay
+    if (x > 97 || (tx >= 0 && tx <= 100 && (tx > 85 ? x > tx - 11 && x < tx + px : x > tx - (isPhone() ? 12 : 4) && x < tx + (isPhone() ? 27 : 11)))) continue; // nhường chỗ cho nhãn Hôm nay
     h += '<span style="left:' + x + '%">' + plD(d) + '</span>';
   }
   return '<div class="pl-r pl-ax"><div class="pl-l"></div><div class="pl-k">' + h + '</div></div>';
 }
 var PL_CTX = null;
-function plTextW(s, bold) { PL_CTX = PL_CTX || document.createElement('canvas').getContext('2d'); PL_CTX.font = (bold ? '700 ' : '') + '12px Inter,-apple-system,"Segoe UI",sans-serif'; return PL_CTX.measureText(s).width; }
+function plTextW(s, bold) { PL_CTX = PL_CTX || document.createElement('canvas').getContext('2d'); PL_CTX.font = (bold ? '700 ' : '') + '12px "Public Sans",Inter,-apple-system,"Segoe UI",sans-serif'; return PL_CTX.measureText(s).width; }
 
 // Mốc: Valentine phía trên trục, các dịp còn lại phía dưới. Nhãn xếp tầng để không đè nhau.
 function plMiles() {
